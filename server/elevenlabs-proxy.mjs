@@ -15,6 +15,8 @@ const VOICE_ID = process.env.ELEVENLABS_VOICE_ID ?? "JBFqnCBsd6RMkjVDRZzb";
 const MODEL_ID = process.env.ELEVENLABS_MODEL_ID ?? "eleven_flash_v2_5";
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
 const OPENAI_ANSWER_MODEL = process.env.OPENAI_ANSWER_MODEL ?? "gpt-5.2";
+const OPENAI_ROOM_GENERATION_MODEL =
+  process.env.OPENAI_ROOM_GENERATION_MODEL ?? OPENAI_ANSWER_MODEL;
 const OPENAI_REALTIME_TRANSCRIPTION_MODEL =
   process.env.OPENAI_REALTIME_TRANSCRIPTION_MODEL ??
   DEFAULT_REALTIME_TRANSCRIPTION_MODEL;
@@ -43,6 +45,11 @@ const server = http.createServer(async (request, response) => {
     request.url === "/api/realtime-transcription-session"
   ) {
     await handleRealtimeTranscriptionSession(response);
+    return;
+  }
+
+  if (request.method === "POST" && request.url === "/api/generate-rooms") {
+    await handleGenerateRooms(request, response);
     return;
   }
 
@@ -307,6 +314,281 @@ async function handleRealtimeTranscriptionSession(response) {
           : "Unable to create OpenAI realtime transcription session.",
     });
   }
+}
+
+async function handleGenerateRooms(request, response) {
+  try {
+    const body = await readJsonBody(request);
+    const payload = body.payload && typeof body.payload === "object"
+      ? body.payload
+      : body;
+    const notes = Array.isArray(payload.selectedNotes)
+      ? payload.selectedNotes
+      : [];
+    const subject = typeof body.subject === "string" && body.subject.trim()
+      ? body.subject.trim()
+      : "Physics";
+
+    if (notes.length === 0) {
+      writeJson(response, 400, {
+        error: "Missing selectedNotes. Upload notes before generating a room.",
+      });
+      return;
+    }
+
+    if (!isConfiguredSecret(OPENAI_API_KEY)) {
+      writeJson(response, 501, {
+        error: "Missing OPENAI_API_KEY. The browser will use local fallback generation.",
+      });
+      return;
+    }
+
+    const noteContext = notes
+      .slice(0, 4)
+      .map((note, index) => ({
+        id: typeof note.id === "string" ? note.id : `note-${index + 1}`,
+        subject,
+        chapter: typeof note.chapter === "string" ? note.chapter : "Uploaded notes",
+        topic: typeof note.topic === "string" ? note.topic : `Uploaded topic ${index + 1}`,
+        difficulty: typeof note.difficulty === "string" ? note.difficulty : "Mixed",
+        content: String(note.content ?? "").slice(0, 4_500),
+      }));
+
+    const upstream = await fetch("https://api.openai.com/v1/responses", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${OPENAI_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: OPENAI_ROOM_GENERATION_MODEL,
+        max_output_tokens: 4_000,
+        instructions: [
+          "Generate only valid JSON for a playable educational escape room.",
+          "The room must be based on the uploaded notes, not generic textbook content.",
+          "Default the output subject to Physics for now, even if the extracted note metadata is mixed.",
+          "Create one room with six linear levels. Each level has one clear short-answer question.",
+          "Every question must include acceptedAnswers, hint, explanation, sourceExcerpt, learningObjective, relatedElementId, implementationNotes, and xpReward.",
+          "Questions must be student-facing concept, definition, formula, relationship, comparison, or application questions.",
+          "Do not ask about source excerpts, pages, note formatting, authors, or metadata.",
+        ].join(" "),
+        input: [
+          {
+            role: "user",
+            content: JSON.stringify({
+              subject,
+              notes: noteContext,
+              requiredShape: {
+                rooms: [
+                  {
+                    roomId: "uploaded-physics-room",
+                    subject,
+                    chapter: "Uploaded notes",
+                    topic: "Uploaded Physics Notes",
+                    theme: "Anti-Gravity Physics Station",
+                    storyIntro: "A physics station has locked its training modules. Solve the note-based questions to stabilize the room.",
+                    levels: "six levels, each with one question",
+                  },
+                ],
+              },
+            }),
+          },
+        ],
+        text: {
+          format: {
+            type: "json_schema",
+            name: "uploaded_physics_room",
+            strict: true,
+            schema: buildUploadedRoomSchema(),
+          },
+        },
+      }),
+    });
+    const responseText = await upstream.text();
+
+    if (!upstream.ok) {
+      writeJson(response, upstream.status, {
+        error:
+          parseErrorMessage(responseText) ??
+          "OpenAI room generation failed.",
+      });
+      return;
+    }
+
+    const parsed = JSON.parse(extractOutputText(JSON.parse(responseText)));
+    const rooms = Array.isArray(parsed.rooms) ? parsed.rooms : [];
+
+    if (rooms.length === 0) {
+      writeJson(response, 502, {
+        error: "OpenAI did not return a playable room.",
+      });
+      return;
+    }
+
+    writeJson(response, 200, {
+      rooms: rooms.map((room, index) => ({
+        ...room,
+        id: room.id ?? room.roomId ?? `uploaded-physics-room-${index + 1}`,
+        roomId: room.roomId ?? `uploaded-physics-room-${index + 1}`,
+        subject,
+        theme: "Anti-Gravity Physics Station",
+        roomStyle: "antigravity-space-lab",
+        aestheticPrompt:
+          "Calm anti-gravity Physics station with orbital windows, experiment panels, and note-based clue objects.",
+      })),
+      source: "openai",
+    });
+  } catch (error) {
+    writeJson(response, 500, {
+      error: error instanceof Error ? error.message : "Room generation failed.",
+    });
+  }
+}
+
+function buildUploadedRoomSchema() {
+  const question = {
+    type: "object",
+    additionalProperties: false,
+    properties: {
+      id: { type: "string" },
+      prompt: { type: "string" },
+      acceptedAnswers: {
+        type: "array",
+        items: { type: "string" },
+        minItems: 1,
+      },
+      hint: { type: "string" },
+      explanation: { type: "string" },
+      sourceExcerpt: { type: "string" },
+      learningObjective: { type: "string" },
+      difficulty: { type: "string", enum: ["Easy", "Medium", "Hard"] },
+      relatedElementId: { type: "string" },
+      implementationNotes: { type: "string" },
+      xpReward: { type: "number" },
+    },
+    required: [
+      "id",
+      "prompt",
+      "acceptedAnswers",
+      "hint",
+      "explanation",
+      "sourceExcerpt",
+      "learningObjective",
+      "difficulty",
+      "relatedElementId",
+      "implementationNotes",
+      "xpReward",
+    ],
+  };
+
+  const level = {
+    type: "object",
+    additionalProperties: false,
+    properties: {
+      levelNumber: { type: "number" },
+      objective: { type: "string" },
+      settingDescription: { type: "string" },
+      layoutDescription: { type: "string" },
+      entryCondition: { type: "string" },
+      exitCondition: { type: "string" },
+      linkedElementIds: {
+        type: "array",
+        items: { type: "string" },
+      },
+      playerActions: {
+        type: "array",
+        items: { type: "string" },
+      },
+      successCriteria: {
+        type: "array",
+        items: { type: "string" },
+      },
+      failureState: { type: "string" },
+      developerNotes: {
+        type: "array",
+        items: { type: "string" },
+      },
+      questions: {
+        type: "array",
+        items: question,
+        minItems: 1,
+        maxItems: 1,
+      },
+      rewardItem: { type: "string" },
+      xpReward: { type: "number" },
+      unlocks: {
+        type: "array",
+        items: { type: "string" },
+      },
+    },
+    required: [
+      "levelNumber",
+      "objective",
+      "settingDescription",
+      "layoutDescription",
+      "entryCondition",
+      "exitCondition",
+      "linkedElementIds",
+      "playerActions",
+      "successCriteria",
+      "failureState",
+      "developerNotes",
+      "questions",
+      "rewardItem",
+      "xpReward",
+      "unlocks",
+    ],
+  };
+
+  return {
+    type: "object",
+    additionalProperties: false,
+    properties: {
+      rooms: {
+        type: "array",
+        minItems: 1,
+        maxItems: 1,
+        items: {
+          type: "object",
+          additionalProperties: false,
+          properties: {
+            id: { type: "string" },
+            roomId: { type: "string" },
+            subject: { type: "string" },
+            chapter: { type: "string" },
+            topic: { type: "string" },
+            theme: { type: "string" },
+            description: { type: "string" },
+            storyIntro: { type: "string" },
+            imagePrompt: { type: "string" },
+            narrationScript: { type: "string" },
+            finalEscapeCondition: { type: "string" },
+            levels: {
+              type: "array",
+              items: level,
+              minItems: 6,
+              maxItems: 6,
+            },
+          },
+          required: [
+            "id",
+            "roomId",
+            "subject",
+            "chapter",
+            "topic",
+            "theme",
+            "description",
+            "storyIntro",
+            "imagePrompt",
+            "narrationScript",
+            "finalEscapeCondition",
+            "levels",
+          ],
+        },
+      },
+    },
+    required: ["rooms"],
+  };
 }
 
 function writeJson(response, statusCode, body) {

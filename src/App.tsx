@@ -12,6 +12,7 @@ import {
   prepareStudentUploadHandoff,
   type StudentUploadHandoff,
 } from "./features/studentUpload/studentUploadHandoff";
+import { generateRoomsFromNotes } from "./features/ai-generation/generateRoomsFromNotes";
 import { saveGrounding } from "./features/notes/noteGrounding";
 import {
   RoomPlayScreen,
@@ -211,6 +212,89 @@ function createCampaigns(physicsRooms: AppRoom[]): EnvironmentCampaign[] {
   }));
 }
 
+function createUploadedPhysicsCampaign(
+  rooms: GeneratedRoom[],
+  sourceLabel: string,
+): EnvironmentCampaign {
+  const campaign: Omit<EnvironmentCampaign, "rooms"> = {
+    id: "physics",
+    title: "Physics Environment",
+    chamberName: "The Observatory",
+    subject: "Physics",
+    description: "Trace forces, fields, and motion.",
+    sourceLabel,
+    accent: "#75fff0",
+    roman: "III",
+    icon: "🔭",
+    roomStyle: "antigravity-space-lab",
+    aestheticPrompt:
+      "Antigravity observatory space lab shaped from uploaded Physics notes, with readable clue stations and orbital experiment props.",
+  };
+
+  return {
+    ...campaign,
+    rooms: dedupeRoomsById(rooms)
+      .map((room, index) =>
+        normalizeRoom(
+          {
+            ...room,
+            subject: "Physics",
+            theme: campaign.chamberName,
+            roomStyle: campaign.roomStyle,
+            aestheticPrompt: campaign.aestheticPrompt,
+          },
+          index,
+        ),
+      )
+      .map((room) => withEnvironmentAesthetic(room, campaign)),
+  };
+}
+
+async function generateUploadedPhysicsRooms(handoff: StudentUploadHandoff) {
+  try {
+    const response = await fetch("/api/generate-rooms", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        payload: handoff.payload,
+        subject: "Physics",
+        roomCount: 1,
+      }),
+    });
+    const data = (await response.json().catch(() => ({}))) as {
+      rooms?: GeneratedRoom[];
+      source?: string;
+      error?: string;
+    };
+
+    if (response.ok && Array.isArray(data.rooms) && data.rooms.length > 0) {
+      return {
+        rooms: data.rooms,
+        sourceLabel:
+          data.source === "openai"
+            ? "OpenAI generated from uploaded notes"
+            : "Generated from uploaded notes",
+      };
+    }
+
+    throw new Error(data.error ?? "The local API server could not generate rooms.");
+  } catch {
+    const result = await generateRoomsFromNotes(handoff.payload, {
+      forceMock: true,
+      maxRooms: 1,
+      maxLevelsPerRoom: 6,
+      maxQuestionsPerLevel: 1,
+    });
+
+    return {
+      rooms: result.rooms as unknown as GeneratedRoom[],
+      sourceLabel: "Local fallback generated from uploaded notes",
+    };
+  }
+}
+
 export default function App() {
   const [physicsRooms, setPhysicsRooms] = useState<AppRoom[]>([]);
   const [physicsLoadStatus, setPhysicsLoadStatus] = useState<string>(
@@ -218,10 +302,8 @@ export default function App() {
   );
   const [selectedCampaign, setSelectedCampaign] =
     useState<EnvironmentCampaign | null>(null);
-  const [uploadHandoff, setUploadHandoff] =
-    useState<StudentUploadHandoff | null>(null);
   const [landingScreen, setLandingScreen] =
-    useState<"title" | "instructions" | "upload" | "generation" | "rooms">("title");
+    useState<"title" | "instructions" | "upload" | "rooms">("title");
   const [welcomeCampaign, setWelcomeCampaign] =
     useState<EnvironmentCampaign | null>(null);
 
@@ -274,10 +356,19 @@ export default function App() {
     }, 1_450);
   }, []);
 
-  const handleUploadReady = useCallback((handoff: StudentUploadHandoff) => {
+  const handleUploadReady = useCallback(async (handoff: StudentUploadHandoff) => {
     saveGrounding(handoff.grounding);
-    setUploadHandoff(handoff);
-    setLandingScreen("generation");
+    const generated = await generateUploadedPhysicsRooms(handoff);
+    const campaign = createUploadedPhysicsCampaign(
+      generated.rooms,
+      generated.sourceLabel,
+    );
+
+    setPhysicsRooms(campaign.rooms);
+    setPhysicsLoadStatus(
+      `Uploaded Physics room ready: ${campaign.rooms.length} room${campaign.rooms.length === 1 ? "" : "s"}, ${getCampaignQuestionCount(campaign)} generated questions.`,
+    );
+    setSelectedCampaign(campaign);
   }, []);
 
   const handleReturnToDashboard = useCallback(() => {
@@ -307,18 +398,13 @@ export default function App() {
           <LandingExperience
             screen={landingScreen}
             physicsLoadStatus={physicsLoadStatus}
-            uploadHandoff={uploadHandoff}
             welcomeCampaign={welcomeCampaign}
             onScreenChange={setLandingScreen}
             onUploadReady={handleUploadReady}
-            onClearUpload={() => {
-              setUploadHandoff(null);
-              setLandingScreen("upload");
-            }}
           >
-            <EnvironmentSelection
-              campaigns={campaigns}
-              onSelectCampaign={handleSelectCampaign}
+          <EnvironmentSelection
+            campaigns={campaigns}
+            onSelectCampaign={handleSelectCampaign}
             />
           </LandingExperience>
         )}
@@ -330,21 +416,17 @@ export default function App() {
 function LandingExperience({
   screen,
   physicsLoadStatus,
-  uploadHandoff,
   welcomeCampaign,
   children,
   onScreenChange,
   onUploadReady,
-  onClearUpload,
 }: {
-  screen: "title" | "instructions" | "upload" | "generation" | "rooms";
+  screen: "title" | "instructions" | "upload" | "rooms";
   physicsLoadStatus: string;
-  uploadHandoff: StudentUploadHandoff | null;
   welcomeCampaign: EnvironmentCampaign | null;
   children: ReactNode;
-  onScreenChange: (screen: "title" | "instructions" | "upload" | "generation" | "rooms") => void;
-  onUploadReady: (handoff: StudentUploadHandoff) => void;
-  onClearUpload: () => void;
+  onScreenChange: (screen: "title" | "instructions" | "upload" | "rooms") => void;
+  onUploadReady: (handoff: StudentUploadHandoff) => Promise<void>;
 }) {
   return (
     <div className="landing-experience">
@@ -400,16 +482,6 @@ function LandingExperience({
           onSkip={() => onScreenChange("rooms")}
           onUploadReady={onUploadReady}
         />
-      </section>
-
-      <section className={`screen${screen === "generation" ? " active" : ""}`}>
-        {uploadHandoff ? (
-          <RoomGenerationStep
-            handoff={uploadHandoff}
-            onBack={onClearUpload}
-            onStart={() => onScreenChange("rooms")}
-          />
-        ) : null}
       </section>
 
       <section className={`screen${screen === "rooms" ? " active" : ""}`}>
@@ -599,7 +671,7 @@ function UploadNotesStep({
 }: {
   onBack: () => void;
   onSkip: () => void;
-  onUploadReady: (handoff: StudentUploadHandoff) => void;
+  onUploadReady: (handoff: StudentUploadHandoff) => Promise<void>;
 }) {
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [status, setStatus] = useState<string>("Select one or more PDF note files.");
@@ -638,9 +710,9 @@ function UploadNotesStep({
       });
 
       setStatus(
-        `Ready: ${handoff.importedNotes.length} chunks extracted, ${handoff.payload.selectedNotes.length} selected for generation.`,
+        `Extracted ${handoff.importedNotes.length} chunks. Generating a playable Physics room...`,
       );
-      onUploadReady(handoff);
+      await onUploadReady(handoff);
     } catch (uploadError) {
       setError(
         uploadError instanceof Error
@@ -659,10 +731,9 @@ function UploadNotesStep({
       <div className="panel-label">Upload Notes</div>
       <h2>Upload Notes</h2>
       <p className="instructions-copy">
-        Upload your study notes before choosing a room. The app extracts
-        selectable PDF text into the selected-notes JSON handoff for room
-        generation. If you do not have notes ready, continue with the built-in
-        demo rooms.
+        Upload study notes and the app will read the document, generate
+        questions, and place them directly into a playable Physics room.
+        If you do not have notes ready, continue with the built-in demo rooms.
       </p>
 
       <label className="upload-dropzone">
@@ -696,110 +767,11 @@ function UploadNotesStep({
           disabled={isProcessing || selectedFiles.length === 0}
           onClick={handlePrepareUpload}
         >
-          {isProcessing ? "Extracting..." : "Prepare Generation"}
+          {isProcessing ? "Generating..." : "Generate Physics Room"}
         </button>
       </div>
     </div>
   );
-}
-
-function RoomGenerationStep({
-  handoff,
-  onBack,
-  onStart,
-}: {
-  handoff: StudentUploadHandoff;
-  onBack: () => void;
-  onStart: () => void;
-}) {
-  const selectedNotes = handoff.payload.selectedNotes;
-  const sourceNames = [
-    ...new Set(Object.values(handoff.grounding).map((item) => item.sourceName)),
-  ];
-
-  return (
-    <div className="screen-inner panel upload-panel generation-panel">
-      <CornerSet />
-      <div className="panel-label">Room Generation</div>
-      <h2>Room Generation</h2>
-      <p className="instructions-copy">
-        Notes are ready for Person 2’s generator. This handoff contains the
-        selected chunks, source pages, keywords, and topic metadata. Continue
-        to pick the escape room environment.
-      </p>
-
-      <dl className="handoff-stats">
-        <div>
-          <dt>Imported chunks</dt>
-          <dd>{handoff.importedNotes.length}</dd>
-        </div>
-        <div>
-          <dt>Selected chunks</dt>
-          <dd>{selectedNotes.length}</dd>
-        </div>
-        <div>
-          <dt>Mode</dt>
-          <dd>{handoff.payload.mode}</dd>
-        </div>
-        <div>
-          <dt>Sources</dt>
-          <dd>{sourceNames.length || 1}</dd>
-        </div>
-      </dl>
-
-      <ul className="selected-note-list" aria-label="Selected note chunks">
-        {selectedNotes.map((note) => (
-          <li key={note.id}>
-            <strong>{note.topic}</strong>
-            <span>{note.subject} / {note.chapter} / {note.difficulty}</span>
-          </li>
-        ))}
-      </ul>
-
-      {handoff.payload.roomPlanHints && handoff.payload.roomPlanHints.length > 0 ? (
-        <section className="room-plan-preview" aria-label="Generated room plan hints">
-          <h3>Immersive Room Plan Hints</h3>
-          {handoff.payload.roomPlanHints.slice(0, 2).map((hint) => (
-            <article key={hint.noteId}>
-              <strong>{hint.environmentConcept}</strong>
-              <span>{hint.clueObjectIdeas.slice(0, 4).join(", ")}</span>
-            </article>
-          ))}
-        </section>
-      ) : null}
-
-      <div className="step-actions">
-        <button className="outline-btn" type="button" onClick={onBack}>
-          Back to Upload
-        </button>
-        <button
-          className="outline-btn"
-          type="button"
-          onClick={() => downloadSelectedNotesPayload(handoff)}
-        >
-          Export JSON
-        </button>
-        <button className="primary-btn" type="button" onClick={onStart}>
-          Continue to Rooms
-        </button>
-      </div>
-    </div>
-  );
-}
-
-function downloadSelectedNotesPayload(handoff: StudentUploadHandoff) {
-  const blob = new Blob([JSON.stringify(handoff.payload, null, 2)], {
-    type: "application/json",
-  });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-
-  link.href = url;
-  link.download = "selected-notes.json";
-  document.body.append(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
 }
 
 function EnvironmentSelection({

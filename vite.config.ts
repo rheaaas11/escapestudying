@@ -19,6 +19,10 @@ export default defineConfig({
         target: apiProxyTarget,
         changeOrigin: true,
       },
+      "/api/generate-rooms": {
+        target: apiProxyTarget,
+        changeOrigin: true,
+      },
     },
   },
 });

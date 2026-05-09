@@ -123,8 +123,9 @@ const moveHotspots: Array<{
   { id: "back", position: [0, 0.03, 0.95], target: [0, 1.6, 1.25] },
 ];
 
-const OBJECT_INTERACTION_DISTANCE = 2.65;
-const OBJECT_DISCOVERY_DOT = 0.56;
+const OBJECT_INTERACTION_DISTANCE = 3.35;
+const OBJECT_DISCOVERY_DOT = 0.46;
+const OBJECT_HITBOX_PADDING = 0.46;
 
 type SceneObject = {
   objectId: string;
@@ -1838,39 +1839,55 @@ function InteractiveRoomObject({
   });
 
   function handleClick(event: ThreeEvent<MouseEvent>) {
-    event.stopPropagation();
-
     if (!isNearRef.current) {
       return;
     }
 
+    event.stopPropagation();
     onInspect(inspection);
   }
 
+  function handlePointerOver(event: ThreeEvent<PointerEvent>) {
+    if (!isNearRef.current) {
+      setIsHovered(false);
+      document.body.style.cursor = "";
+      return;
+    }
+
+    event.stopPropagation();
+    setIsHovered(true);
+    document.body.style.cursor = "pointer";
+  }
+
+  function handlePointerOut() {
+    setIsHovered(false);
+    document.body.style.cursor = "";
+  }
+
+  const hitboxScale: [number, number, number] = [
+    Math.max(sceneObject.scale[0] + OBJECT_HITBOX_PADDING, 0.72),
+    Math.max(sceneObject.scale[1] + OBJECT_HITBOX_PADDING, 0.72),
+    Math.max(sceneObject.scale[2] + OBJECT_HITBOX_PADDING, 0.72),
+  ];
+
   return (
     <group ref={objectRef} position={sceneObject.position} rotation={sceneObject.rotation}>
+      <mesh
+        onClick={handleClick}
+        onPointerOver={handlePointerOver}
+        onPointerOut={handlePointerOut}
+      >
+        <boxGeometry args={hitboxScale} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+      </mesh>
       <RoundedBox
         castShadow
         receiveShadow
         args={sceneObject.scale}
         radius={0.08}
         onClick={handleClick}
-        onPointerOver={(event) => {
-          event.stopPropagation();
-
-          if (!isNearRef.current) {
-            setIsHovered(false);
-            document.body.style.cursor = "";
-            return;
-          }
-
-          setIsHovered(true);
-          document.body.style.cursor = "pointer";
-        }}
-        onPointerOut={() => {
-          setIsHovered(false);
-          document.body.style.cursor = "";
-        }}
+        onPointerOver={handlePointerOver}
+        onPointerOut={handlePointerOut}
       >
         <meshStandardMaterial
           color={materialColor}

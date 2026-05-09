@@ -1,0 +1,14 @@
+{
+  "playerName": "Ari Tan",
+  "totalXp": 5200,
+  "leaderboardPoints": 1840,
+  "roomsCompleted": [
+    "room-chemistry-lab",
+    "room-math-vault",
+    "room-history-archive",
+    "room-biology-greenhouse"
+  ],
+  "hintsUsed": 6,
+  "timeTakenSeconds": 4380,
+  "completedAt": "2026-05-09T10:30:00+08:00"
+}
