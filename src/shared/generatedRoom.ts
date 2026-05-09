@@ -14,7 +14,7 @@ export type GeneratedQuestion = {
   hints?: string[];
   sourceExcerpt?: string;
   learningObjective?: string;
-  relatedElementId?: string;
+  relatedElementId?: string | null;
   xp?: number;
   xpReward?: number;
   explanation?: string;
@@ -34,6 +34,15 @@ export type GeneratedLevel = {
   title?: string;
   name?: string;
   objective?: string;
+  settingDescription?: string;
+  layoutDescription?: string;
+  entryCondition?: string;
+  exitCondition?: string;
+  linkedElementIds?: string[];
+  playerActions?: string[];
+  successCriteria?: string[];
+  failureState?: string;
+  developerNotes?: string[];
   rewardItem?: string;
   reward?: string;
   xpReward?: number;
@@ -56,10 +65,50 @@ export type GeneratedRoomMapElement = {
 
 export type GeneratedRoomMap = {
   overview?: string;
-  layout?: string;
+  layout?: string | Record<string, unknown>;
   elements?: GeneratedRoomMapElement[];
   elementConnections?: unknown[];
+  implementationNotes?: string | string[];
+  [key: string]: unknown;
+};
+
+export type GeneratedNarrationCue = {
+  id?: string;
+  speaker?: "narrator" | "npc" | string;
+  speakerName?: string;
+  trigger?: string;
+  levelNumber?: number | null;
+  relatedElementId?: string | null;
+  text?: string;
+  voiceDirection?: string;
+  elevenLabsModel?: "eleven_v3" | string;
   implementationNotes?: string;
+  [key: string]: unknown;
+};
+
+export type GeneratedRoomNpcDialogue = {
+  roomIntro?: GeneratedNarrationCue;
+  levels?: Array<{
+    levelNumber?: number;
+    intro?: GeneratedNarrationCue;
+    hint?: GeneratedNarrationCue;
+    success?: GeneratedNarrationCue;
+    failure?: GeneratedNarrationCue;
+    [key: string]: unknown;
+  }>;
+  roomComplete?: GeneratedNarrationCue;
+  [key: string]: unknown;
+};
+
+export type GeneratedRoomNpc = {
+  name?: string;
+  role?: string;
+  description?: string;
+  narrationScript?: string;
+  avatarId?: string;
+  avatarImagePath?: string;
+  avatarAltText?: string;
+  dialogue?: GeneratedRoomNpcDialogue;
   [key: string]: unknown;
 };
 
@@ -72,10 +121,21 @@ export type GeneratedRoom = {
   description?: string;
   storyIntro?: string;
   intro?: string;
+  imagePrompt?: string;
+  narrationScript?: string;
+  narration?: {
+    roomIntro?: GeneratedNarrationCue;
+    roomComplete?: GeneratedNarrationCue;
+    levelTransitions?: GeneratedNarrationCue[];
+    implementationNotes?: string[];
+    [key: string]: unknown;
+  };
+  npc?: GeneratedRoomNpc;
   subject?: string;
   chapter?: string | number;
   topic?: string;
   levels?: GeneratedLevel[];
+  levelLinks?: unknown[];
   finalEscapeCondition?: string;
   roomStyle?: string;
   aestheticPrompt?: string;

@@ -7,7 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
-import type { GeneratedRoom } from "./generatedRoom";
+import type { GeneratedNarrationCue, GeneratedRoom, GeneratedRoomNpc } from "./generatedRoom";
 import type { RoomResultStats } from "./gameResultExport";
 import type { GuideHintResponse } from "./guideProvider";
 import type { AnswerCheckResult } from "./answerGrader";
@@ -18,7 +18,7 @@ import {
 } from "./RoomScene3D";
 import { planGeneratedRoom, type PlannedObstacle } from "./roomPlanner";
 import { useGameSession } from "./useGameSession";
-import { speakGuideMessage } from "./voice";
+import { speakGuideMessage, speakNarrationCue } from "./voice";
 
 export type RoomPlayScreenProps = {
   room: GeneratedRoom;
@@ -146,6 +146,47 @@ function addUnique(items: string[], item: string) {
   return items.includes(item) ? items : [...items, item];
 }
 
+type NpcLevelCueKind = "intro" | "hint" | "success" | "failure";
+
+function getRoomIntroCue(room: GeneratedRoom): GeneratedNarrationCue | null {
+  return room.narration?.roomIntro ?? room.npc?.dialogue?.roomIntro ?? null;
+}
+
+function getRoomCompleteCue(room: GeneratedRoom): GeneratedNarrationCue | null {
+  return room.narration?.roomComplete ?? room.npc?.dialogue?.roomComplete ?? null;
+}
+
+function getNpcLevelCue(
+  room: GeneratedRoom,
+  levelNumber: number | undefined,
+  cueKind: NpcLevelCueKind,
+): GeneratedNarrationCue | null {
+  if (typeof levelNumber !== "number") {
+    return null;
+  }
+
+  const dialogue = room.npc?.dialogue?.levels?.find(
+    (levelDialogue) => levelDialogue.levelNumber === levelNumber,
+  );
+
+  return dialogue?.[cueKind] ?? null;
+}
+
+function getLevelTransitionCue(
+  room: GeneratedRoom,
+  fromLevelNumber: number | undefined,
+): GeneratedNarrationCue | null {
+  if (typeof fromLevelNumber !== "number") {
+    return null;
+  }
+
+  return (
+    room.narration?.levelTransitions?.find(
+      (cue) => cue.levelNumber === fromLevelNumber,
+    ) ?? null
+  );
+}
+
 function initialChainMessage(
   plannedRoom: ReturnType<typeof planGeneratedRoom>,
   isPhysicsRoom: boolean,
@@ -171,6 +212,8 @@ export function RoomPlayScreen({
   const roomId = plannedRoom.roomId;
   const isPhysicsRoom = plannedRoom.roomStyle === "antigravity-space-lab";
   const hasReportedFinishedRef = useRef(false);
+  const spokenRoomIntroRef = useRef<string | null>(null);
+  const spokenNarrationKeysRef = useRef(new Set<string>());
   const [activeInspection, setActiveInspection] =
     useState<RoomSceneInspection | null>(null);
   const [solvedObstacleIds, setSolvedObstacleIds] = useState<string[]>([]);
@@ -198,8 +241,21 @@ export function RoomPlayScreen({
     ? "type"
     : "speech";
 
+  const speakCueOnce = useCallback(
+    (key: string, cue: GeneratedNarrationCue | null | undefined) => {
+      if (!cue || spokenNarrationKeysRef.current.has(key)) {
+        return;
+      }
+
+      spokenNarrationKeysRef.current.add(key);
+      void speakNarrationCue(cue);
+    },
+    [],
+  );
+
   useEffect(() => {
     hasReportedFinishedRef.current = false;
+    spokenNarrationKeysRef.current.clear();
     setActiveInspection(null);
     setSolvedObstacleIds([]);
     setChainMessage(
@@ -209,7 +265,12 @@ export function RoomPlayScreen({
     );
     setIsGuidePanelOpen(false);
     setIsHelpOpen(false);
-  }, [isPhysicsRoom, plannedRoom, plannedRoom.isSequential, roomId]);
+
+    if (spokenRoomIntroRef.current !== roomId) {
+      spokenRoomIntroRef.current = roomId;
+      void speakNarrationCue(getRoomIntroCue(room));
+    }
+  }, [isPhysicsRoom, plannedRoom, plannedRoom.isSequential, room, roomId]);
 
   const handleCorrectAnswer = useCallback(
     (
@@ -234,6 +295,21 @@ export function RoomPlayScreen({
     [activeInspection, session],
   );
 
+  const handleIncorrectAnswer = useCallback(
+    (question: QuestionPanelQuestion, answer: string, result: AnswerCheckResult) => {
+      session.submitAnswer(toSessionQuestion(question), answer, {
+        forceCorrect: result.correct,
+      });
+
+      const levelNumber = activeInspection?.obstacle?.sourceLevel;
+      void speakNarrationCue(
+        getNpcLevelCue(room, levelNumber, "failure") ??
+          getNpcLevelCue(room, levelNumber, "hint"),
+      );
+    },
+    [activeInspection, room, session],
+  );
+
   const handlePuzzleContinue = useCallback(() => {
     const obstacle = activeInspection?.obstacle;
 
@@ -247,11 +323,16 @@ export function RoomPlayScreen({
 
     if (obstacle.puzzleRole === "final" || activeInspection.action === "exit") {
       setChainMessage(obstacle.nextClue);
+      void speakNarrationCue(getRoomCompleteCue(room));
       session.completeRoom(room);
       return;
     }
 
     setChainMessage(obstacle.nextClue);
+    void speakNarrationCue(
+      getLevelTransitionCue(room, obstacle.sourceLevel) ??
+        getNpcLevelCue(room, obstacle.sourceLevel, "success"),
+    );
     setActiveInspection(null);
   }, [activeInspection, room, session]);
 
@@ -270,8 +351,19 @@ export function RoomPlayScreen({
 
     if (inspection.action === "guide") {
       setIsGuidePanelOpen(true);
+      speakCueOnce(`${roomId}:npc-room-intro`, room.npc?.dialogue?.roomIntro ?? null);
+      return;
     }
-  }, []);
+
+    const levelNumber = inspection.obstacle?.sourceLevel;
+
+    if (typeof levelNumber === "number") {
+      speakCueOnce(
+        `${roomId}:level-${levelNumber}:intro`,
+        getNpcLevelCue(room, levelNumber, "intro"),
+      );
+    }
+  }, [room, roomId, speakCueOnce]);
 
   const buildCurrentResult = useCallback((): RoomResultStats => {
     return session.buildRoomResult();
@@ -345,6 +437,16 @@ export function RoomPlayScreen({
 
       <HeartsHud livesRemaining={session.livesRemaining} />
 
+      {room.npc?.avatarImagePath ? (
+        <NpcCompanionDock
+          npc={room.npc}
+          roomTheme={plannedRoom.theme}
+          onReplayIntro={() =>
+            void speakNarrationCue(room.npc?.dialogue?.roomIntro ?? getRoomIntroCue(room))
+          }
+        />
+      ) : null}
+
       <button
         type="button"
         className="room-help-button"
@@ -376,6 +478,7 @@ export function RoomPlayScreen({
               subject={plannedRoom.subject}
               topic={plannedRoom.topic}
               onCorrect={handleCorrectAnswer}
+              onIncorrect={handleIncorrectAnswer}
               onCallGuide={handleCallGuide}
               onAllQuestionsComplete={handlePuzzleContinue}
               canCallGuide={session.livesRemaining > 0}
@@ -462,6 +565,32 @@ function HeartsHud({ livesRemaining }: { livesRemaining: number }) {
         </span>
       ))}
     </div>
+  );
+}
+
+function NpcCompanionDock({
+  npc,
+  roomTheme,
+  onReplayIntro,
+}: {
+  npc: GeneratedRoomNpc;
+  roomTheme: string;
+  onReplayIntro: () => void;
+}) {
+  return (
+    <aside className="npc-companion-dock" aria-label={`${npc.name ?? "Guide"} companion`}>
+      <div className="npc-companion-portrait">
+        <img src={npc.avatarImagePath} alt={npc.avatarAltText ?? ""} />
+      </div>
+      <div className="npc-companion-copy">
+        <span>{npc.role ?? roomTheme}</span>
+        <strong>{npc.name ?? "Room Guide"}</strong>
+        <small>{roomTheme}</small>
+      </div>
+      <button type="button" onClick={onReplayIntro}>
+        Voice
+      </button>
+    </aside>
   );
 }
 

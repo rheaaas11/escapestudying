@@ -6,6 +6,12 @@ export type GuideHintRequest = {
   questionPrompt: string;
   studentAttempt?: string;
   existingHint?: string;
+  explanation?: string;
+  acceptedAnswers?: readonly string[];
+  guideName?: string;
+  guideRole?: string;
+  guideImageUrl?: string;
+  guideCostume?: string;
 };
 
 export type GuideHintResponse = {
@@ -14,6 +20,7 @@ export type GuideHintResponse = {
   guideImageUrl?: string;
   guideCostume: string;
   message: string;
+  source?: "ai" | "local";
 };
 
 export type GuideHintProvider = (
@@ -46,17 +53,124 @@ const GUIDE_PROFILES: Record<string, GuideProfile> = {
 };
 
 export const mockGuideHintProvider: GuideHintProvider = async (request) => {
-  const profile = getGuideProfile(`${request.roomTheme} ${request.subject}`);
-  const hint = request.existingHint?.trim();
-  const message = hint
-    ? `${hint} Think it through, then try the lock again.`
-    : "Look for the key concept in the question. The wording is pointing you toward the unlock clue.";
+  const profile = request.guideName
+    ? {
+        guideName: request.guideName,
+        guideRole: request.guideRole || "Study Guide",
+        guideImageUrl: request.guideImageUrl,
+        guideCostume: request.guideCostume || "Subject avatar selected for this generated room",
+      }
+    : getGuideProfile(`${request.roomTheme} ${request.subject}`);
+  const aiMessage = await requestAiGuideHint(request);
+
+  if (aiMessage) {
+    return {
+      ...profile,
+      message: aiMessage,
+      source: "ai",
+    };
+  }
 
   return {
     ...profile,
-    message,
+    message: buildLocalGuideHint(request),
+    source: "local",
   };
 };
+
+async function requestAiGuideHint(request: GuideHintRequest): Promise<string | null> {
+  try {
+    const response = await fetch("/api/guide-hint", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(request),
+    });
+    const data = (await response.json().catch(() => ({}))) as { message?: unknown };
+    const message = typeof data.message === "string" ? data.message.trim() : "";
+
+    return response.ok && message ? message : null;
+  } catch {
+    return null;
+  }
+}
+
+function buildLocalGuideHint(request: GuideHintRequest) {
+  const hint = conciseSentence(request.existingHint, 180);
+  const explanation = removeAcceptedAnswerLeaks(
+    conciseSentence(request.explanation, 220),
+    request.acceptedAnswers ?? [],
+  );
+  const concept = inferConceptLabel(request);
+  const subject = request.subject.toLocaleLowerCase();
+  const parts = [
+    hint
+      ? `Focus on this clue: ${hint}`
+      : `Focus on the concept being tested: ${concept}.`,
+  ];
+
+  if (explanation) {
+    parts.push(`Concept reminder: ${explanation}`);
+  }
+
+  if (subject.includes("physics")) {
+    parts.push(
+      "For Physics locks, decide whether the prompt is asking for a definition, a formula relationship, a unit, or a graph meaning; then answer that directly.",
+    );
+  } else {
+    parts.push(
+      "Identify the exact idea the question is testing, then answer with the key term or relationship rather than a sentence from the notes.",
+    );
+  }
+
+  parts.push("Local hint mode is being used because the AI guide endpoint is unavailable.");
+
+  return parts.join(" ");
+}
+
+function inferConceptLabel(request: GuideHintRequest) {
+  const prompt = request.questionPrompt
+    .replace(/[“”"']/g, "")
+    .replace(/\?/g, "")
+    .trim();
+
+  if (request.topic) {
+    return `${request.topic} -> ${prompt.slice(0, 90)}`;
+  }
+
+  return prompt.slice(0, 120) || "the current room concept";
+}
+
+function conciseSentence(value: unknown, maxLength: number) {
+  if (typeof value !== "string") {
+    return "";
+  }
+
+  const compact = value.replace(/\s+/g, " ").trim();
+
+  if (compact.length <= maxLength) {
+    return compact;
+  }
+
+  return `${compact.slice(0, maxLength - 1).trim()}...`;
+}
+
+function removeAcceptedAnswerLeaks(text: string, acceptedAnswers: readonly string[]) {
+  let sanitized = text;
+
+  for (const answer of acceptedAnswers) {
+    const trimmedAnswer = answer.trim();
+
+    if (trimmedAnswer.length < 3) {
+      continue;
+    }
+
+    sanitized = sanitized.replaceAll(trimmedAnswer, "the target concept");
+  }
+
+  return sanitized;
+}
 
 export function getGuideProfile(roomTheme: string): GuideProfile {
   const normalizedTheme = roomTheme.toLocaleLowerCase();

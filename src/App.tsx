@@ -12,6 +12,7 @@ import {
   prepareStudentUploadHandoff,
   type StudentUploadHandoff,
 } from "./features/studentUpload/studentUploadHandoff";
+import { generateRoomsFromNotes } from "./features/ai-generation/generateRoomsFromNotes";
 import { saveGrounding } from "./features/notes/noteGrounding";
 import {
   RoomPlayScreen,
@@ -31,7 +32,7 @@ type AppRoom = GeneratedRoom & {
   storyIntro: string;
 };
 
-type EnvironmentId = "chemistry" | "math" | "physics" | "history";
+type EnvironmentId = "chemistry" | "math" | "physics" | "history" | "generated";
 
 type EnvironmentCampaign = {
   id: EnvironmentId;
@@ -46,6 +47,17 @@ type EnvironmentCampaign = {
   roomStyle: string;
   aestheticPrompt: string;
   rooms: AppRoom[];
+};
+
+type AvatarPreview = {
+  imagePath: string;
+  altText: string;
+  name: string;
+  role: string;
+};
+
+type CampaignMessageVisual = AvatarPreview & {
+  roomTheme?: string;
 };
 
 const fallbackRooms = mockGeneratedRooms as GeneratedRoom[];
@@ -126,6 +138,60 @@ function getCampaignQuestionCount(campaign: EnvironmentCampaign): number {
   );
 }
 
+function getRoomAvatarPreview(room?: AppRoom): AvatarPreview | null {
+  const imagePath = readText(room?.npc?.avatarImagePath, "");
+
+  if (!imagePath) {
+    return null;
+  }
+
+  return {
+    imagePath,
+    altText: readText(room?.npc?.avatarAltText, ""),
+    name: readText(room?.npc?.name, "Room Guide"),
+    role: readText(room?.npc?.role, "Study Guide"),
+  };
+}
+
+function getCampaignAvatarPreview(campaign: EnvironmentCampaign): AvatarPreview[] {
+  const seenPaths = new Set<string>();
+  const previews: AvatarPreview[] = [];
+
+  for (const room of campaign.rooms) {
+    const preview = getRoomAvatarPreview(room);
+
+    if (!preview || seenPaths.has(preview.imagePath)) {
+      continue;
+    }
+
+    seenPaths.add(preview.imagePath);
+    previews.push(preview);
+
+    if (previews.length >= 3) {
+      break;
+    }
+  }
+
+  return previews;
+}
+
+function getRoomNpcVisual(room?: AppRoom): CampaignMessageVisual | undefined {
+  const preview = getRoomAvatarPreview(room);
+
+  if (!preview) {
+    return undefined;
+  }
+
+  return {
+    ...preview,
+    roomTheme: room?.theme,
+  };
+}
+
+function getCampaignNpcVisual(campaign: EnvironmentCampaign): CampaignMessageVisual | undefined {
+  return getRoomNpcVisual(campaign.rooms.find((room) => getRoomAvatarPreview(room)));
+}
+
 function getMockRoomBySubject(subject: string): AppRoom[] {
   return fallbackRooms
     .filter((room) => room.subject?.toLocaleLowerCase() === subject)
@@ -135,14 +201,38 @@ function getMockRoomBySubject(subject: string): AppRoom[] {
 function withEnvironmentAesthetic(room: AppRoom, campaign: Omit<EnvironmentCampaign, "rooms">): AppRoom {
   return {
     ...room,
-    theme: campaign.chamberName,
-    roomStyle: campaign.roomStyle,
-    aestheticPrompt: campaign.aestheticPrompt,
+    theme: readText(room.theme, campaign.chamberName),
+    roomStyle: readText(room.roomStyle, campaign.roomStyle),
+    aestheticPrompt: readText(
+      room.aestheticPrompt ?? room.imagePrompt,
+      campaign.aestheticPrompt,
+    ),
   };
 }
 
-function createCampaigns(physicsRooms: AppRoom[]): EnvironmentCampaign[] {
+function createCampaigns(physicsRooms: AppRoom[], generatedRooms: AppRoom[]): EnvironmentCampaign[] {
   const baseCampaigns: Array<Omit<EnvironmentCampaign, "rooms"> & { rooms: AppRoom[] }> = [
+    ...(generatedRooms.length > 0
+      ? [
+          {
+            id: "generated" as const,
+            title: "Generated Notes Environment",
+            chamberName: "Your Generated Escape",
+            subject: readText(generatedRooms[0]?.subject, "Uploaded Notes"),
+            description: "Play the escape rooms generated from your uploaded notes.",
+            sourceLabel: "Uploaded notes generator",
+            accent: "#b6ff8f",
+            roman: "★",
+            icon: "✦",
+            roomStyle: inferCampaignRoomStyle(generatedRooms[0]),
+            aestheticPrompt: readText(
+              generatedRooms[0]?.aestheticPrompt ?? generatedRooms[0]?.imagePrompt,
+              "A custom escape room generated from uploaded study notes.",
+            ),
+            rooms: generatedRooms,
+          },
+        ]
+      : []),
     {
       id: "history",
       title: "History Environment",
@@ -211,11 +301,32 @@ function createCampaigns(physicsRooms: AppRoom[]): EnvironmentCampaign[] {
   }));
 }
 
+function inferCampaignRoomStyle(room?: AppRoom): string {
+  const haystack = `${room?.subject ?? ""} ${room?.theme ?? ""} ${room?.topic ?? ""}`.toLowerCase();
+
+  if (haystack.includes("physics") || haystack.includes("orbit") || haystack.includes("space")) {
+    return "antigravity-space-lab";
+  }
+  if (haystack.includes("chem")) {
+    return "chemistry-lab";
+  }
+  if (haystack.includes("history") || haystack.includes("archive")) {
+    return "history-archive";
+  }
+  if (haystack.includes("math") || haystack.includes("vault")) {
+    return "math-vault";
+  }
+
+  return "adaptive-escape-room";
+}
+
 export default function App() {
   const [physicsRooms, setPhysicsRooms] = useState<AppRoom[]>([]);
   const [physicsLoadStatus, setPhysicsLoadStatus] = useState<string>(
     "Loading Physics campaign...",
   );
+  const [generatedRooms, setGeneratedRooms] = useState<AppRoom[]>([]);
+  const [generationStatus, setGenerationStatus] = useState<string | null>(null);
   const [selectedCampaign, setSelectedCampaign] =
     useState<EnvironmentCampaign | null>(null);
   const [uploadHandoff, setUploadHandoff] =
@@ -258,8 +369,8 @@ export default function App() {
   }, [loadPhysicsExampleRooms]);
 
   const campaigns = useMemo(
-    () => createCampaigns(physicsRooms),
-    [physicsRooms],
+    () => createCampaigns(physicsRooms, generatedRooms),
+    [generatedRooms, physicsRooms],
   );
 
   const handleSelectCampaign = useCallback((campaign: EnvironmentCampaign) => {
@@ -277,7 +388,17 @@ export default function App() {
   const handleUploadReady = useCallback((handoff: StudentUploadHandoff) => {
     saveGrounding(handoff.grounding);
     setUploadHandoff(handoff);
+    setGeneratedRooms([]);
+    setGenerationStatus(null);
     setLandingScreen("generation");
+  }, []);
+
+  const handleGeneratedRoomsReady = useCallback((rooms: GeneratedRoom[], status: string) => {
+    const normalizedRooms = dedupeRoomsById(rooms).map(normalizeRoom);
+
+    setGeneratedRooms(normalizedRooms);
+    setGenerationStatus(status);
+    setLandingScreen("rooms");
   }, []);
 
   const handleReturnToDashboard = useCallback(() => {
@@ -308,11 +429,15 @@ export default function App() {
             screen={landingScreen}
             physicsLoadStatus={physicsLoadStatus}
             uploadHandoff={uploadHandoff}
+            generationStatus={generationStatus}
             welcomeCampaign={welcomeCampaign}
             onScreenChange={setLandingScreen}
             onUploadReady={handleUploadReady}
+            onGeneratedRoomsReady={handleGeneratedRoomsReady}
             onClearUpload={() => {
               setUploadHandoff(null);
+              setGeneratedRooms([]);
+              setGenerationStatus(null);
               setLandingScreen("upload");
             }}
           >
@@ -331,19 +456,23 @@ function LandingExperience({
   screen,
   physicsLoadStatus,
   uploadHandoff,
+  generationStatus,
   welcomeCampaign,
   children,
   onScreenChange,
   onUploadReady,
+  onGeneratedRoomsReady,
   onClearUpload,
 }: {
   screen: "title" | "instructions" | "upload" | "generation" | "rooms";
   physicsLoadStatus: string;
   uploadHandoff: StudentUploadHandoff | null;
+  generationStatus: string | null;
   welcomeCampaign: EnvironmentCampaign | null;
   children: ReactNode;
   onScreenChange: (screen: "title" | "instructions" | "upload" | "generation" | "rooms") => void;
   onUploadReady: (handoff: StudentUploadHandoff) => void;
+  onGeneratedRoomsReady: (rooms: GeneratedRoom[], status: string) => void;
   onClearUpload: () => void;
 }) {
   return (
@@ -407,6 +536,7 @@ function LandingExperience({
           <RoomGenerationStep
             handoff={uploadHandoff}
             onBack={onClearUpload}
+            onGeneratedRoomsReady={onGeneratedRoomsReady}
             onStart={() => onScreenChange("rooms")}
           />
         ) : null}
@@ -417,6 +547,7 @@ function LandingExperience({
           <h2>Select Your Room</h2>
           <div className="subheading">Four chambers await · Choose wisely</div>
           <p className="landing-status">{physicsLoadStatus}</p>
+          {generationStatus ? <p className="landing-status">{generationStatus}</p> : null}
           {children}
         </div>
       </section>
@@ -706,16 +837,63 @@ function UploadNotesStep({
 function RoomGenerationStep({
   handoff,
   onBack,
+  onGeneratedRoomsReady,
   onStart,
 }: {
   handoff: StudentUploadHandoff;
   onBack: () => void;
+  onGeneratedRoomsReady: (rooms: GeneratedRoom[], status: string) => void;
   onStart: () => void;
 }) {
   const selectedNotes = handoff.payload.selectedNotes;
   const sourceNames = [
     ...new Set(Object.values(handoff.grounding).map((item) => item.sourceName)),
   ];
+  const [status, setStatus] = useState<string>(
+    "Ready to generate a playable escape-room campaign from these notes.",
+  );
+  const [error, setError] = useState<string | null>(null);
+  const [isGenerating, setIsGenerating] = useState(false);
+
+  const handleGenerateRooms = useCallback(async () => {
+    setIsGenerating(true);
+    setError(null);
+    setStatus("Generating rooms, maps, questions, narration, and NPC dialogue...");
+
+    try {
+      const result = await generateRoomsFromNotes(handoff.payload, {
+        detailLevel: "compact-openai",
+        maxRooms: 4,
+        maxLevelsPerRoom: 8,
+        maxQuestionsPerLevel: 5,
+        maxQuestionSlotsPerRoom: 24,
+      });
+      const questionCount = result.rooms.reduce(
+        (totalQuestions, room) => totalQuestions + getRoomQuestionCount(room),
+        0,
+      );
+      const sourceLabel =
+        result.source === "openai"
+          ? "OpenAI"
+          : "deterministic local fallback";
+      const message = `Generated ${result.rooms.length} playable room${
+        result.rooms.length === 1 ? "" : "s"
+      } with ${questionCount} concept questions using ${sourceLabel}.`;
+
+      setStatus(message);
+      onGeneratedRoomsReady(result.rooms, message);
+    } catch (generationError) {
+      const message =
+        generationError instanceof Error
+          ? generationError.message
+          : "Unable to generate rooms from these notes.";
+
+      setError(message);
+      setStatus("Generation could not be completed.");
+    } finally {
+      setIsGenerating(false);
+    }
+  }, [handoff.payload, onGeneratedRoomsReady]);
 
   return (
     <div className="screen-inner panel upload-panel generation-panel">
@@ -723,9 +901,9 @@ function RoomGenerationStep({
       <div className="panel-label">Room Generation</div>
       <h2>Room Generation</h2>
       <p className="instructions-copy">
-        Notes are ready for Person 2’s generator. This handoff contains the
-        selected chunks, source pages, keywords, and topic metadata. Continue
-        to pick the escape room environment.
+        Notes are ready. Generate a playable campaign with room maps,
+        dynamic levels, concept questions, ElevenLabs-ready narration, and
+        subject-matched NPC avatars.
       </p>
 
       <dl className="handoff-stats">
@@ -768,6 +946,9 @@ function RoomGenerationStep({
         </section>
       ) : null}
 
+      <p className="upload-status" role="status">{status}</p>
+      {error ? <p className="upload-error" role="alert">{error}</p> : null}
+
       <div className="step-actions">
         <button className="outline-btn" type="button" onClick={onBack}>
           Back to Upload
@@ -779,8 +960,16 @@ function RoomGenerationStep({
         >
           Export JSON
         </button>
-        <button className="primary-btn" type="button" onClick={onStart}>
-          Continue to Rooms
+        <button className="outline-btn" type="button" onClick={onStart}>
+          Use Built-In Rooms
+        </button>
+        <button
+          className="primary-btn"
+          type="button"
+          disabled={isGenerating}
+          onClick={handleGenerateRooms}
+        >
+          {isGenerating ? "Generating..." : "Generate Playable Rooms"}
         </button>
       </div>
     </div>
@@ -833,6 +1022,7 @@ function EnvironmentSelection({
           const roomCount = campaign.rooms.length;
           const isDisabled = roomCount === 0;
           const nodeClass = `map-node node-${index + 1}`;
+          const avatarPreviews = getCampaignAvatarPreview(campaign);
 
           return (
             <div
@@ -848,7 +1038,19 @@ function EnvironmentSelection({
               >
                 <div className="room-orbit">
                   <span className="roman">{campaign.roman}</span>
-                  <span className="room-icon" aria-hidden="true">{campaign.icon}</span>
+                  {avatarPreviews.length > 0 ? (
+                    <span className="room-avatar-stack" aria-hidden="true">
+                      {avatarPreviews.map((avatar) => (
+                        <img
+                          key={avatar.imagePath}
+                          src={avatar.imagePath}
+                          alt=""
+                        />
+                      ))}
+                    </span>
+                  ) : (
+                    <span className="room-icon" aria-hidden="true">{campaign.icon}</span>
+                  )}
                 </div>
                 <div className="room-meta">
                   <span className="room-name">{campaign.chamberName}</span>
@@ -1012,6 +1214,7 @@ function RoomTransitionScreen({
       body={`You collected ${formatInventory(roomResult.inventory)} and opened the route to ${nextRoom.topic}. Lives will reset for the next room.`}
       actionLabel="Continue to Next Room"
       onAction={onContinue}
+      visual={getRoomNpcVisual(nextRoom)}
       stats={[
         ["Completed room", completedRoom.theme],
         ["Next room", nextRoom.theme],
@@ -1045,6 +1248,7 @@ function CampaignCompleteScreen({
       body={`You cleared ${roomResults.length}/${campaign.rooms.length} rooms and solved the generated escape path.`}
       actionLabel="Back to environments"
       onAction={onExit}
+      visual={getCampaignNpcVisual(campaign)}
       stats={[
         ["Rooms cleared", `${roomResults.length}/${campaign.rooms.length}`],
         ["Question bank", String(getCampaignQuestionCount(campaign))],
@@ -1060,18 +1264,30 @@ function CampaignMessage({
   title,
   body,
   actionLabel,
+  visual,
   stats = [],
   onAction,
 }: {
   title: string;
   body: string;
   actionLabel: string;
+  visual?: CampaignMessageVisual;
   stats?: [string, string][];
   onAction: () => void;
 }) {
   return (
     <main className="campaign-message" aria-labelledby="campaign-message-title">
       <section>
+        {visual ? (
+          <div className="campaign-message-visual">
+            <img src={visual.imagePath} alt={visual.altText} />
+            <div>
+              <span>{visual.role}</span>
+              <strong>{visual.name}</strong>
+              {visual.roomTheme ? <small>{visual.roomTheme}</small> : null}
+            </div>
+          </div>
+        ) : null}
         <p>Campaign progress</p>
         <h1 id="campaign-message-title">{title}</h1>
         <p>{body}</p>

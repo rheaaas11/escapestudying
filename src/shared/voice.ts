@@ -293,14 +293,49 @@ export async function speakGuideMessage(text: string) {
   speakWithBrowserVoice(text);
 }
 
-async function speakWithElevenLabsProxy(text: string) {
+export type SpeakNarrationCue = {
+  text?: string;
+  elevenLabsModel?: string;
+  voiceDirection?: string;
+};
+
+export async function speakNarrationCue(cue: SpeakNarrationCue | null | undefined) {
+  const text = typeof cue?.text === "string" ? cue.text.trim() : "";
+
+  if (!text) {
+    return;
+  }
+
+  if (
+    await speakWithElevenLabsProxy(text, {
+      modelId: cue?.elevenLabsModel,
+      voiceDirection: cue?.voiceDirection,
+    })
+  ) {
+    return;
+  }
+
+  speakWithBrowserVoice(text);
+}
+
+let activeElevenLabsAudio: HTMLAudioElement | null = null;
+let activeElevenLabsAudioUrl: string | null = null;
+
+async function speakWithElevenLabsProxy(
+  text: string,
+  options: { modelId?: string; voiceDirection?: string } = {},
+) {
   try {
     const response = await fetch("/api/elevenlabs/tts", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ text }),
+      body: JSON.stringify({
+        text,
+        modelId: options.modelId,
+        voiceDirection: options.voiceDirection,
+      }),
     });
 
     if (!response.ok) {
@@ -311,16 +346,51 @@ async function speakWithElevenLabsProxy(text: string) {
     const audioUrl = URL.createObjectURL(audioBlob);
     const audio = new Audio(audioUrl);
 
+    stopActiveElevenLabsAudio();
+    activeElevenLabsAudio = audio;
+    activeElevenLabsAudioUrl = audioUrl;
     audio.addEventListener(
       "ended",
-      () => URL.revokeObjectURL(audioUrl),
+      () => {
+        if (activeElevenLabsAudio === audio) {
+          activeElevenLabsAudio = null;
+          activeElevenLabsAudioUrl = null;
+        }
+
+        URL.revokeObjectURL(audioUrl);
+      },
       { once: true },
     );
-    await audio.play();
+
+    try {
+      await audio.play();
+    } catch {
+      if (activeElevenLabsAudio === audio) {
+        stopActiveElevenLabsAudio();
+      } else {
+        URL.revokeObjectURL(audioUrl);
+      }
+
+      return false;
+    }
 
     return true;
   } catch {
     return false;
+  }
+}
+
+function stopActiveElevenLabsAudio() {
+  if (!activeElevenLabsAudio) {
+    return;
+  }
+
+  activeElevenLabsAudio.pause();
+  activeElevenLabsAudio = null;
+
+  if (activeElevenLabsAudioUrl) {
+    URL.revokeObjectURL(activeElevenLabsAudioUrl);
+    activeElevenLabsAudioUrl = null;
   }
 }
 
@@ -329,6 +399,7 @@ function speakWithBrowserVoice(text: string) {
     return;
   }
 
+  stopActiveElevenLabsAudio();
   window.speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
 

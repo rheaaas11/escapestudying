@@ -15,6 +15,10 @@ export default defineConfig({
         target: apiProxyTarget,
         changeOrigin: true,
       },
+      "/api/guide-hint": {
+        target: apiProxyTarget,
+        changeOrigin: true,
+      },
       "/api/realtime-transcription-session": {
         target: apiProxyTarget,
         changeOrigin: true,

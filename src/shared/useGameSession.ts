@@ -153,6 +153,12 @@ export function useGameSession<TRoom extends GameRoom = GameRoom>({
         topic: getRoomTopic(room),
         questionPrompt: getQuestionPrompt(question),
         existingHint: question.hint,
+        explanation: toOptionalDisplayString(question.explanation),
+        acceptedAnswers: getAcceptedAnswers(question),
+        guideName: getRoomGuideName(room),
+        guideRole: getRoomGuideRole(room),
+        guideImageUrl: getRoomGuideImageUrl(room),
+        guideCostume: getRoomGuideCostume(room),
       });
       const nextStatus = nextLives === 0 ? "failed" : status;
 
@@ -387,6 +393,22 @@ function getRoomTopic(room?: GameRoom): string {
   return toDisplayString(room?.topic ?? room?.title ?? room?.name, "Escape Room");
 }
 
+function getRoomGuideName(room?: GameRoom): string | undefined {
+  return toOptionalDisplayString(room?.npc?.name);
+}
+
+function getRoomGuideRole(room?: GameRoom): string | undefined {
+  return toOptionalDisplayString(room?.npc?.role);
+}
+
+function getRoomGuideImageUrl(room?: GameRoom): string | undefined {
+  return toOptionalDisplayString(room?.npc?.avatarImagePath);
+}
+
+function getRoomGuideCostume(room?: GameRoom): string | undefined {
+  return toOptionalDisplayString(room?.npc?.description);
+}
+
 function getMaxLevel(room?: GameRoom): number {
   const levels = room?.levels ?? [];
   const numberedLevelMax = levels.reduce((maxLevel, level) => {
@@ -430,6 +452,10 @@ function toStringArray(value?: string | readonly string[]): string[] {
 }
 
 function toDisplayString(value: unknown, fallback: string): string {
+  return toOptionalDisplayString(value) ?? fallback;
+}
+
+function toOptionalDisplayString(value: unknown): string | undefined {
   if (typeof value === "string" && value.trim().length > 0) {
     return value;
   }
@@ -438,7 +464,7 @@ function toDisplayString(value: unknown, fallback: string): string {
     return String(value);
   }
 
-  return fallback;
+  return undefined;
 }
 
 function addUnique(items: string[], item: string) {

@@ -51,27 +51,34 @@ export async function checkAnswerWithHybridGrading(
       body: JSON.stringify(request),
     });
 
+    const result = (await response.json().catch(() => ({}))) as Partial<AnswerCheckResult>;
+
     if (!response.ok) {
-      return fallbackIncorrect();
+      return normalizeAnswerCheckResult(result, "AI answer checking is unavailable.");
     }
 
-    const result = (await response.json()) as Partial<AnswerCheckResult>;
-
-    return {
-      correct: result.correct === true,
-      confidence:
-        typeof result.confidence === "number"
-          ? Math.max(0, Math.min(1, result.confidence))
-          : 0,
-      reason:
-        typeof result.reason === "string" && result.reason.trim().length > 0
-          ? result.reason
-          : "Answer was checked.",
-      source: result.source === "ai" || result.source === "exact" ? result.source : "fallback",
-    };
+    return normalizeAnswerCheckResult(result, "Answer was checked.");
   } catch {
     return fallbackIncorrect();
   }
+}
+
+function normalizeAnswerCheckResult(
+  result: Partial<AnswerCheckResult>,
+  fallbackReason: string,
+): AnswerCheckResult {
+  return {
+    correct: result.correct === true,
+    confidence:
+      typeof result.confidence === "number"
+        ? Math.max(0, Math.min(1, result.confidence))
+        : 0,
+    reason:
+      typeof result.reason === "string" && result.reason.trim().length > 0
+        ? result.reason
+        : fallbackReason,
+    source: result.source === "ai" || result.source === "exact" ? result.source : "fallback",
+  };
 }
 
 function fallbackIncorrect(): AnswerCheckResult {

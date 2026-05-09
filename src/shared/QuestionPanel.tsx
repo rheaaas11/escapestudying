@@ -28,6 +28,11 @@ export type QuestionPanelProps = {
     answer: string,
     result: AnswerCheckResult,
   ) => void;
+  onIncorrect?: (
+    question: QuestionPanelQuestion,
+    answer: string,
+    result: AnswerCheckResult,
+  ) => void;
   onCallGuide: (question: QuestionPanelQuestion) => void;
   onAllQuestionsComplete: () => void;
   canCallGuide?: boolean;
@@ -49,6 +54,7 @@ function getQuestionSignature(question: QuestionPanelQuestion, index: number) {
 export function QuestionPanel({
   questions,
   onCorrect,
+  onIncorrect,
   onCallGuide,
   onAllQuestionsComplete,
   canCallGuide = true,
@@ -138,7 +144,8 @@ export function QuestionPanel({
     setIsCheckingAnswer(false);
 
     if (!result.correct) {
-      setFeedback("Not quite. Try again.");
+      setFeedback(getIncorrectFeedback(result));
+      onIncorrect?.(currentQuestion, submittedAnswer, result);
       return;
     }
 
@@ -328,6 +335,18 @@ export function QuestionPanel({
       ) : null}
     </section>
   );
+}
+
+function getIncorrectFeedback(result: AnswerCheckResult) {
+  if (result.source === "fallback") {
+    return `Not quite. ${result.reason} Exact matching may be required until AI grading is available.`;
+  }
+
+  if (result.reason && result.reason !== "Answer was checked.") {
+    return `Not quite. ${result.reason}`;
+  }
+
+  return "Not quite. Try again.";
 }
 
 function voiceStateLabel(state: VoiceAnswerState) {

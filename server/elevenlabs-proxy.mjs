@@ -12,9 +12,10 @@ loadDotEnv();
 const PORT = Number(process.env.ELEVENLABS_PROXY_PORT ?? 8787);
 const ELEVENLABS_API_KEY = process.env.ELEVENLABS_API_KEY;
 const VOICE_ID = process.env.ELEVENLABS_VOICE_ID ?? "JBFqnCBsd6RMkjVDRZzb";
-const MODEL_ID = process.env.ELEVENLABS_MODEL_ID ?? "eleven_flash_v2_5";
-const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
+const MODEL_ID = process.env.ELEVENLABS_MODEL_ID ?? "eleven_v3";
+const OPENAI_API_KEY = process.env.OPENAI_API_KEY ?? process.env.VITE_OPENAI_API_KEY;
 const OPENAI_ANSWER_MODEL = process.env.OPENAI_ANSWER_MODEL ?? "gpt-5.2";
+const OPENAI_GUIDE_MODEL = process.env.OPENAI_GUIDE_MODEL ?? OPENAI_ANSWER_MODEL;
 const OPENAI_REALTIME_TRANSCRIPTION_MODEL =
   process.env.OPENAI_REALTIME_TRANSCRIPTION_MODEL ??
   DEFAULT_REALTIME_TRANSCRIPTION_MODEL;
@@ -35,6 +36,11 @@ const server = http.createServer(async (request, response) => {
 
   if (request.method === "POST" && request.url === "/api/answer-check") {
     await handleAnswerCheck(request, response);
+    return;
+  }
+
+  if (request.method === "POST" && request.url === "/api/guide-hint") {
+    await handleGuideHint(request, response);
     return;
   }
 
@@ -65,6 +71,10 @@ const server = http.createServer(async (request, response) => {
   try {
     const body = await readJsonBody(request);
     const text = typeof body.text === "string" ? body.text.trim() : "";
+    const modelId =
+      typeof body.modelId === "string" && body.modelId.trim().length > 0
+        ? body.modelId.trim()
+        : MODEL_ID;
 
     if (!text) {
       response.writeHead(400, { "Content-Type": "application/json" });
@@ -82,7 +92,7 @@ const server = http.createServer(async (request, response) => {
         },
         body: JSON.stringify({
           text,
-          model_id: MODEL_ID,
+          model_id: modelId,
           voice_settings: {
             stability: 0.5,
             similarity_boost: 0.75,
@@ -252,6 +262,119 @@ async function handleAnswerCheck(request, response) {
   }
 }
 
+async function handleGuideHint(request, response) {
+  try {
+    const body = await readJsonBody(request);
+    const roomTheme = toTrimmedString(body.roomTheme);
+    const subject = toTrimmedString(body.subject);
+    const chapter = toTrimmedString(body.chapter);
+    const topic = toTrimmedString(body.topic);
+    const questionPrompt = toTrimmedString(body.questionPrompt);
+    const existingHint = toTrimmedString(body.existingHint);
+    const explanation = toTrimmedString(body.explanation);
+    const guideName = toTrimmedString(body.guideName) || "Study Guide";
+    const guideRole = toTrimmedString(body.guideRole) || "Escape Room Tutor";
+    const acceptedAnswers = Array.isArray(body.acceptedAnswers)
+      ? body.acceptedAnswers
+          .filter((answer) => typeof answer === "string")
+          .map((answer) => answer.trim())
+          .filter(Boolean)
+      : [];
+
+    if (!questionPrompt) {
+      writeJson(response, 400, {
+        message: "",
+        reason: "Missing questionPrompt.",
+        source: "fallback",
+      });
+      return;
+    }
+
+    if (!isConfiguredSecret(OPENAI_API_KEY)) {
+      writeJson(response, 501, {
+        message: "",
+        reason: "Missing OPENAI_API_KEY. Falling back to local guide hints.",
+        source: "fallback",
+      });
+      return;
+    }
+
+    const upstream = await fetch("https://api.openai.com/v1/responses", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${OPENAI_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: OPENAI_GUIDE_MODEL,
+        max_output_tokens: 420,
+        instructions:
+          "You are an in-game tutor NPC for an educational escape room. Give one genuinely helpful hint for the current question. Do not reveal the final answer or accepted answer verbatim. Help the student identify the tested concept, recall the relevant rule/definition/formula, and decide what form the answer should take. Keep it under 90 words, concrete, friendly, and tied to the room/NPC persona.",
+        input: [
+          {
+            role: "user",
+            content: JSON.stringify({
+              roomTheme,
+              subject,
+              chapter,
+              topic,
+              questionPrompt,
+              existingHint,
+              explanation,
+              acceptedAnswers,
+              guideName,
+              guideRole,
+            }),
+          },
+        ],
+        text: {
+          format: {
+            type: "json_schema",
+            name: "guide_hint",
+            strict: true,
+            schema: {
+              type: "object",
+              additionalProperties: false,
+              properties: {
+                message: {
+                  type: "string",
+                  description: "A helpful tutoring hint that does not reveal the final answer.",
+                },
+              },
+              required: ["message"],
+            },
+          },
+        },
+      }),
+    });
+
+    if (!upstream.ok) {
+      const errorText = await upstream.text();
+
+      writeJson(response, upstream.status, {
+        message: "",
+        reason: parseErrorMessage(errorText) ?? "OpenAI guide hint request failed.",
+        source: "fallback",
+      });
+      return;
+    }
+
+    const data = await upstream.json();
+    const parsed = parseStructuredGuideHint(data);
+
+    writeJson(response, 200, {
+      message: parsed.message,
+      source: "ai",
+    });
+  } catch (error) {
+    writeJson(response, 500, {
+      message: "",
+      reason: error instanceof Error ? error.message : "Unknown server error",
+      source: "fallback",
+    });
+  }
+}
+
 async function handleRealtimeTranscriptionSession(response) {
   if (!isConfiguredSecret(OPENAI_API_KEY)) {
     writeJson(response, 501, {
@@ -331,6 +454,21 @@ function parseStructuredAnswerCheck(data) {
   };
 }
 
+function parseStructuredGuideHint(data) {
+  const outputText = extractOutputText(data);
+  const parsed = JSON.parse(outputText);
+  const message =
+    typeof parsed.message === "string" && parsed.message.trim().length > 0
+      ? parsed.message.trim()
+      : "";
+
+  if (!message) {
+    throw new Error("OpenAI guide response did not include a hint message.");
+  }
+
+  return { message };
+}
+
 function extractOutputText(data) {
   if (typeof data.output_text === "string" && data.output_text.trim().length > 0) {
     return data.output_text;
@@ -370,6 +508,10 @@ function isExactAcceptedAnswer(submittedAnswer, acceptedAnswers) {
 
 function normalizeAnswer(answer) {
   return String(answer).trim().toLocaleLowerCase();
+}
+
+function toTrimmedString(value) {
+  return typeof value === "string" ? value.trim() : "";
 }
 
 function isConfiguredSecret(value) {

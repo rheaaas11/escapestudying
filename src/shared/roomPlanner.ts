@@ -237,7 +237,7 @@ export function planGeneratedRoom(room: GeneratedRoom): PlannedRoom {
       room.aestheticPrompt,
       inferAestheticPrompt(subject, topic, roomStyle),
     ),
-    guideLabel: inferGuideLabel(subject, roomStyle),
+    guideLabel: textOrFallback(room.npc?.name, inferGuideLabel(subject, roomStyle)),
     finalDoorLabel: inferFinalDoorLabel(subject, roomStyle),
     keyItem,
     obstacles: plannedObstacles,

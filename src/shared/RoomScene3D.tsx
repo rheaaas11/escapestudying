@@ -126,12 +126,26 @@ const moveHotspots: Array<{
 const OBJECT_INTERACTION_DISTANCE = 2.65;
 const OBJECT_DISCOVERY_DOT = 0.56;
 
+const roomAccentVariations = [
+  { accent: "#61d8ff", accentAlt: "#ffcf70", glow: "#8ff7ff" },
+  { accent: "#ff7a90", accentAlt: "#73f7c7", glow: "#ffd166" },
+  { accent: "#8bffb2", accentAlt: "#79a7ff", glow: "#b7ffea" },
+  { accent: "#f08cff", accentAlt: "#a6e56a", glow: "#f7c7ff" },
+  { accent: "#ff9f43", accentAlt: "#58e6ff", glow: "#ffe29a" },
+  { accent: "#7dd3fc", accentAlt: "#fca5a5", glow: "#bae6fd" },
+  { accent: "#facc15", accentAlt: "#38bdf8", glow: "#fde68a" },
+  { accent: "#a7f3d0", accentAlt: "#c084fc", glow: "#ccfbf1" },
+] as const;
+
 type SceneObject = {
   objectId: string;
   action: RoomSceneAction;
   title: string;
   body: string;
   detail?: string;
+  subtitle?: string;
+  avatarImageUrl?: string;
+  avatarAltText?: string;
   obstacle?: PlannedObstacle;
   isSolved?: boolean;
   isFinalUnlocked?: boolean;
@@ -150,16 +164,20 @@ export function RoomScene3D({
   selectedObjectId,
   onInspect,
 }: RoomScene3DProps) {
-  const template = plannedRoom.roomStyle === "antigravity-space-lab"
+  const baseTemplate = plannedRoom.roomStyle === "antigravity-space-lab"
     ? roomTemplates["antigravity-space-lab"]
     : resolveRoomTemplate(room);
+  const template = useMemo(
+    () => applyRoomAccentVariation(baseTemplate, room, plannedRoom),
+    [baseTemplate, plannedRoom, room],
+  );
   const solvedSet = useMemo(() => new Set(solvedObstacleIds), [solvedObstacleIds]);
   const isFinalUnlocked = plannedRoom.obstacles.every((obstacle) =>
     solvedSet.has(obstacle.id),
   );
   const sceneObjects = useMemo(
-    () => buildSceneObjects(plannedRoom, solvedSet, isFinalUnlocked),
-    [isFinalUnlocked, plannedRoom, solvedSet],
+    () => buildSceneObjects(room, plannedRoom, solvedSet, isFinalUnlocked),
+    [isFinalUnlocked, plannedRoom, room, solvedSet],
   );
   const [hasWebGl, setHasWebGl] = useState(true);
   const [moveTarget, setMoveTarget] = useState<[number, number, number] | null>(null);
@@ -245,7 +263,47 @@ export function RoomScene3D({
   );
 }
 
+function applyRoomAccentVariation(
+  template: RoomTemplate,
+  room: GeneratedRoom,
+  plannedRoom: PlannedRoom,
+): RoomTemplate {
+  const seed = [
+    plannedRoom.roomId,
+    plannedRoom.title,
+    plannedRoom.topic,
+    plannedRoom.theme,
+    room.imagePrompt,
+    room.aestheticPrompt,
+  ]
+    .filter(Boolean)
+    .join("|");
+  const variation = roomAccentVariations[positiveHash(seed) % roomAccentVariations.length];
+
+  return {
+    ...template,
+    palette: {
+      ...template.palette,
+      accent: variation.accent,
+      accentAlt: variation.accentAlt,
+      glow: variation.glow,
+      success: template.palette.success ?? variation.accentAlt,
+    },
+  };
+}
+
+function positiveHash(value: string) {
+  let hash = 0;
+
+  for (let index = 0; index < value.length; index += 1) {
+    hash = (hash * 31 + value.charCodeAt(index)) | 0;
+  }
+
+  return Math.abs(hash);
+}
+
 function FallbackRoomScene({
+  room,
   template,
   plannedRoom,
   solvedObstacleIds,
@@ -258,8 +316,8 @@ function FallbackRoomScene({
     solvedSet.has(obstacle.id),
   );
   const sceneObjects = useMemo(
-    () => buildSceneObjects(plannedRoom, solvedSet, isFinalUnlocked),
-    [isFinalUnlocked, plannedRoom, solvedSet],
+    () => buildSceneObjects(room, plannedRoom, solvedSet, isFinalUnlocked),
+    [isFinalUnlocked, plannedRoom, room, solvedSet],
   );
 
   return (
@@ -288,6 +346,11 @@ function FallbackRoomScene({
                 onInspect(getInspection(sceneObject))
               }
             >
+              {sceneObject.action === "guide" && sceneObject.avatarImageUrl ? (
+                <span className="fallback-guide-avatar" aria-hidden="true">
+                  <img src={sceneObject.avatarImageUrl} alt="" />
+                </span>
+              ) : null}
               {sceneObject.title}
             </button>
           );
@@ -1900,6 +1963,13 @@ function InteractiveRoomObject({
           isActive={isActive}
         />
       ) : null}
+      {sceneObject.action === "guide" && sceneObject.avatarImageUrl ? (
+        <NpcGuideHologram
+          sceneObject={sceneObject}
+          template={template}
+          isActive={isActive}
+        />
+      ) : null}
       {(isNear && (isHovered || isDiscoverable || isSelected)) ? (
         <Html position={[0, sceneObject.scale[1] / 2 + 0.26, 0]} center distanceFactor={5.5}>
         <button
@@ -1915,6 +1985,43 @@ function InteractiveRoomObject({
         </button>
       </Html>
       ) : null}
+    </group>
+  );
+}
+
+function NpcGuideHologram({
+  sceneObject,
+  template,
+  isActive,
+}: {
+  sceneObject: SceneObject;
+  template: RoomTemplate;
+  isActive: boolean;
+}) {
+  const glow = paletteColor(template, "glow", "#8ff7ff");
+  const accentAlt = paletteColor(template, "accentAlt", "#b69cff");
+
+  return (
+    <group position={[0, sceneObject.scale[1] / 2 + 0.62, 0.08]}>
+      <mesh>
+        <planeGeometry args={[1.18, 1.34]} />
+        <meshBasicMaterial
+          color={glow}
+          transparent
+          opacity={isActive ? 0.22 : 0.13}
+        />
+      </mesh>
+      <mesh position={[0, 0, 0.018]}>
+        <ringGeometry args={[0.57, 0.6, 48]} />
+        <meshBasicMaterial color={accentAlt} transparent opacity={isActive ? 0.58 : 0.34} />
+      </mesh>
+      <Html position={[0, 0, 0.04]} transform center distanceFactor={4.2}>
+        <div className="room3d-guide-avatar-card" aria-hidden="true">
+          <img src={sceneObject.avatarImageUrl} alt="" />
+          <span>{sceneObject.title}</span>
+          {sceneObject.subtitle ? <small>{sceneObject.subtitle}</small> : null}
+        </div>
+      </Html>
     </group>
   );
 }
@@ -2058,18 +2165,26 @@ function ChemistryObjectFeedback({
 }
 
 function buildSceneObjects(
+  room: GeneratedRoom,
   plannedRoom: PlannedRoom,
   solvedSet: Set<string>,
   isFinalUnlocked: boolean,
 ): SceneObject[] {
   const guideSlot = actionSlots.guide;
   const exitSlot = actionSlots.exit;
+  const npc = room.npc;
   const guideObject: SceneObject = {
     objectId: "guide-hologram",
     action: "guide",
     title: plannedRoom.guideLabel,
-    body: "The guide can speak when you spend a heart from inside a question.",
-    detail: plannedRoom.aestheticPrompt,
+    subtitle: npc?.role,
+    body:
+      npc?.dialogue?.roomIntro?.text ??
+      npc?.narrationScript ??
+      "The guide is ready to help decode the room.",
+    detail: npc?.description ?? plannedRoom.aestheticPrompt,
+    avatarImageUrl: npc?.avatarImagePath,
+    avatarAltText: npc?.avatarAltText,
     order: -1,
     position: guideSlot.position,
     scale: guideSlot.scale,

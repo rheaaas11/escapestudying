@@ -34,6 +34,11 @@ Optional environment variables:
 - `ELEVENLABS_VOICE_ID`: voice to use for guide narration.
 - `ELEVENLABS_MODEL_ID`: defaults to `eleven_flash_v2_5` for quick gameplay narration.
 
+Room generation also works in the browser. It uses deterministic local fallback
+when no generation key is available. If you deliberately set
+`VITE_OPENAI_API_KEY`, uploaded notes can be sent to OpenAI from the Vite client;
+for production, move that call behind the local API proxy before using real keys.
+
 The game checks answers exactly first. If an exact match fails and the proxy has
 `OPENAI_API_KEY`, it asks the AI grader whether the answer is semantically close
 enough. If the proxy or key is unavailable, the quiz falls back to exact matching.
@@ -48,10 +53,14 @@ falls back to the browser's built-in speech voice.
 
 ## What This Builds
 
+- Uploads PDF notes, extracts study chunks, and turns the selected chunks into
+  generated escape-room campaigns.
 - Imports `generated-rooms.json`, or falls back to `src/shared/mockGeneratedRooms.json`.
-- Shows four playable rooms.
-- Lets the player clear four levels per room.
-- Each level has five questions.
+- Shows built-in subject environments plus a generated campaign after upload.
+- Supports dynamic generated room levels and question counts.
+- Uses detailed room maps, element links, level links, narration cues, and NPC
+  dialogue from the generator output when available.
+- Restricts generated NPCs to the subject avatar assets in `public/assets/npcs/`.
 - Tracks lives, AI guide calls, inventory rewards, room completion/failure, and timer.
 - Shows a themed AI guide character panel when the player spends a life.
 - Lets students speak answers with OpenAI realtime speech-to-text.
@@ -60,8 +69,6 @@ falls back to the browser's built-in speech voice.
 
 ## Not Included
 
-- Notes upload
-- AI generation
 - Image generation
 - AR
 - Leaderboard storage/management
