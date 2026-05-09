@@ -1,0 +1,579 @@
+{
+  "input": {
+    "mode": "same-subject",
+    "selectedNotes": [
+      {
+        "id": "physics-h2-notes-pages-1-6",
+        "subject": "Physics",
+        "chapter": "H2 Physics Notes",
+        "topic": "Measurements, units, uncertainties, and kinematics foundations",
+        "difficulty": "Mixed",
+        "content": "[Page 1] Physics Sun Yu Chieh June 2022 1 Introduction These are some notes for H2 Physics. Do note that these notes are by no means a substitute for actually watching lectures and practicing actual problems, they just give a summary of the H2 syllabus for Physics. 2 Measurements 2.1 Units Any physical quantity has 2 parts: Magnetic field = 1 × 10 − 4 T The 1 × 10 − 4 is the numerical magnitude , and the T is the unit . In Physics, the following units are base units : Quantity Unit Symbol Length metre m Mass kilogram kg Time second s Electrical current ampere A Temperature kelvin K Amount of substance mole mol Luminous intensity 1 candela cd They are known as base units since every other unit can be expressed in terms of these units. Such units are known as derived units (See Appendix A for a list of selected derived units). For example, the unit of force, the Newton (N) can be expressed as kg m s − 2 since F = ma . (Note the spacing between different units; without spacing between different units, some units such as metres per second m s − 1 may be confused with other units such as per millisecond ms − 1 ) For any equation in Physics to make sense, the equation must be homogeneous or dimensionally consistent ; any 2 terms that are added, subtracted or are equal (or greater/lesser than) must have the same units. (E.g. If A + B = C , then A , B and C must have the same units) These prefixes indicate decimal multiples/submultiples of base/derived units: Prefix pico nano micro milli centi deci kilo mega giga tera Symbol p n μ m c d k M G T Multiple 10 − 12 10 − 9 10 − 6 10 − 3 10 − 2 10 − 1 10 3 10 6 10 9 10 12 2.2 Estimations and Uncertainties For a numerical magnitude a × 10 b where 1 ≤ a < 10, b ∈ Z , b is the order of magnitude . For estimations, just use common sense (not much to say). Since no measurement is perfect, every measurement has some associated uncertainty , determined by the precision of the instrument. This is determined from the smallest division (if the instrument is digital), or half of the smallest division (if the instrument has a physical scale to read). Note that for length measurements, the amount 1 The candela is not in syllabus, and is in my opinion very useless and unnecessary in the first place 1\n\n[Page 2] of uncertainty is the smallest division instead, since you need 2 measurements. Instrument Uncertainty Metre ruler 0 . 1 cm Vernier calipers 0 . 01 cm Micrometer screw gauge 0 . 001 cm Digital stopwatch 0 . 01 s Electronic balance 0 . 01 g Digital multimeter/voltmeter/ammeter Depends There are 2 types of errors that may occur when taking measurements: Systemic error : This type of error results in all measurements deviating from the true value by a fixed amount. (E.g. not accounting for zero error) Random error : This type of error results in all measurements being scattered about a mean value. (E.g. fluctuations in count-rate of radioactive decay) Certain terminologies used to describe measurements or instruments: • Accuracy (of a measurement) is the degree of closeness of the mean value of measurements to the true value, and is affected by systemic error. • Precision (of a measurement) is the degree of agreement between repeated measurements of the same quantity, and is affected by random error. The precision of an instrument is the smallest unit it can measure. • Responsiveness (of an instrument) is the ability of the instrument to detect rapid variations in the measured quantity. • Sensitivity (of an instrument) is the ability of the instrument to detect small changes in the measured quantity. • Reliability (of a measurement) is a measure of the confidence that can be placed in a set of measurements, i.e. whether they are both accurate and precise. • Reproducibility (of a measurement) is the agreement between different experimenters performing the same measurement or the same experimenter performing repeated measurements of the same physical quantity. Calculation of uncertainties (in H2): For 2 independent quantities X ± ∆ X and Y ± ∆ Y , the uncertainties of derived quantities can be calculated with: • Addition/Subtraction: If Q = aX ± bY , ∆ Q = | a | ∆ X + | b | ∆ Y Note that these are absolute uncertainties and should have 1 s.f. • Products and powers 2 : If Q = aX m × Y n , ∆ Q Q = | m | ∆ X X + | n | ∆ Y Y Note that these are fractional uncertainties and should have 2 s.f. The alternate method 3 is to calculate Q max and Q min , and then just let ∆ Q = Q max − Q min 2 . Things to note when calculating uncertainty: • The quantity should be expressed to the same d.p. as the absolute uncertainty. • Percentage uncertainty is given by ∆ Q Q × 100%. • Always rearrange equations so that the quantity of interest appears on the LHS, and everything else on the RHS. 2 You can use negative exponents to derive the uncertainty for quotients. 3 I don’t like this method, since the answer one gets from this is not exactly accurate, but it’s also easy to do. Pick your poison I guess. 2\n\n[Page 3] 2.3 Scalars and Vectors A scalar quantity only has a magnitude, while a vector quantity has both a direction and a magnitude. There really isn’t anything new here that isn’t covered in H2/Y34 Math already, so I am not adding anything else here. 3 Kinematics Kinematics describes how things move (as opposed to dynamics, which studies why things move). 3.1 Linear motion Scalar Vector Distance , x Displacement , s The total length of path travelled by a body. The distance moved in a specific direction from a reference point. SI unit is metre (m) SI unit is metre (m) Speed , v Velocity , v The instantaneous speed is the rate of change of distance w.r.t. time. The instantaneous velocity is the rate of change of displacement w.r.t. time. v = dx dt v = ds dt SI unit is metres per second (m s − 1 ) SI unit is metres per second (m s − 1 ) Average speed is the total distance travelled over total time taken. Average velocity is the change in displace- ment over total time taken. ⟨ v ⟩ = ∆ x ∆ t ⟨ v ⟩ = ∆ s ∆ t - Acceleration , a There is no scalar equivalent of acceleration. The instantaneous acceleration is the rate of change of velocity w.r.t. time. a = dv dt SI unit is metres per second squared (m s − 2 ) Average acceleration is the change in ve- locity over total time taken. ⟨ a ⟩ = ∆ v ∆ t Graphs in kinematics: Graph s - t graph v - t graph a - t graph Gradient at a point Instantaneous velocity Instantaneous acceleration - Area under graph - Change in displacement Change in velocity 3\n\n[Page 4] For constant acceleration, we have these formulas: v = u + at (No s ) s = 1 2 ( u + v ) t (No a ) s = ut + 1 2 at 2 (No v ) s = vt − 1 2 at 2 (No u ) v 2 = u 2 + 2 as (No t ) The 4th formula isn’t usually taught, but can be useful sometimes. Notice that each formula is missing one of the quantities, so when given 3 quantities and asked to find a fourth, one can directly use one of the formulas to find the fourth quantity without ever finding the last missing quantity. Some common linear motions: • Free fall This is just constant acceleration downwards. • Free fall but with air resistance Air resistance is in the opposite direction as velocity, and has magnitude proportional to the velocity for slow velocities, whereas at higher velocities, the air resistance is proportional to the square of the speed. Hence, a falling object would initially experience an acceleration of g downwards, as the object gains velocity, the air resistance increases and the acceleration starts decreasing until drag force=weight, and the body attains a constant velocity (known as the terminal velocity ) since net force is 0. • Mass projected upwards with gravity and air resistance The mass would clearly have a lower maximum height and take less time to reach it compared to if there was no air resistance. Also note the time taken for the mass to fall back down would be larger than the time the mass took to reach its maximum height. • Bouncing ball (elastic) Taking upwards as positive, the velocity of the ball will decrease linearly (with gradient − g ) up until the time it reaches the floor, then the velocity suddenly spikes up to a positive velocity, which has magnitude equal to the speed of the ball just before the bounce. The velocity then decreases linearly again, and this process repeats. • Bouncing ball (inelastic) Basically the elastic case, but the ball’s speed after each bounce is lower than the speed just before that bounce. 3.2 Projectile motion Given an initial velocity of u at an angle of θ and setting the origin to be the point where the projectile is launched (with positive y -direction to be upwards and the positive x -direction to be the direction of the component of the initial velocity perpendicular to the y -axis), Coordinates of projectile after time t = u cos θ t, u sin θ t − 1 2 gt 2 Time of flight = 2 u sin θ g Range = u 2 sin 2 θ g Maximum height = u 2 sin 2 θ 2 g Note that with air resistance, the path traced out by the projectile is no longer symmetric, the maximum height reached is lower and range is also shorter. 4 Dynamics 4.1 Drawing of free-body diagrams To draw a free body diagram, remember: 4\n\n[Page 5] • Identify the body of interest, and identify all forces acting only on that body. Do not show the forces that the body exerts on other bodies, or the resultant force on the body. • Draw and label each vector representing each force clearly. Be mindful of length, direction and where each force originates. • Frequently encountered forces: – Gravity: starts from the centre of gravity, and points towards the body attracting it. In particular, if the set-up is somewhere with approximately uniform gravitational field (e.g. surface of the Earth), it points straight downwards. – Normal contact force: starts from point of contact and points perpendicular to the contact surface and passes through the body of interest. Note that if objects are said to be ”just touching”, one can assume the normal contact force is 0. – Kinetic friction: starts from contact surface and points along the contact surface, in the opposite direction as the movement of the body. – Static friction: starts from contact surface and points along contact surface, in the opposite direction as the movement of the body if friction was not present. – Drag force/Viscous force: opposite direction of movement. – Upthrust: starts from the centre of mass of the liquid replaced by the body (the centre of mass of a body with the exact same shape as the submerged part of the body, but with uniform density), and points upwards. – Tension: starts from where the string (or rope/wire) touches the body of interest and points along the length of the string (assuming string/rope/wire is massless and tension along the string/rope/wire is constant). – Elastic spring force: basically the same as a string. – Lift: Perpendicular the the surface of the aircraft wings/helicopter blades/whatever. 4.2 Newton’s laws of motion Newton’s 1st Law : An object (in equilibrium) continues in its state of rest or movement in a straight line with constant velocity. An object is said to be in equilibrium if: 1. The resultant force acting on the object is 0. 2. The resultant torque of the body about any axis is 0. In particular, Newton’s 1st law expresses the concept of inertia , which is the reluctance of a body to start moving or change its motion once it has started. Newton’s 2nd law : The (linear) momentum of a body is defined as the product of its mass m and its velocity v : p = m v The second law states that the rate of change of momentum of a body is proportional to the resulting force acting on it and occurs in the direction of the force. In SI units, the proportionality constant is 1, and: d p dt = F In particular, if the mass is constant, then F = m a Newton’s 3rd law : If body A exerts a force on body B, then body B exerts an equal and opposite force on body A. In particular, for an action-reaction pair , the 2 forces must be of the same type and are acting on different bodies. 5\n\n[Page 6] 4.3 Impulse Impulse is defined as the integral of force over time: I = Z t 1 t 0 F dt Due to Newton’s 2nd law, we have: I = ∆ p 4.4 Collisions In a head-on collision with 2 masses m 1 and m 2 , let the initial and final velocities of the masses be u 1 , u 2 and v 1 , v 2 respectively. In all collisions without external forces, momentum is conserved. In an elastic collision, the total kinetic energy is also conserved. A consequence of this is the conservation of relative speeds: u 1 − u 2 = v 2 − v 1 From this, it is possible to solve for v 1 and v 2. In an inelastic collision, kinetic energy is no longer conserved. In a completely inelastic collision, the masses stick together and have 0 relative velocity after the collision. In a super-elastic collision, the total kinetic energy of the system increases. 5 Forces 5.1 Hooke’s law For a spring with spring constant k and an extension of x , F = kx Energy stored in a spring = 1 2 kx 2 These only hold as long as the limit of proportionality is not exceeded. 5.2 Fluid statics and upthrust The density ρ is defined by ρ = m V. At a height h below the surface of a liquid with density ρ , the hydrostatic pressure experienced there is given by P = ρgh."
+      }
+    ]
+  },
+  "output": {
+    "rooms": [
+      {
+        "roomId": "physics-h2-notes-pages-1-6-room-1",
+        "subject": "Physics",
+        "chapter": "H2 Physics Notes",
+        "topic": "Measurements, units, uncertainties, and kinematics foundations",
+        "theme": "Lab Archive Escape",
+        "storyIntro": "You wake in a sealed physics archive. Three locked zones guard the exit: units, measurements, and kinematics. Solve the note-based challenges to restore the lecture power and escape.",
+        "imagePrompt": "A compact futuristic physics archive with glowing unit symbols, calibration tools, floating note cards, a central console, and three connected puzzle zones in a clean educational sci-fi style.",
+        "narrationScript": "Welcome to the archive. Every lock is built from H2 Physics foundations: units, measurements, uncertainties, and basic motion. Read the evidence, answer precisely, and keep your equations homogeneous. The exit will open only when the chain of knowledge is complete.",
+        "npc": {
+          "name": "Dr Chieh",
+          "role": "Guide Archivist",
+          "description": "A calm holographic physics tutor who explains the note fragments and points to the next lock.",
+          "narrationScript": "I am Dr Chieh, your archive guide. The notes here are summaries, not replacements for practice. Start with units, then measurement uncertainty, then motion definitions. Each correct answer restores one control node."
+        },
+        "finalEscapeCondition": "Unlock the exit gate by completing all three levels and activating the final kinematics console.",
+        "levels": [
+          {
+            "levelNumber": 1,
+            "objective": "Match base units, derived units, and dimensional consistency.",
+            "settingDescription": "A unit vault with floating symbols for SI base quantities and a Newton converter.",
+            "layoutDescription": "Intro zone with a central unit wall, a side prefix panel, and a locked converter pedestal.",
+            "entryCondition": "Enter the archive.",
+            "exitCondition": "Open the unit vault to access the measurement wing.",
+            "linkedElementIds": [
+              "el-unit-wall",
+              "el-prefix-panel",
+              "el-unit-vault-lock"
+            ],
+            "playerActions": [
+              "Inspect unit cards",
+              "Pair quantities with correct symbols",
+              "Choose the homogeneous equation"
+            ],
+            "successCriteria": [
+              "All base units identified",
+              "Newton expressed correctly as kg m s^-2",
+              "Dimensional consistency recognized"
+            ],
+            "failureState": "Wrong unit matches freeze the pedestal and reset the unit cards.",
+            "developerNotes": [
+              "Keep answers exact on symbols and spacing-sensitive unit forms.",
+              "Use concise feedback for base vs derived units."
+            ],
+            "rewardItem": "Unit Token",
+            "xpReward": 100,
+            "unlocks": [
+              "level-2",
+              "el-measurement-lock"
+            ],
+            "questions": [
+              {
+                "id": "q1-1",
+                "prompt": "Which option is the SI base unit symbol for time?",
+                "acceptedAnswers": [
+                  "s",
+                  "second"
+                ],
+                "hint": "It is listed among the base units.",
+                "explanation": "The SI base unit for time is second, symbol s.",
+                "sourceExcerpt": "Quantity Unit Symbol ... Time second s",
+                "learningObjective": "Identify SI base units and symbols.",
+                "difficulty": "Easy",
+                "relatedElementId": "el-unit-wall",
+                "implementationNotes": "Single-choice or typed short answer accepted.",
+                "xpReward": 20
+              },
+              {
+                "id": "q1-2",
+                "prompt": "What is the Newton expressed in base units?",
+                "acceptedAnswers": [
+                  "kg m s^-2",
+                  "kg m s−2",
+                  "kg m s^-2"
+                ],
+                "hint": "Use F = ma.",
+                "explanation": "Force is mass times acceleration, so N = kg m s^-2.",
+                "sourceExcerpt": "the unit of force, the Newton (N) can be expressed as kg m s − 2 since F = ma",
+                "learningObjective": "Convert a derived unit into base units.",
+                "difficulty": "Medium",
+                "relatedElementId": "el-unit-vault-lock",
+                "implementationNotes": "Allow common minus-sign variants.",
+                "xpReward": 30
+              },
+              {
+                "id": "q1-3",
+                "prompt": "What must be true for an equation to be physically meaningful when terms are added or compared?",
+                "acceptedAnswers": [
+                  "same units",
+                  "dimensionally consistent",
+                  "homogeneous"
+                ],
+                "hint": "Think unit matching.",
+                "explanation": "Physics equations must be homogeneous; terms being added, subtracted, or compared must have the same units.",
+                "sourceExcerpt": "the equation must be homogeneous or dimensionally consistent ; any 2 terms that are added, subtracted or are equal (or greater/lesser than) must have the same units",
+                "learningObjective": "Recognize dimensional consistency.",
+                "difficulty": "Medium",
+                "relatedElementId": "el-prefix-panel",
+                "implementationNotes": "Accept any standard phrasing of homogeneity/dimensional consistency.",
+                "xpReward": 30
+              }
+            ]
+          },
+          {
+            "levelNumber": 2,
+            "objective": "Interpret instrument resolution, accuracy, and uncertainty rules.",
+            "settingDescription": "A calibration lab with a digital display, a ruler scale, and a noisy count-rate monitor.",
+            "layoutDescription": "Middle zone with three instrument stations around a calibration table and a locked data drawer.",
+            "entryCondition": "Unit vault opened.",
+            "exitCondition": "Calibrate the instruments and extract the uncertainty key.",
+            "linkedElementIds": [
+              "el-calibration-table",
+              "el-accuracy-display",
+              "el-uncertainty-drawer"
+            ],
+            "playerActions": [
+              "Read the smallest division",
+              "Estimate uncertainty from instrument type",
+              "Apply decimal-place rule"
+            ],
+            "successCriteria": [
+              "Resolution identified correctly",
+              "Accuracy defined from mean to true value",
+              "Uncertainty rounded to same d.p."
+            ],
+            "failureState": "Incorrect precision causes the display to corrupt the data drawer.",
+            "developerNotes": [
+              "Use source wording for accuracy and uncertainty.",
+              "Include digital vs physical scale resolution distinction."
+            ],
+            "rewardItem": "Calibration Key",
+            "xpReward": 110,
+            "unlocks": [
+              "level-3",
+              "el-kinematics-console"
+            ],
+            "questions": [
+              {
+                "id": "q2-1",
+                "prompt": "For a digital instrument, how is the uncertainty determined?",
+                "acceptedAnswers": [
+                  "smallest division",
+                  "the smallest division"
+                ],
+                "hint": "Read the note about digital instruments.",
+                "explanation": "For a digital instrument, uncertainty is determined from the smallest division shown.",
+                "sourceExcerpt": "This is determined from the smallest division (if the instrument is digital)",
+                "learningObjective": "Recall digital instrument uncertainty rule.",
+                "difficulty": "Easy",
+                "relatedElementId": "el-accuracy-display",
+                "implementationNotes": "Do not require units.",
+                "xpReward": 20
+              },
+              {
+                "id": "q2-2",
+                "prompt": "Define accuracy of a measurement.",
+                "acceptedAnswers": [
+                  "degree of closeness of the mean value of measurements to the true value",
+                  "closeness of the mean to the true value"
+                ],
+                "hint": "It is about mean value and true value.",
+                "explanation": "Accuracy describes how close the mean measured value is to the true value, and it is affected by systematic error.",
+                "sourceExcerpt": "Accuracy (of a measurement) is the degree of closeness of the mean value of measurements to the true value, and is affected by systemic error",
+                "learningObjective": "State the definition of measurement accuracy.",
+                "difficulty": "Medium",
+                "relatedElementId": "el-calibration-table",
+                "implementationNotes": "Accept slight paraphrases; ignore typo systemic/systematic.",
+                "xpReward": 30
+              },
+              {
+                "id": "q2-3",
+                "prompt": "What should happen to the quantity when expressing uncertainty?",
+                "acceptedAnswers": [
+                  "same d.p.",
+                  "same decimal places",
+                  "same decimal place"
+                ],
+                "hint": "The note mentions decimal places.",
+                "explanation": "The quantity should be expressed to the same decimal places as the uncertainty.",
+                "sourceExcerpt": "Things to note when calculating uncertainty: • The quantity should be expressed to the same d.p",
+                "learningObjective": "Apply the decimal-place reporting rule for uncertainties.",
+                "difficulty": "Medium",
+                "relatedElementId": "el-uncertainty-drawer",
+                "implementationNotes": "Accept d.p. and decimal places phrasing.",
+                "xpReward": 30
+              }
+            ]
+          },
+          {
+            "levelNumber": 3,
+            "objective": "Solve kinematics foundation locks and force interpretation.",
+            "settingDescription": "A motion chamber with vector arrows, distance markers, and a force hologram gate.",
+            "layoutDescription": "Final zone with a motion track, a force diagram screen, and the exit gate behind a kinematics console.",
+            "entryCondition": "Measurement wing unlocked.",
+            "exitCondition": "Activate the exit gate using motion definitions and force-law answers.",
+            "linkedElementIds": [
+              "el-motion-track",
+              "el-force-screen",
+              "el-exit-gate"
+            ],
+            "playerActions": [
+              "Identify displacement and formula-use logic",
+              "Choose the correct force diagram rule",
+              "Answer Newton's law prompts"
+            ],
+            "successCriteria": [
+              "Displacement defined correctly",
+              "Missing-quantity formula use recognized",
+              "Newton's 3rd law stated correctly"
+            ],
+            "failureState": "Wrong physics statements stall the gate and reset the motion track.",
+            "developerNotes": [
+              "Keep motion definition concise and exact.",
+              "Mention do not draw action-reaction forces on the same body diagram."
+            ],
+            "rewardItem": "Escape Access Card",
+            "xpReward": 130,
+            "unlocks": [
+              "exit"
+            ],
+            "questions": [
+              {
+                "id": "q3-1",
+                "prompt": "What is displacement?",
+                "acceptedAnswers": [
+                  "the distance moved in a specific direction from a reference point"
+                ],
+                "hint": "It includes direction and a reference point.",
+                "explanation": "Displacement is distance moved in a specific direction from a reference point.",
+                "sourceExcerpt": "The distance moved in a specific direction from a reference point",
+                "learningObjective": "Define displacement in kinematics.",
+                "difficulty": "Easy",
+                "relatedElementId": "el-motion-track",
+                "implementationNotes": "Exact phrase preferred.",
+                "xpReward": 20
+              },
+              {
+                "id": "q3-2",
+                "prompt": "What should you do when a formula is missing one quantity but you are given three quantities needed to find a fourth?",
+                "acceptedAnswers": [
+                  "directly use one of the formulas to find the fourth quantity without ever finding the last missing quantity",
+                  "use one of the formulas directly"
+                ],
+                "hint": "Do not over-solve.",
+                "explanation": "The notes say you can directly use one formula to find the needed quantity without first finding another missing quantity.",
+                "sourceExcerpt": "when given 3 quantities and asked to find a fourth, one can directly use one of the formulas to find the fourth quantity without ever finding the last missing quantity",
+                "learningObjective": "Apply direct formula substitution in kinematics.",
+                "difficulty": "Medium",
+                "relatedElementId": "el-force-screen",
+                "implementationNotes": "Accept concise paraphrase of direct-use strategy.",
+                "xpReward": 30
+              },
+              {
+                "id": "q3-3",
+                "prompt": "State Newton's 3rd law.",
+                "acceptedAnswers": [
+                  "If body A exerts a force on body B, then body B exerts an equal and opposite force on body A"
+                ],
+                "hint": "Action and reaction act on different bodies.",
+                "explanation": "Newton's 3rd law says forces come in equal and opposite pairs between two interacting bodies.",
+                "sourceExcerpt": "Newton’s 3rd law : If body A exerts a force on body B, then body B exerts an equal and opposite force on body A",
+                "learningObjective": "Recall Newton's 3rd law.",
+                "difficulty": "Hard",
+                "relatedElementId": "el-exit-gate",
+                "implementationNotes": "Allow wording with 'equal and opposite reaction'.",
+                "xpReward": 40
+              }
+            ]
+          }
+        ],
+        "roomMap": {
+          "overview": "A three-zone physics archive where each zone teaches one foundation layer and unlocks the next.",
+          "layout": {
+            "overview": "Linear layout from entry to exit with one zone per level.",
+            "entryArea": "entryArea",
+            "exitArea": "exitArea",
+            "visualStyle": "Clean sci-fi archive with glowing panels, chalkboard overlays, and instrument stations.",
+            "traversalPath": [
+              "entryArea",
+              "zone-1",
+              "zone-2",
+              "zone-3",
+              "exitArea"
+            ],
+            "zones": [
+              {
+                "id": "zone-1",
+                "name": "Unit Vault",
+                "levelNumber": 1,
+                "purpose": "Teach base units, derived units, and dimensional consistency.",
+                "visualDescription": "Wall of SI symbols, prefix tiles, and a converter pedestal.",
+                "placement": "First chamber after entry.",
+                "interactableElementIds": [
+                  "el-unit-wall",
+                  "el-prefix-panel",
+                  "el-unit-vault-lock"
+                ]
+              },
+              {
+                "id": "zone-2",
+                "name": "Calibration Lab",
+                "levelNumber": 2,
+                "purpose": "Teach uncertainty, accuracy, and instrument resolution.",
+                "visualDescription": "A desk with digital readouts, scale rulers, and a count-rate monitor.",
+                "placement": "Middle chamber beyond the vault.",
+                "interactableElementIds": [
+                  "el-calibration-table",
+                  "el-accuracy-display",
+                  "el-uncertainty-drawer"
+                ]
+              },
+              {
+                "id": "zone-3",
+                "name": "Motion Chamber",
+                "levelNumber": 3,
+                "purpose": "Teach displacement, formula use, and Newton's 3rd law.",
+                "visualDescription": "Motion track, vector board, and exit gate console.",
+                "placement": "Final chamber before the exit.",
+                "interactableElementIds": [
+                  "el-motion-track",
+                  "el-force-screen",
+                  "el-exit-gate"
+                ]
+              }
+            ],
+            "spatialRelationships": [
+              {
+                "fromZoneId": "entryArea",
+                "toZoneId": "zone-1",
+                "relationship": "leads-to",
+                "requiredUnlockElementId": null,
+                "description": "Entry opens into the unit vault."
+              },
+              {
+                "fromZoneId": "zone-1",
+                "toZoneId": "zone-2",
+                "relationship": "leads-to",
+                "requiredUnlockElementId": "el-unit-vault-lock",
+                "description": "Solving unit locks opens the calibration lab."
+              },
+              {
+                "fromZoneId": "zone-2",
+                "toZoneId": "zone-3",
+                "relationship": "leads-to",
+                "requiredUnlockElementId": "el-uncertainty-drawer",
+                "description": "Calibration success reveals the motion chamber access."
+              },
+              {
+                "fromZoneId": "zone-3",
+                "toZoneId": "exitArea",
+                "relationship": "leads-to",
+                "requiredUnlockElementId": "el-exit-gate",
+                "description": "The final gate opens after the kinematics console is solved."
+              }
+            ],
+            "interactionModel": "Players inspect clues, answer questions, and unlock the next zone in a linear sequence."
+          },
+          "elements": [
+            {
+              "id": "el-unit-wall",
+              "name": "SI Unit Wall",
+              "type": "clue-object",
+              "scope": "level",
+              "levelNumber": 1,
+              "description": "Displays base and derived unit references.",
+              "gameplayPurpose": "Supports unit matching questions.",
+              "relatedQuestionIds": [
+                "q1-1",
+                "q1-2",
+                "q1-3"
+              ]
+            },
+            {
+              "id": "el-prefix-panel",
+              "name": "Prefix Panel",
+              "type": "clue-object",
+              "scope": "level",
+              "levelNumber": 1,
+              "description": "Shows metric prefixes and unit formatting.",
+              "gameplayPurpose": "Reinforces unit notation.",
+              "relatedQuestionIds": [
+                "q1-3"
+              ]
+            },
+            {
+              "id": "el-unit-vault-lock",
+              "name": "Unit Vault Lock",
+              "type": "puzzle-lock",
+              "scope": "level",
+              "levelNumber": 1,
+              "description": "Locks the first transition using unit logic.",
+              "gameplayPurpose": "Blocks progression until dimensional consistency is solved.",
+              "relatedQuestionIds": [
+                "q1-2",
+                "q1-3"
+              ]
+            },
+            {
+              "id": "el-calibration-table",
+              "name": "Calibration Table",
+              "type": "clue-object",
+              "scope": "level",
+              "levelNumber": 2,
+              "description": "Holds instrument examples and measurement notes.",
+              "gameplayPurpose": "Supports accuracy definition tasks.",
+              "relatedQuestionIds": [
+                "q2-2",
+                "q2-3"
+              ]
+            },
+            {
+              "id": "el-accuracy-display",
+              "name": "Accuracy Display",
+              "type": "puzzle-lock",
+              "scope": "level",
+              "levelNumber": 2,
+              "description": "Digital and scale readout panel for uncertainty rules.",
+              "gameplayPurpose": "Checks resolution and uncertainty logic.",
+              "relatedQuestionIds": [
+                "q2-1",
+                "q2-2"
+              ]
+            },
+            {
+              "id": "el-uncertainty-drawer",
+              "name": "Uncertainty Drawer",
+              "type": "reward-item",
+              "scope": "level",
+              "levelNumber": 2,
+              "description": "Contains the calibration key after correct reporting.",
+              "gameplayPurpose": "Rewards precision formatting.",
+              "relatedQuestionIds": [
+                "q2-3"
+              ]
+            },
+            {
+              "id": "el-motion-track",
+              "name": "Motion Track",
+              "type": "clue-object",
+              "scope": "level",
+              "levelNumber": 3,
+              "description": "Shows motion along a directed path from a reference point.",
+              "gameplayPurpose": "Supports displacement definition.",
+              "relatedQuestionIds": [
+                "q3-1",
+                "q3-2"
+              ]
+            },
+            {
+              "id": "el-force-screen",
+              "name": "Force Diagram Screen",
+              "type": "clue-object",
+              "scope": "level",
+              "levelNumber": 3,
+              "description": "Displays force law reminders and diagram rules.",
+              "gameplayPurpose": "Supports formula use and force reasoning.",
+              "relatedQuestionIds": [
+                "q3-2",
+                "q3-3"
+              ]
+            },
+            {
+              "id": "el-exit-gate",
+              "name": "Exit Gate",
+              "type": "exit-gate",
+              "scope": "room",
+              "levelNumber": null,
+              "description": "Final gate requiring the completed motion chain.",
+              "gameplayPurpose": "Ends the room after all levels are cleared.",
+              "relatedQuestionIds": [
+                "q3-3"
+              ]
+            },
+            {
+              "id": "el-npc-dr-chieh",
+              "name": "Dr Chieh",
+              "type": "npc-guide",
+              "scope": "room",
+              "levelNumber": null,
+              "description": "Holographic archivist guide for all levels.",
+              "gameplayPurpose": "Provides narrative hints and progression guidance.",
+              "relatedQuestionIds": [
+                "q1-1",
+                "q2-1",
+                "q3-1"
+              ]
+            }
+          ],
+          "elementConnections": [
+            {
+              "fromElementId": "el-npc-dr-chieh",
+              "toElementId": "el-unit-wall",
+              "relationship": "guides",
+              "description": "The guide starts the player on units."
+            },
+            {
+              "fromElementId": "el-unit-wall",
+              "toElementId": "el-unit-vault-lock",
+              "relationship": "unlocks",
+              "description": "Correct unit answers open the vault lock."
+            },
+            {
+              "fromElementId": "el-unit-vault-lock",
+              "toElementId": "el-calibration-table",
+              "relationship": "reveals",
+              "description": "Opening the vault reveals the calibration lab."
+            },
+            {
+              "fromElementId": "el-calibration-table",
+              "toElementId": "el-accuracy-display",
+              "relationship": "guides",
+              "description": "The table directs the player to uncertainty rules."
+            },
+            {
+              "fromElementId": "el-accuracy-display",
+              "toElementId": "el-uncertainty-drawer",
+              "relationship": "unlocks",
+              "description": "Correct uncertainty reporting opens the drawer."
+            },
+            {
+              "fromElementId": "el-motion-track",
+              "toElementId": "el-force-screen",
+              "relationship": "guides",
+              "description": "Motion clues lead to the force screen."
+            },
+            {
+              "fromElementId": "el-force-screen",
+              "toElementId": "el-exit-gate",
+              "relationship": "unlocks",
+              "description": "Final force and motion answers open the exit."
+            }
+          ],
+          "implementationNotes": [
+            "Questions are aligned to the provided note excerpts only.",
+            "Allow short-answer equivalences and minor punctuation variation where scientifically safe.",
+            "Keep all feedback tied to measurements, units, uncertainties, and kinematics foundations.",
+            "Use the NPC guide for hints between zones.",
+            "Ensure the build path remains strictly linear."
+          ]
+        },
+        "levelLinks": [
+          {
+            "fromLevelNumber": 1,
+            "toLevelNumber": 2,
+            "requiredElementId": "el-unit-vault-lock",
+            "unlockCondition": "All level 1 unit questions answered correctly.",
+            "transitionDescription": "The unit vault opens the calibration lab."
+          },
+          {
+            "fromLevelNumber": 2,
+            "toLevelNumber": 3,
+            "requiredElementId": "el-uncertainty-drawer",
+            "unlockCondition": "All level 2 uncertainty questions answered correctly.",
+            "transitionDescription": "The calibration drawer releases access to the motion chamber."
+          }
+        ]
+      }
+    ],
+    "roomCount": 1,
+    "roomLinks": [],
+    "source": "openai"
+  }
+}

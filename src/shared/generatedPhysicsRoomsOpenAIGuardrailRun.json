@@ -1,0 +1,2320 @@
+{
+  "input": {
+    "mode": "same-subject",
+    "selectedNotes": [
+      {
+        "id": "physics-h2-notes-pages-1-6",
+        "subject": "Physics",
+        "chapter": "H2 Physics Notes",
+        "topic": "Measurements, units, uncertainties, and kinematics foundations",
+        "difficulty": "Mixed",
+        "content": "[Page 1] Physics Sun Yu Chieh June 2022 1 Introduction These are some notes for H2 Physics. Do note that these notes are by no means a substitute for actually watching lectures and practicing actual problems, they just give a summary of the H2 syllabus for Physics. 2 Measurements 2.1 Units Any physical quantity has 2 parts: Magnetic field = 1 × 10 − 4 T The 1 × 10 − 4 is the numerical magnitude , and the T is the unit . In Physics, the following units are base units : Quantity Unit Symbol Length metre m Mass kilogram kg Time second s Electrical current ampere A Temperature kelvin K Amount of substance mole mol Luminous intensity 1 candela cd They are known as base units since every other unit can be expressed in terms of these units. Such units are known as derived units (See Appendix A for a list of selected derived units). For example, the unit of force, the Newton (N) can be expressed as kg m s − 2 since F = ma . (Note the spacing between different units; without spacing between different units, some units such as metres per second m s − 1 may be confused with other units such as per millisecond ms − 1 ) For any equation in Physics to make sense, the equation must be homogeneous or dimensionally consistent ; any 2 terms that are added, subtracted or are equal (or greater/lesser than) must have the same units. (E.g. If A + B = C , then A , B and C must have the same units) These prefixes indicate decimal multiples/submultiples of base/derived units: Prefix pico nano micro milli centi deci kilo mega giga tera Symbol p n μ m c d k M G T Multiple 10 − 12 10 − 9 10 − 6 10 − 3 10 − 2 10 − 1 10 3 10 6 10 9 10 12 2.2 Estimations and Uncertainties For a numerical magnitude a × 10 b where 1 ≤ a < 10, b ∈ Z , b is the order of magnitude . For estimations, just use common sense (not much to say). Since no measurement is perfect, every measurement has some associated uncertainty , determined by the precision of the instrument. This is determined from the smallest division (if the instrument is digital), or half of the smallest division (if the instrument has a physical scale to read). Note that for length measurements, the amount 1 The candela is not in syllabus, and is in my opinion very useless and unnecessary in the first place 1\n\n[Page 2] of uncertainty is the smallest division instead, since you need 2 measurements. Instrument Uncertainty Metre ruler 0 . 1 cm Vernier calipers 0 . 01 cm Micrometer screw gauge 0 . 001 cm Digital stopwatch 0 . 01 s Electronic balance 0 . 01 g Digital multimeter/voltmeter/ammeter Depends There are 2 types of errors that may occur when taking measurements: Systemic error : This type of error results in all measurements deviating from the true value by a fixed amount. (E.g. not accounting for zero error) Random error : This type of error results in all measurements being scattered about a mean value. (E.g. fluctuations in count-rate of radioactive decay) Certain terminologies used to describe measurements or instruments: • Accuracy (of a measurement) is the degree of closeness of the mean value of measurements to the true value, and is affected by systemic error. • Precision (of a measurement) is the degree of agreement between repeated measurements of the same quantity, and is affected by random error. The precision of an instrument is the smallest unit it can measure. • Responsiveness (of an instrument) is the ability of the instrument to detect rapid variations in the measured quantity. • Sensitivity (of an instrument) is the ability of the instrument to detect small changes in the measured quantity. • Reliability (of a measurement) is a measure of the confidence that can be placed in a set of measurements, i.e. whether they are both accurate and precise. • Reproducibility (of a measurement) is the agreement between different experimenters performing the same measurement or the same experimenter performing repeated measurements of the same physical quantity. Calculation of uncertainties (in H2): For 2 independent quantities X ± ∆ X and Y ± ∆ Y , the uncertainties of derived quantities can be calculated with: • Addition/Subtraction: If Q = aX ± bY , ∆ Q = | a | ∆ X + | b | ∆ Y Note that these are absolute uncertainties and should have 1 s.f. • Products and powers 2 : If Q = aX m × Y n , ∆ Q Q = | m | ∆ X X + | n | ∆ Y Y Note that these are fractional uncertainties and should have 2 s.f. The alternate method 3 is to calculate Q max and Q min , and then just let ∆ Q = Q max − Q min 2 . Things to note when calculating uncertainty: • The quantity should be expressed to the same d.p. as the absolute uncertainty. • Percentage uncertainty is given by ∆ Q Q × 100%. • Always rearrange equations so that the quantity of interest appears on the LHS, and everything else on the RHS. 2 You can use negative exponents to derive the uncertainty for quotients. 3 I don’t like this method, since the answer one gets from this is not exactly accurate, but it’s also easy to do. Pick your poison I guess. 2\n\n[Page 3] 2.3 Scalars and Vectors A scalar quantity only has a magnitude, while a vector quantity has both a direction and a magnitude. There really isn’t anything new here that isn’t covered in H2/Y34 Math already, so I am not adding anything else here. 3 Kinematics Kinematics describes how things move (as opposed to dynamics, which studies why things move). 3.1 Linear motion Scalar Vector Distance , x Displacement , s The total length of path travelled by a body. The distance moved in a specific direction from a reference point. SI unit is metre (m) SI unit is metre (m) Speed , v Velocity , v The instantaneous speed is the rate of change of distance w.r.t. time. The instantaneous velocity is the rate of change of displacement w.r.t. time. v = dx dt v = ds dt SI unit is metres per second (m s − 1 ) SI unit is metres per second (m s − 1 ) Average speed is the total distance travelled over total time taken. Average velocity is the change in displace- ment over total time taken. ⟨ v ⟩ = ∆ x ∆ t ⟨ v ⟩ = ∆ s ∆ t - Acceleration , a There is no scalar equivalent of acceleration. The instantaneous acceleration is the rate of change of velocity w.r.t. time. a = dv dt SI unit is metres per second squared (m s − 2 ) Average acceleration is the change in ve- locity over total time taken. ⟨ a ⟩ = ∆ v ∆ t Graphs in kinematics: Graph s - t graph v - t graph a - t graph Gradient at a point Instantaneous velocity Instantaneous acceleration - Area under graph - Change in displacement Change in velocity 3\n\n[Page 4] For constant acceleration, we have these formulas: v = u + at (No s ) s = 1 2 ( u + v ) t (No a ) s = ut + 1 2 at 2 (No v ) s = vt − 1 2 at 2 (No u ) v 2 = u 2 + 2 as (No t ) The 4th formula isn’t usually taught, but can be useful sometimes. Notice that each formula is missing one of the quantities, so when given 3 quantities and asked to find a fourth, one can directly use one of the formulas to find the fourth quantity without ever finding the last missing quantity. Some common linear motions: • Free fall This is just constant acceleration downwards. • Free fall but with air resistance Air resistance is in the opposite direction as velocity, and has magnitude proportional to the velocity for slow velocities, whereas at higher velocities, the air resistance is proportional to the square of the speed. Hence, a falling object would initially experience an acceleration of g downwards, as the object gains velocity, the air resistance increases and the acceleration starts decreasing until drag force=weight, and the body attains a constant velocity (known as the terminal velocity ) since net force is 0. • Mass projected upwards with gravity and air resistance The mass would clearly have a lower maximum height and take less time to reach it compared to if there was no air resistance. Also note the time taken for the mass to fall back down would be larger than the time the mass took to reach its maximum height. • Bouncing ball (elastic) Taking upwards as positive, the velocity of the ball will decrease linearly (with gradient − g ) up until the time it reaches the floor, then the velocity suddenly spikes up to a positive velocity, which has magnitude equal to the speed of the ball just before the bounce. The velocity then decreases linearly again, and this process repeats. • Bouncing ball (inelastic) Basically the elastic case, but the ball’s speed after each bounce is lower than the speed just before that bounce. 3.2 Projectile motion Given an initial velocity of u at an angle of θ and setting the origin to be the point where the projectile is launched (with positive y -direction to be upwards and the positive x -direction to be the direction of the component of the initial velocity perpendicular to the y -axis), Coordinates of projectile after time t = u cos θ t, u sin θ t − 1 2 gt 2 Time of flight = 2 u sin θ g Range = u 2 sin 2 θ g Maximum height = u 2 sin 2 θ 2 g Note that with air resistance, the path traced out by the projectile is no longer symmetric, the maximum height reached is lower and range is also shorter. 4 Dynamics 4.1 Drawing of free-body diagrams To draw a free body diagram, remember: 4\n\n[Page 5] • Identify the body of interest, and identify all forces acting only on that body. Do not show the forces that the body exerts on other bodies, or the resultant force on the body. • Draw and label each vector representing each force clearly. Be mindful of length, direction and where each force originates. • Frequently encountered forces: – Gravity: starts from the centre of gravity, and points towards the body attracting it. In particular, if the set-up is somewhere with approximately uniform gravitational field (e.g. surface of the Earth), it points straight downwards. – Normal contact force: starts from point of contact and points perpendicular to the contact surface and passes through the body of interest. Note that if objects are said to be ”just touching”, one can assume the normal contact force is 0. – Kinetic friction: starts from contact surface and points along the contact surface, in the opposite direction as the movement of the body. – Static friction: starts from contact surface and points along contact surface, in the opposite direction as the movement of the body if friction was not present. – Drag force/Viscous force: opposite direction of movement. – Upthrust: starts from the centre of mass of the liquid replaced by the body (the centre of mass of a body with the exact same shape as the submerged part of the body, but with uniform density), and points upwards. – Tension: starts from where the string (or rope/wire) touches the body of interest and points along the length of the string (assuming string/rope/wire is massless and tension along the string/rope/wire is constant). – Elastic spring force: basically the same as a string. – Lift: Perpendicular the the surface of the aircraft wings/helicopter blades/whatever. 4.2 Newton’s laws of motion Newton’s 1st Law : An object (in equilibrium) continues in its state of rest or movement in a straight line with constant velocity. An object is said to be in equilibrium if: 1. The resultant force acting on the object is 0. 2. The resultant torque of the body about any axis is 0. In particular, Newton’s 1st law expresses the concept of inertia , which is the reluctance of a body to start moving or change its motion once it has started. Newton’s 2nd law : The (linear) momentum of a body is defined as the product of its mass m and its velocity v : p = m v The second law states that the rate of change of momentum of a body is proportional to the resulting force acting on it and occurs in the direction of the force. In SI units, the proportionality constant is 1, and: d p dt = F In particular, if the mass is constant, then F = m a Newton’s 3rd law : If body A exerts a force on body B, then body B exerts an equal and opposite force on body A. In particular, for an action-reaction pair , the 2 forces must be of the same type and are acting on different bodies. 5\n\n[Page 6] 4.3 Impulse Impulse is defined as the integral of force over time: I = Z t 1 t 0 F dt Due to Newton’s 2nd law, we have: I = ∆ p 4.4 Collisions In a head-on collision with 2 masses m 1 and m 2 , let the initial and final velocities of the masses be u 1 , u 2 and v 1 , v 2 respectively. In all collisions without external forces, momentum is conserved. In an elastic collision, the total kinetic energy is also conserved. A consequence of this is the conservation of relative speeds: u 1 − u 2 = v 2 − v 1 From this, it is possible to solve for v 1 and v 2. In an inelastic collision, kinetic energy is no longer conserved. In a completely inelastic collision, the masses stick together and have 0 relative velocity after the collision. In a super-elastic collision, the total kinetic energy of the system increases. 5 Forces 5.1 Hooke’s law For a spring with spring constant k and an extension of x , F = kx Energy stored in a spring = 1 2 kx 2 These only hold as long as the limit of proportionality is not exceeded. 5.2 Fluid statics and upthrust The density ρ is defined by ρ = m V. At a height h below the surface of a liquid with density ρ , the hydrostatic pressure experienced there is given by P = ρgh."
+      },
+      {
+        "id": "physics-h2-notes-pages-7-12",
+        "subject": "Physics",
+        "chapter": "H2 Physics Notes",
+        "topic": "Dynamics, forces, moments, work, energy, and power",
+        "difficulty": "Hard",
+        "content": "[Page 7] The total pressure is thus: P total = P atm + ρgh The upthrust is the vertical upwards force exerted on a body by a fluid when it is partially/fully submerged in said fluid, due to fluid pressure. Archimedes Principle states that the upthrust on a body by a fluid is equal to the weight of the fluid displaced by the body, i.e. F upthrust = ρgV submerged where V submerged is the volume of the body submerged in the fluid. Note that when an object is floating, the upthrust is equal in magnitude and opposite in direction to the weight of the object. 5.3 Viscous forces The viscous force F v depends on the speed of the object, the shape of the object and the viscosity of the fluid. Note that at low speeds, F v ∝ v , while at high speeds, F v ∝ v 2 . Thus, as an object falls from rest through a viscous fluid, its velocity will eventually reach terminal velocity , a velocity such that its velocity cannot increase any further. 5.4 Equilibrium A body is said to be in equilibrium if it is in both translational and rotational equilibrium. A body is in translational equilibrium if the resultant force acting on the body is 0. Thus, the vector sum of all the forces acting on the body must add up to 0. A body is in rotational equilibrium if the resultant moments acting the body about any axis is 0. The moment of a force is defined by the product of the force and the perpendicular distance of the line of action of the force from the axis. A couple is a pair of equal and opposite forces whose lines of action do not coincide. The torque of a couple is defined as the product of the magnitude as one of the forces and the perpendicular distance between the forces, or Torque of couple = F d. 5.5 Centre of gravity The centre of gravity is the point where the whole weight of the body appears to act. 6 Work, Energy and Power 6.1 Work If a constant force F acts on a body at an angle of θ to the horizontal and pushes the body horizontally with a displacement of s, the work done is W = F s cos θ. More generally, if the force is variable, the work done over a displacement is W = integral F ds. [Page 8] The work done by an external force on a spring compressing it by x is W = 1/2 kx2. The work done by a gas expanding by volume ∆V and constant pressure p is W = p∆V. 6.2 Energy The kinetic energy of a body is Ek = 1/2 mv2. The gravitational potential energy at height h is Ep = mgh. The elastic potential energy stored in a spring compressed by x is UE = 1/2 kx2. The Principle of Conservation of Energy states that energy cannot be created or destroyed, and can only be converted from one form to another. The efficiency η of a machine is useful energy output over total energy input times 100%. 6.3 Power Power is the rate of work done or energy converted with respect to time: P = dW/dt. If a constant force moves a body at velocity v, power output P = Fv. 7 Circular motion Angular velocity ω is the rate of change of angular displacement. Uniform circular motion is when ω is constant. The period T is the time taken to complete 1 revolution, and the frequency f is the number of revolutions per unit time. T = 1/f. [Page 9] For uniform circular motion, f = ω/2π, T = 2π/ω, tangential velocity v = rω, centripetal acceleration a = vω = rω2 = v2/r, and centripetal force F = ma = mvω = mrω2 = mv2/r. The centripetal force is not a new force, it is whatever keeps the body in rotation, such as gravitational force or tension. 8 Gravitational field Newton’s law of gravitation states that two point masses attract each other with a force directly proportional to the product of their masses and inversely proportional to the square of the distance between them. F = Gm1m2/r2. Gravitational field strength g at a point is gravitational force per unit mass, g = F/m. For a point mass, g = GM/r2. [Page 10] Gravitational potential energy is the work by an external force needed to bring a mass from infinity to that point. The gravitational potential is work per unit mass. Escape velocity is the minimum speed needed for an object to escape gravitational influence. Kepler’s third law says T2 is proportional to r3. A geostationary satellite orbits Earth with a 24 hour period, directly above the Equator and in Earth's rotation direction. [Page 11] Simple harmonic motion is motion about a fixed point such that acceleration is proportional to displacement and directed towards the fixed point: a = -ω2x. Amplitude is maximum displacement from equilibrium. Period is time for one oscillation and frequency is oscillations per unit time. T = 1/f = 2π/ω. [Page 12] Damping removes energy from an oscillating system. Light damping gives exponentially decaying oscillations, critical damping returns to equilibrium in the shortest time without oscillating, and heavy damping returns slowly without oscillating. Forced oscillations occur when a body is subjected to a periodic external driving force. Resonance occurs when the driving frequency equals the natural frequency."
+      },
+      {
+        "id": "physics-h2-notes-pages-13-17",
+        "subject": "Physics",
+        "chapter": "H2 Physics Notes",
+        "topic": "Circular motion, gravity, oscillations, and waves",
+        "difficulty": "Hard",
+        "content": "[Page 13] Heavy damping results in no oscillations, and the system will return to equilibrium slowly. To maintain oscillations with damping, energy may be supplied as a driving force. Forced oscillations occur when a body is subjected to a periodic external driving force and oscillates at the driving frequency. Resonance occurs when a system responds at maximum amplitude to an external driving force when the driving frequency equals the natural frequency. 10 Wave motion A wave is a disturbance that travels through a medium from one location to another as energy transport. Progressive waves transport energy in the direction of wave propagation. Particles of the medium do not move along the wave; they oscillate about equilibrium positions. Displacement is distance in a specific direction from initial position. Amplitude is maximum displacement. Period is time for one complete oscillation. [Page 14] Frequency is oscillations per unit time and f = 1/T. Wavelength is the distance between consecutive points in phase. Speed is v = fλ. Phase angle measures fraction of a cycle completed. Wavefront joins points in phase and is perpendicular to propagation. A progressive wave can be represented as displacement vs distance or displacement vs time. Particles are in phase when they execute the same motion at the same time. Anti-phase means phase difference π rad or 180 degrees. Intensity is rate of energy transfer per unit area normal to energy transfer. For a point source emitting radially, I = P / 4πr2 and follows inverse square law. Intensity is proportional to A2f2. A transverse wave has particles oscillating perpendicular to energy transfer. Examples include electromagnetic waves and pulses in ropes. Transverse waves can be polarised. [Page 15] Malus' law: when polarised light is incident on a second polariser at angle ϕ, the resultant amplitude is A = A0 cos ϕ and intensity I = I0 cos2ϕ. A longitudinal wave has particles oscillating parallel to energy transfer. Examples include sound and longitudinal pulses in springs. Longitudinal waves do not experience polarisation. Compressions are where particles are closer together and rarefactions where they are further apart. 11 Superposition The principle of superposition states that when two or more waves meet, resultant displacement equals the vector sum of individual displacements. 11.1 Stationary waves A stationary wave is produced by superposition of two progressive waves of same type, frequency, amplitude and speed, travelling along the same line in opposite directions. [Page 16] An antinode is where amplitude is maximum, and a node is where amplitude is zero. The wave profile does not propagate. Particles except nodes oscillate with same frequency but different amplitudes. Component waves arrive in phase at antinodes and in antiphase at nodes. Between adjacent nodes, all particles oscillate in phase. Distance between adjacent nodes is half a wavelength. Particles in neighbouring segments vibrate π rad out of phase. In strings fixed at two ends, nodes are produced at the ends. Fundamental mode is the simplest vibration. Harmonics are multiples of the fundamental frequency. [Page 17] Stationary waves in strings and open pipes have λn = 2L/n and fn = n(v/2L). For closed pipes, only odd harmonics occur, with λ(2n-1)=4L/(2n-1)."
+      },
+      {
+        "id": "physics-h2-notes-pages-18-22",
+        "subject": "Physics",
+        "chapter": "H2 Physics Notes",
+        "topic": "Electricity, fields, quantum, nuclear physics, and appendices",
+        "difficulty": "Hard",
+        "content": "[Page 18] Stationary waves in closed pipes have fundamental wavelength λ1 = 4L and frequency f1 = v/4L. Higher modes are odd harmonics only. Diffraction is the bending of waves after passing through an aperture or around an obstacle. It generally occurs when the wavelength is of the same order of magnitude as the aperture or obstacle. [Page 19] Waves are coherent when they have a constant phase difference. Interference is superposition of waves producing a resultant wave. Two coherent waves may produce constructive interference if they arrive with phase difference 0, or destructive interference if phase difference is π. Conditions for observable interference patterns: sources must be coherent, waves must have similar amplitudes, waves must overlap and be of same type, and electromagnetic waves must be unpolarised or polarised in same direction. In two-source interference, constructive interference occurs on antinodal lines and destructive interference on nodal lines. Path difference determines maxima and minima. [Page 20] Young's double slit experiment uses a monochromatic source behind a single slit then double slit. Light from the double slit is coherent and forms a sustained interference pattern. Fringe spacing x = λD/a. The formula applies when rays are almost parallel and angles are small. Diffraction gratings have many parallel equally spaced slits; maxima satisfy d sin θn = nλ. White light through a grating splits into component colours from first order onwards. Single slit diffraction follows Huygens' principle: every point on a wavefront acts as a secondary source. For single slit width b, dark fringes occur at sin θ = mλ/b. [Page 21] Rayleigh criterion states that two images are just resolved when the central maximum of one diffraction pattern falls on the first minimum of the other. The minimum angular separation is approximately θmin = λ/b. [Page 22] Selected derived units include hertz Hz as s−1, newton N as kg m s−2, pascal Pa as kg m−1 s−2, joule J as kg m2 s−2, watt W as kg m2 s−3, coulomb C as A s, volt V as kg m2 s−3 A−1, ohm Ω as kg m2 s−3 A−2, tesla T as kg s−2 A−1, weber Wb as kg m2 s−2 A−1, and henry H as kg m2 s−2 A−2."
+      }
+    ]
+  },
+  "output": {
+    "rooms": [
+      {
+        "roomId": "physics-h2-measurements-kinematics-vault",
+        "subject": "Physics",
+        "chapter": "H2 Physics Notes",
+        "topic": "Measurements, units, uncertainties, and kinematics foundations",
+        "theme": "Lab vault escape",
+        "storyIntro": "You wake in a sealed training lab where each door responds to physics mastery. To escape, you must restore the measurement systems, tame uncertainty, and unlock the motion core.",
+        "imagePrompt": "A futuristic physics laboratory vault with glowing measurement panels, scale instruments, a motion core, floating unit symbols, and three locked gates connected by neon pathways.",
+        "narrationScript": "Welcome to the lab vault. The doors are dormant, but the systems still remember physics. Restore the units, measure uncertainty correctly, and stabilize the motion core. Every correct answer powers a lock. Every lock brings you closer to escape.",
+        "npc": {
+          "name": "Dr. Chieh",
+          "role": "Guide AI",
+          "description": "A calm holographic physics tutor who explains instrument behavior, uncertainty rules, and motion fundamentals.",
+          "narrationScript": "I will guide you through the vault. Start with quantities and units, then handle measurement error, and finally stabilize motion with force and acceleration concepts. Stay precise: the lab only opens for correct reasoning."
+        },
+        "finalEscapeCondition": "Activate the exit gate by completing all three levels and collecting the motion core key.",
+        "levels": [
+          {
+            "levelNumber": 1,
+            "objective": "Restore the unit console by matching quantities, units, prefixes, and dimensional consistency.",
+            "settingDescription": "A bright calibration chamber with unit tiles, a prefix panel, and a locked equation scanner.",
+            "layoutDescription": "A linear entry hall leading to a unit console, then a prefix bridge to a locked equation gate.",
+            "entryCondition": "Enter the vault through the dormant entry lock.",
+            "exitCondition": "The unit console confirms all quantity-unit matches and the equation scanner accepts a homogeneous relation.",
+            "linkedElementIds": [
+              "el-entry-lock",
+              "el-unit-console",
+              "el-prefix-panel",
+              "el-equation-scanner"
+            ],
+            "playerActions": [
+              "Match physical quantities to base or derived units.",
+              "Select correct prefixes for scale changes.",
+              "Check whether an equation is dimensionally consistent.",
+              "Submit the validated unit code."
+            ],
+            "successCriteria": [
+              "All unit matches are correct.",
+              "The chosen prefixes preserve value scaling.",
+              "The equation passes homogeneity check."
+            ],
+            "failureState": "The console flashes mismatch warnings and resets the unit tiles.",
+            "developerNotes": [
+              "Keep this level fast and visual.",
+              "Use one check for unit parts, one for base units, one for dimensional consistency."
+            ],
+            "rewardItem": "Unit Seal",
+            "xpReward": 120,
+            "unlocks": [
+              "el-uncertainty-bench"
+            ],
+            "questions": [
+              {
+                "id": "q1-1",
+                "prompt": "What are the two parts of any physical quantity, and what does each part represent?",
+                "acceptedAnswers": [
+                  "numerical magnitude and unit",
+                  "magnitude and unit",
+                  "number and unit"
+                ],
+                "hint": "Think of a measured value written with a symbol after the number.",
+                "explanation": "A physical quantity consists of a numerical magnitude and a unit.",
+                "sourceExcerpt": "Any physical quantity has 2 parts: Magnetic field = 1 × 10 − 4 T The 1 × 10 − 4 is the numerical magnitude , and the T is the unit",
+                "learningObjective": "Identify the structure of a measured physical quantity.",
+                "difficulty": "Easy",
+                "relatedElementId": "el-unit-console",
+                "implementationNotes": "Accept equivalent phrasing that distinguishes value and unit.",
+                "xpReward": 20
+              },
+              {
+                "id": "q1-2",
+                "prompt": "Why must a physics equation be dimensionally consistent?",
+                "acceptedAnswers": [
+                  "because added or compared terms must have the same units",
+                  "because all terms in an equation must share the same units",
+                  "to ensure the equation is homogeneous"
+                ],
+                "hint": "Check what must match when terms are added, subtracted, or compared.",
+                "explanation": "An equation is valid only when terms being added, subtracted, or compared have matching units.",
+                "sourceExcerpt": "For any equation in Physics to make sense, the equation must be homogeneous or dimensionally consistent ; any 2 terms that are added, subtracted or are equal (or greater/lesser than) must have the same units.",
+                "learningObjective": "Apply the rule of dimensional consistency in equations.",
+                "difficulty": "Medium",
+                "relatedElementId": "el-equation-scanner",
+                "implementationNotes": "Do not require the word homogeneous if the idea is clearly stated.",
+                "xpReward": 20
+              },
+              {
+                "id": "q1-3",
+                "prompt": "A force is expressed in base units. What is the SI base-unit form of the newton?",
+                "acceptedAnswers": [
+                  "kg m s^-2",
+                  "kg m s−2",
+                  "kilogram metre second^-2",
+                  "kilogram meter second^-2"
+                ],
+                "hint": "Use the relation between force, mass, and acceleration.",
+                "explanation": "Since F = ma, the newton can be written as kg m s^-2.",
+                "sourceExcerpt": "For example, the unit of force, the Newton (N) can be expressed as kg m s − 2 since F = ma .",
+                "learningObjective": "Convert a derived unit into base units using a physical relation.",
+                "difficulty": "Medium",
+                "relatedElementId": "el-prefix-panel",
+                "implementationNotes": "Accept spacing and exponent formatting variants.",
+                "xpReward": 20
+              }
+            ]
+          },
+          {
+            "levelNumber": 2,
+            "objective": "Calibrate the uncertainty bench by choosing the correct uncertainty rules and error classifications.",
+            "settingDescription": "A dim measurement bay with a ruler rail, digital readout, and drifting error indicators.",
+            "layoutDescription": "A middle chamber containing an uncertainty bench, then a comparison desk, then a reliability gate.",
+            "entryCondition": "The unit seal opens the measurement bay.",
+            "exitCondition": "The uncertainty calculator accepts the correct instrument rules and error labels.",
+            "linkedElementIds": [
+              "el-uncertainty-bench",
+              "el-error-dial",
+              "el-precision-display",
+              "el-reliability-gate"
+            ],
+            "playerActions": [
+              "Choose the uncertainty rule for each instrument.",
+              "Classify errors as systematic or random.",
+              "Compare accuracy, precision, responsiveness, and sensitivity.",
+              "Enter the corrected uncertainty pattern."
+            ],
+            "successCriteria": [
+              "Instrument uncertainty is chosen correctly.",
+              "Error types are correctly identified.",
+              "Measurement-quality terms are not confused."
+            ],
+            "failureState": "The bench shows noisy traces and the measurement locks re-randomize.",
+            "developerNotes": [
+              "Focus on instrument uncertainty, not propagation yet.",
+              "Include one distinction between sensitivity and responsiveness."
+            ],
+            "rewardItem": "Calibration Token",
+            "xpReward": 140,
+            "unlocks": [
+              "el-motion-core"
+            ],
+            "questions": [
+              {
+                "id": "q2-1",
+                "prompt": "How is instrument uncertainty determined for a digital instrument and for a physical scale instrument?",
+                "acceptedAnswers": [
+                  "smallest division for digital and half the smallest division for physical scale",
+                  "smallest division for digital, half smallest division for scale",
+                  "digital uses smallest division; scale uses half smallest division"
+                ],
+                "hint": "One type is read directly from the display; the other is read from graduations.",
+                "explanation": "Digital instruments use the smallest division, while instruments with a physical scale use half the smallest division.",
+                "sourceExcerpt": "This is determined from the smallest division (if the instrument is digital), or half of the smallest division (if the instrument has a physical scale to read)",
+                "learningObjective": "Apply the correct rule for reading instrument uncertainty.",
+                "difficulty": "Easy",
+                "relatedElementId": "el-uncertainty-bench",
+                "implementationNotes": "Accept concise equivalent statements.",
+                "xpReward": 20
+              },
+              {
+                "id": "q2-2",
+                "prompt": "What is the difference between systematic error and random error?",
+                "acceptedAnswers": [
+                  "systematic error shifts all results by a fixed amount; random error scatters results about a mean",
+                  "systematic error is a fixed offset; random error causes scatter",
+                  "fixed deviation versus scatter about the mean"
+                ],
+                "hint": "One affects every reading in the same way; the other causes spread.",
+                "explanation": "Systematic error causes a fixed deviation from the true value, while random error causes readings to vary around a mean.",
+                "sourceExcerpt": "Systemic error : This type of error results in all measurements deviating from the true value by a fixed amount. ... Random error : This type of error results in all measurements being scattered about a mean value.",
+                "learningObjective": "Distinguish systematic and random errors in measurements.",
+                "difficulty": "Medium",
+                "relatedElementId": "el-error-dial",
+                "implementationNotes": "Treat 'systemic' as the note's wording but allow the standard 'systematic'.",
+                "xpReward": 20
+              },
+              {
+                "id": "q2-3",
+                "prompt": "Which measurement property is the closeness of the mean value to the true value, and which property is agreement among repeated readings?",
+                "acceptedAnswers": [
+                  "accuracy and precision",
+                  "accuracy then precision"
+                ],
+                "hint": "One is about truth; the other is about spread.",
+                "explanation": "Accuracy is closeness to the true value, and precision is agreement among repeated measurements.",
+                "sourceExcerpt": "Accuracy (of a measurement) is the degree of closeness of the mean value of measurements to the true value ... Precision (of a measurement) is the degree of agreement between repeated measurements of the same quantity",
+                "learningObjective": "Compare accuracy and precision.",
+                "difficulty": "Medium",
+                "relatedElementId": "el-precision-display",
+                "implementationNotes": "Require both terms in correct order.",
+                "xpReward": 20
+              }
+            ]
+          },
+          {
+            "levelNumber": 3,
+            "objective": "Stabilize the motion core by answering kinematics, force, and momentum checks.",
+            "settingDescription": "A reactor hall with a motion core, a force vector dais, and a final exit gate.",
+            "layoutDescription": "A final chamber with a motion core at center, a force indicator on one side, and the exit gate beyond the core.",
+            "entryCondition": "The calibration token activates the motion chamber.",
+            "exitCondition": "The core is stabilized and the exit gate receives the escape key.",
+            "linkedElementIds": [
+              "el-motion-core",
+              "el-force-vector-dais",
+              "el-contact-force-marker",
+              "el-exit-gate"
+            ],
+            "playerActions": [
+              "Explain instantaneous acceleration.",
+              "Predict the motion of a falling object with drag.",
+              "Identify the normal contact force direction.",
+              "Apply conservation of momentum in a collision.",
+              "Unlock the exit gate."
+            ],
+            "successCriteria": [
+              "Acceleration is defined correctly.",
+              "Drag and terminal-speed behavior are recognized.",
+              "Force directions are correct.",
+              "Momentum conservation is applied to collisions without external forces."
+            ],
+            "failureState": "The core surges, the force vectors invert, and the gate re-locks.",
+            "developerNotes": [
+              "Use one conceptual motion question, one force-direction question, one momentum question.",
+              "Keep the final lock visually distinct from earlier levels."
+            ],
+            "rewardItem": "Motion Core Key",
+            "xpReward": 160,
+            "unlocks": [
+              "el-exit-gate"
+            ],
+            "questions": [
+              {
+                "id": "q3-1",
+                "prompt": "What is instantaneous acceleration?",
+                "acceptedAnswers": [
+                  "rate of change of velocity with respect to time",
+                  "rate of change of velocity w.r.t. time",
+                  "d(v)/dt"
+                ],
+                "hint": "Think of how velocity changes at a specific moment.",
+                "explanation": "Instantaneous acceleration is the rate of change of velocity with respect to time.",
+                "sourceExcerpt": "The instantaneous acceleration is the rate of change of velocity w.r.t",
+                "learningObjective": "Define instantaneous acceleration in kinematics.",
+                "difficulty": "Easy",
+                "relatedElementId": "el-motion-core",
+                "implementationNotes": "Accept symbolic derivative form if meaning is clear.",
+                "xpReward": 20
+              },
+              {
+                "id": "q3-2",
+                "prompt": "In a falling object with air resistance, what happens to acceleration as speed increases and terminal speed is approached?",
+                "acceptedAnswers": [
+                  "acceleration decreases from g and tends to zero when drag equals weight",
+                  "it starts at g downward then decreases until drag equals weight",
+                  "it decreases as drag increases and becomes constant velocity at terminal speed"
+                ],
+                "hint": "Compare weight and drag as the object speeds up.",
+                "explanation": "A falling object initially accelerates downward at g, but as drag increases the acceleration decreases until drag equals weight and constant velocity is reached.",
+                "sourceExcerpt": "Hence, a falling object would initially experience an acceleration of g downwards, as the object gains velocity, the air resistance increases and the acceleration starts decreasing until drag force=weight, and the body attains a constant velocity (known as...)",
+                "learningObjective": "Explain terminal behavior in falling motion with drag.",
+                "difficulty": "Medium",
+                "relatedElementId": "el-force-vector-dais",
+                "implementationNotes": "Allow references to terminal velocity or constant velocity.",
+                "xpReward": 20
+              },
+              {
+                "id": "q3-3",
+                "prompt": "What happens to momentum in a collision when no external forces act on the system?",
+                "acceptedAnswers": [
+                  "momentum is conserved",
+                  "total momentum remains constant",
+                  "the system's momentum before and after the collision is the same"
+                ],
+                "hint": "Focus on the total system, not individual objects.",
+                "explanation": "In collisions without external forces, total momentum is conserved.",
+                "sourceExcerpt": "In all collisions without external forces, momentum is conserved",
+                "learningObjective": "Apply conservation of momentum to isolated collisions.",
+                "difficulty": "Easy",
+                "relatedElementId": "el-exit-gate",
+                "implementationNotes": "Accept any statement of total momentum conservation.",
+                "xpReward": 20
+              }
+            ]
+          }
+        ],
+        "roomMap": {
+          "overview": "A three-chamber physics vault where the player progresses from units to uncertainty to motion.",
+          "layout": {
+            "overview": "Linear lab path with three sequential zones separated by locks.",
+            "entryArea": "entryArea",
+            "exitArea": "exitArea",
+            "visualStyle": "Neon scientific bunker with holographic panels and clean instrument surfaces.",
+            "traversalPath": [
+              "entryArea",
+              "zone-1",
+              "zone-2",
+              "zone-3",
+              "exitArea"
+            ],
+            "zones": [
+              {
+                "id": "zone-1",
+                "name": "Unit Calibration Chamber",
+                "levelNumber": 1,
+                "purpose": "Teach quantity-unit structure and dimensional consistency.",
+                "visualDescription": "Floating unit symbols, prefix tiles, and a glowing equation scanner.",
+                "placement": "Near the entry lock.",
+                "interactableElementIds": [
+                  "el-entry-lock",
+                  "el-unit-console",
+                  "el-prefix-panel",
+                  "el-equation-scanner"
+                ]
+              },
+              {
+                "id": "zone-2",
+                "name": "Uncertainty Bench",
+                "levelNumber": 2,
+                "purpose": "Teach uncertainty rules and measurement quality terms.",
+                "visualDescription": "A bench with digital and analog instruments, noise traces, and error dials.",
+                "placement": "Middle chamber after the unit gate.",
+                "interactableElementIds": [
+                  "el-uncertainty-bench",
+                  "el-error-dial",
+                  "el-precision-display",
+                  "el-reliability-gate"
+                ]
+              },
+              {
+                "id": "zone-3",
+                "name": "Motion Core Hall",
+                "levelNumber": 3,
+                "purpose": "Teach acceleration, drag, contact force, and momentum.",
+                "visualDescription": "A central reactor core with force arrows and an exit gate beyond it.",
+                "placement": "Deep vault chamber before escape.",
+                "interactableElementIds": [
+                  "el-motion-core",
+                  "el-force-vector-dais",
+                  "el-contact-force-marker",
+                  "el-exit-gate"
+                ]
+              }
+            ],
+            "spatialRelationships": [
+              {
+                "fromZoneId": "entryArea",
+                "toZoneId": "zone-1",
+                "relationship": "leads-to",
+                "requiredUnlockElementId": "el-entry-lock",
+                "description": "The entry lock opens into the unit calibration chamber."
+              },
+              {
+                "fromZoneId": "zone-1",
+                "toZoneId": "zone-2",
+                "relationship": "leads-to",
+                "requiredUnlockElementId": "el-unit-console",
+                "description": "The corrected unit console grants access to the uncertainty bench."
+              },
+              {
+                "fromZoneId": "zone-2",
+                "toZoneId": "zone-3",
+                "relationship": "leads-to",
+                "requiredUnlockElementId": "el-reliability-gate",
+                "description": "The measurement-quality gate opens the motion core hall."
+              },
+              {
+                "fromZoneId": "zone-3",
+                "toZoneId": "exitArea",
+                "relationship": "leads-to",
+                "requiredUnlockElementId": "el-exit-gate",
+                "description": "The stabilized core releases the final exit path."
+              }
+            ],
+            "interactionModel": "Sequential unlock-and-answer flow with one active challenge zone at a time."
+          },
+          "elements": [
+            {
+              "id": "el-entry-lock",
+              "name": "Vault Entry Lock",
+              "type": "entry-lock",
+              "scope": "room",
+              "levelNumber": null,
+              "description": "The main door lock that starts the escape sequence.",
+              "gameplayPurpose": "Controls room entry.",
+              "relatedQuestionIds": []
+            },
+            {
+              "id": "el-unit-console",
+              "name": "Unit Console",
+              "type": "puzzle-lock",
+              "scope": "level",
+              "levelNumber": 1,
+              "description": "A terminal that checks quantities, units, and dimensional consistency.",
+              "gameplayPurpose": "Validates unit knowledge.",
+              "relatedQuestionIds": [
+                "q1-1",
+                "q1-2",
+                "q1-3"
+              ]
+            },
+            {
+              "id": "el-prefix-panel",
+              "name": "Prefix Panel",
+              "type": "clue-object",
+              "scope": "level",
+              "levelNumber": 1,
+              "description": "A panel of SI prefixes and scale shifts.",
+              "gameplayPurpose": "Supports unit scaling and derived-unit identification.",
+              "relatedQuestionIds": [
+                "q1-1",
+                "q1-3"
+              ]
+            },
+            {
+              "id": "el-equation-scanner",
+              "name": "Equation Scanner",
+              "type": "puzzle-lock",
+              "scope": "level",
+              "levelNumber": 1,
+              "description": "Scans whether an equation is homogeneous.",
+              "gameplayPurpose": "Checks dimensional consistency.",
+              "relatedQuestionIds": [
+                "q1-2"
+              ]
+            },
+            {
+              "id": "el-uncertainty-bench",
+              "name": "Uncertainty Bench",
+              "type": "puzzle-lock",
+              "scope": "level",
+              "levelNumber": 2,
+              "description": "A measurement station for reading instrument uncertainty.",
+              "gameplayPurpose": "Tests uncertainty rules.",
+              "relatedQuestionIds": [
+                "q2-1"
+              ]
+            },
+            {
+              "id": "el-error-dial",
+              "name": "Error Dial",
+              "type": "clue-object",
+              "scope": "level",
+              "levelNumber": 2,
+              "description": "A dial that toggles systematic and random error states.",
+              "gameplayPurpose": "Supports error classification.",
+              "relatedQuestionIds": [
+                "q2-2"
+              ]
+            },
+            {
+              "id": "el-precision-display",
+              "name": "Precision Display",
+              "type": "clue-object",
+              "scope": "level",
+              "levelNumber": 2,
+              "description": "A display comparing repeated readings and true-value closeness.",
+              "gameplayPurpose": "Supports measurement quality comparisons.",
+              "relatedQuestionIds": [
+                "q2-3"
+              ]
+            },
+            {
+              "id": "el-reliability-gate",
+              "name": "Reliability Gate",
+              "type": "puzzle-lock",
+              "scope": "level",
+              "levelNumber": 2,
+              "description": "A gate that opens when error and measurement terms are correct.",
+              "gameplayPurpose": "Confirms the measurement stage is complete.",
+              "relatedQuestionIds": [
+                "q2-2",
+                "q2-3"
+              ]
+            },
+            {
+              "id": "el-motion-core",
+              "name": "Motion Core",
+              "type": "puzzle-lock",
+              "scope": "level",
+              "levelNumber": 3,
+              "description": "A reactor core driven by motion and force answers.",
+              "gameplayPurpose": "Tests kinematics and dynamics foundations.",
+              "relatedQuestionIds": [
+                "q3-1",
+                "q3-2"
+              ]
+            },
+            {
+              "id": "el-force-vector-dais",
+              "name": "Force Vector Dais",
+              "type": "clue-object",
+              "scope": "level",
+              "levelNumber": 3,
+              "description": "A pedestal showing weight, drag, and resultant force arrows.",
+              "gameplayPurpose": "Supports force reasoning and falling-body behavior.",
+              "relatedQuestionIds": [
+                "q3-2"
+              ]
+            },
+            {
+              "id": "el-contact-force-marker",
+              "name": "Contact Force Marker",
+              "type": "clue-object",
+              "scope": "level",
+              "levelNumber": 3,
+              "description": "A marker highlighting the normal contact force direction.",
+              "gameplayPurpose": "Supports force-direction identification.",
+              "relatedQuestionIds": []
+            },
+            {
+              "id": "el-exit-gate",
+              "name": "Exit Gate",
+              "type": "exit-gate",
+              "scope": "room",
+              "levelNumber": null,
+              "description": "The final gate that opens after the motion core is stabilized.",
+              "gameplayPurpose": "Ends the room.",
+              "relatedQuestionIds": [
+                "q3-3"
+              ]
+            }
+          ],
+          "elementConnections": [
+            {
+              "fromElementId": "el-entry-lock",
+              "toElementId": "el-unit-console",
+              "relationship": "guides",
+              "description": "The entry lock directs the player to the unit console."
+            },
+            {
+              "fromElementId": "el-unit-console",
+              "toElementId": "el-prefix-panel",
+              "relationship": "reveals",
+              "description": "Solving unit structure reveals the prefix panel."
+            },
+            {
+              "fromElementId": "el-unit-console",
+              "toElementId": "el-equation-scanner",
+              "relationship": "unlocks",
+              "description": "Valid unit matches enable equation checking."
+            },
+            {
+              "fromElementId": "el-uncertainty-bench",
+              "toElementId": "el-error-dial",
+              "relationship": "guides",
+              "description": "The bench points to error classification controls."
+            },
+            {
+              "fromElementId": "el-error-dial",
+              "toElementId": "el-precision-display",
+              "relationship": "reveals",
+              "description": "Error selection reveals the measurement-quality display."
+            },
+            {
+              "fromElementId": "el-reliability-gate",
+              "toElementId": "el-motion-core",
+              "relationship": "unlocks",
+              "description": "Passing reliability checks opens the motion core hall."
+            },
+            {
+              "fromElementId": "el-motion-core",
+              "toElementId": "el-force-vector-dais",
+              "relationship": "reveals",
+              "description": "The core projects force arrows for the falling-body check."
+            },
+            {
+              "fromElementId": "el-force-vector-dais",
+              "toElementId": "el-exit-gate",
+              "relationship": "guides",
+              "description": "Force reasoning leads toward the final exit gate."
+            }
+          ],
+          "implementationNotes": [
+            "Use a clean lab UI with three sequential locks.",
+            "Keep question feedback short and direct.",
+            "Allow symbolic and textual answers where equivalent.",
+            "Ensure the exit gate only opens after the motion core key is collected."
+          ]
+        },
+        "levelLinks": [
+          {
+            "fromLevelNumber": 1,
+            "toLevelNumber": 2,
+            "requiredElementId": "el-unit-console",
+            "unlockCondition": "The player completes the unit console and receives the Unit Seal.",
+            "transitionDescription": "A side hatch opens from the calibration chamber into the uncertainty bench."
+          },
+          {
+            "fromLevelNumber": 2,
+            "toLevelNumber": 3,
+            "requiredElementId": "el-reliability-gate",
+            "unlockCondition": "The player clears the uncertainty bench and receives the Calibration Token.",
+            "transitionDescription": "The middle gate slides aside, revealing the motion core hall."
+          }
+        ]
+      },
+      {
+        "roomId": "physics-dynamics-forces-room-1",
+        "subject": "Physics",
+        "chapter": "H2 Physics Notes",
+        "topic": "Dynamics, forces, moments, work, energy, and power",
+        "theme": "Submerged Engine Lab",
+        "storyIntro": "A sealed research chamber is losing power. To restore the exit gate, you must stabilize forces, work through motion systems, and unlock the final energy core before the lab floods the deck.",
+        "imagePrompt": "A compact futuristic physics escape room inside a submerged laboratory, with glowing pressure tanks, spinning flywheels, spring pistons, force gauges, and a bright exit gate at the far end, cinematic lighting, interactive puzzle machinery, clean game UI style",
+        "narrationScript": "Welcome to the Submerged Engine Lab. Each station is a physical system waiting for the correct relation, force, or energy rule. Solve the mechanisms in order, restore the core, and the exit gate will open.",
+        "npc": {
+          "name": "Dr. Vela",
+          "role": "Guide Engineer",
+          "description": "A calm lab engineer who monitors the chamber and gives short, practical hints about forces and energy.",
+          "narrationScript": "I will keep you oriented, but the machine responds only to correct physics. Watch the pressure lines, align the moments, and use the right equations to power the gate."
+        },
+        "finalEscapeCondition": "Restore all three station locks, activate the final energy core, and open the exit gate by proving the chamber is in balance and the output chain is correct.",
+        "levels": [
+          {
+            "levelNumber": 1,
+            "objective": "Stabilize the pressure tanks and buoyancy lock.",
+            "settingDescription": "A flooded intake bay with pressure dials, floating crates, and a buoyancy platform.",
+            "layoutDescription": "The player starts at the intake platform, passes the pressure console, and reaches the buoyancy lock beside the tank wall.",
+            "entryCondition": "Enter through the sealed intake door with the main chamber inactive.",
+            "exitCondition": "Unlock the buoyancy lock by identifying pressure, upthrust, and viscous-force behavior.",
+            "linkedElementIds": [
+              "el-pressure-meter",
+              "el-buoyancy-valve",
+              "el-viscous-slider"
+            ],
+            "playerActions": [
+              "Read the pressure display.",
+              "Set the correct buoyancy valve.",
+              "Compare viscous drag behavior at low and high speed.",
+              "Use the tank controls to release the level lock."
+            ],
+            "successCriteria": [
+              "The player applies total pressure correctly.",
+              "The player matches upthrust to displaced fluid.",
+              "The player distinguishes low-speed and high-speed viscous-force trends."
+            ],
+            "failureState": "The tank overfills and the platform drifts away, forcing a reset.",
+            "developerNotes": [
+              "Keep this level visually wet and mechanical.",
+              "Use a simple three-step interaction chain from pressure to buoyancy to drag.",
+              "Feed hints through the NPC when the player chooses the wrong fluid setting."
+            ],
+            "rewardItem": "Buoyancy Seal",
+            "xpReward": 120,
+            "unlocks": [
+              "level-2",
+              "el-moment-bridge"
+            ],
+            "questions": [
+              {
+                "id": "q1-1",
+                "prompt": "How is the total pressure in a fluid related to atmospheric pressure, density, depth, and gravity?",
+                "acceptedAnswers": [
+                  "P total = P atm + ρgh",
+                  "total pressure equals atmospheric pressure plus rho g h",
+                  "P = Patm + rho g h"
+                ],
+                "hint": "Add the fluid contribution to atmospheric pressure.",
+                "explanation": "Total pressure increases with depth by adding the hydrostatic term to atmospheric pressure.",
+                "sourceExcerpt": "The total pressure is thus: P total = P atm + ρgh",
+                "learningObjective": "Apply the fluid pressure relation for a submerged point.",
+                "difficulty": "Easy",
+                "relatedElementId": "el-pressure-meter",
+                "implementationNotes": "Accept symbolic and verbal-equivalent answers with rho and h.",
+                "xpReward": 20
+              },
+              {
+                "id": "q1-2",
+                "prompt": "What is upthrust on a partially or fully submerged body?",
+                "acceptedAnswers": [
+                  "the vertical upwards force exerted by a fluid on a submerged body",
+                  "an upward force due to fluid pressure",
+                  "buoyant force from the fluid"
+                ],
+                "hint": "Think of the net upward push from the fluid.",
+                "explanation": "Upthrust is the vertical upward force from fluid pressure acting on a body in a fluid.",
+                "sourceExcerpt": "The upthrust is the vertical upwards force exerted on a body by a fluid when it is partially/fully submerged in said fluid, due to fluid pressure",
+                "learningObjective": "Define upthrust in physical terms.",
+                "difficulty": "Easy",
+                "relatedElementId": "el-buoyancy-valve",
+                "implementationNotes": "Do not require exact wording; accept concise physics definitions.",
+                "xpReward": 20
+              },
+              {
+                "id": "q1-3",
+                "prompt": "At low speed, how does viscous force depend on speed?",
+                "acceptedAnswers": [
+                  "proportional to v",
+                  "Fv ∝ v",
+                  "linear with speed"
+                ],
+                "hint": "Use the low-speed drag rule.",
+                "explanation": "At low speeds, viscous force is directly proportional to speed.",
+                "sourceExcerpt": "Note that at low speeds, F v ∝ v , while at high speeds, F v ∝ v 2 .",
+                "learningObjective": "Distinguish the low-speed viscous-force dependence.",
+                "difficulty": "Medium",
+                "relatedElementId": "el-viscous-slider",
+                "implementationNotes": "Accept proportionality in words or symbols.",
+                "xpReward": 25
+              }
+            ]
+          },
+          {
+            "levelNumber": 2,
+            "objective": "Align the rotating bridge by using equilibrium and moments.",
+            "settingDescription": "A rotating bridge room with balanced arms, hanging masses, and a torque dial.",
+            "layoutDescription": "The player moves from the buoyancy chamber to the balance beam, then to the moment lock at the bridge hub.",
+            "entryCondition": "Enter after collecting the Buoyancy Seal.",
+            "exitCondition": "Balance the bridge so the resultant force and resultant moments are zero.",
+            "linkedElementIds": [
+              "el-moment-bridge",
+              "el-couple-dial",
+              "el-centre-marker"
+            ],
+            "playerActions": [
+              "Set opposing weights.",
+              "Measure perpendicular distance for moments.",
+              "Apply a couple to correct rotation.",
+              "Center the weight indicator at the equilibrium marker."
+            ],
+            "successCriteria": [
+              "The resultant force is zero.",
+              "The resultant moment about the axis is zero.",
+              "The centre-of-gravity marker is aligned with the support."
+            ],
+            "failureState": "The bridge spins out of alignment and drops the player back to the start of the room.",
+            "developerNotes": [
+              "Make this a clear torque puzzle with visual lever arms.",
+              "Use a rotating bridge animation that responds to net moment.",
+              "Offer a hint if the player confuses force balance with moment balance."
+            ],
+            "rewardItem": "Moment Key",
+            "xpReward": 130,
+            "unlocks": [
+              "level-3",
+              "el-energy-core"
+            ],
+            "questions": [
+              {
+                "id": "q2-1",
+                "prompt": "What condition defines translational equilibrium?",
+                "acceptedAnswers": [
+                  "resultant force is zero",
+                  "net force is zero",
+                  "vector sum of forces is zero"
+                ],
+                "hint": "Focus on the total force, not rotation.",
+                "explanation": "A body is in translational equilibrium when the resultant force acting on it is zero.",
+                "sourceExcerpt": "A body is in translational equilibrium if the resultant force acting on the body is 0.",
+                "learningObjective": "Identify the force condition for translational equilibrium.",
+                "difficulty": "Easy",
+                "relatedElementId": "el-centre-marker",
+                "implementationNotes": "Accept equivalent vector-sum language.",
+                "xpReward": 20
+              },
+              {
+                "id": "q2-2",
+                "prompt": "How is the moment of a force defined?",
+                "acceptedAnswers": [
+                  "force multiplied by perpendicular distance from the axis",
+                  "F times perpendicular distance",
+                  "moment = Fd"
+                ],
+                "hint": "Use force and the shortest distance to the axis.",
+                "explanation": "Moment equals the force times the perpendicular distance from the axis to the line of action.",
+                "sourceExcerpt": "The moment of a force is defined by the product of the force and the perpendicular distance of the line of action of the force from the axis.",
+                "learningObjective": "Apply the definition of moment.",
+                "difficulty": "Medium",
+                "relatedElementId": "el-moment-bridge",
+                "implementationNotes": "Accept formula or verbal definition.",
+                "xpReward": 25
+              },
+              {
+                "id": "q2-3",
+                "prompt": "What is the torque of a couple?",
+                "acceptedAnswers": [
+                  "Fd",
+                  "force times distance between the forces",
+                  "magnitude of one force multiplied by perpendicular separation"
+                ],
+                "hint": "Use the separation between the equal and opposite forces.",
+                "explanation": "The torque of a couple is the magnitude of one force times the perpendicular distance between the two forces.",
+                "sourceExcerpt": "Torque of couple = F d.",
+                "learningObjective": "Calculate or state the torque of a couple.",
+                "difficulty": "Medium",
+                "relatedElementId": "el-couple-dial",
+                "implementationNotes": "Allow the compact formula and equivalent phrasing.",
+                "xpReward": 25
+              }
+            ]
+          },
+          {
+            "levelNumber": 3,
+            "objective": "Power the exit core using work, energy, power, and circular motion.",
+            "settingDescription": "A reactor vault with a spring launcher, spinning flywheel, and an exit gate fed by a power meter.",
+            "layoutDescription": "The player advances from the moment hub to the energy core, then to the exit gate through the flywheel platform.",
+            "entryCondition": "Enter after obtaining the Moment Key.",
+            "exitCondition": "Activate the exit gate by solving the energy chain and confirming the motion controls.",
+            "linkedElementIds": [
+              "el-work-spring",
+              "el-flywheel-core",
+              "el-exit-gate"
+            ],
+            "playerActions": [
+              "Compute work from force and displacement.",
+              "Charge the spring or gas module.",
+              "Set the flywheel speed relation.",
+              "Deliver enough power to open the gate."
+            ],
+            "successCriteria": [
+              "The work relation is used correctly.",
+              "The energy stored or transferred is matched to the system.",
+              "The circular-motion relation is applied to the spinning core."
+            ],
+            "failureState": "The core stalls and the gate locks until the correct energy and motion values are restored.",
+            "developerNotes": [
+              "Use a satisfying final machine-start sequence.",
+              "Combine a formula wall with an interactive wheel and a power meter.",
+              "If needed, show a brief NPC prompt for power versus work.",
+              "Provide the ending with a clear escape animation."
+            ],
+            "rewardItem": "Core Access Card",
+            "xpReward": 150,
+            "unlocks": [
+              "exit"
+            ],
+            "questions": [
+              {
+                "id": "q3-1",
+                "prompt": "What is the work done by a constant force acting at an angle to a horizontal displacement?",
+                "acceptedAnswers": [
+                  "W = Fs cos theta",
+                  "force times displacement times cosine of angle",
+                  "Fs cos θ"
+                ],
+                "hint": "Use the component of force along the displacement.",
+                "explanation": "Only the component of the force parallel to the displacement does work, giving W = Fs cos θ.",
+                "sourceExcerpt": "If a constant force F acts on a body at an angle of θ to the horizontal and pushes the body horizontally with a displacement of s, the work done is W = F s cos θ",
+                "learningObjective": "Apply the work formula for an angled force.",
+                "difficulty": "Easy",
+                "relatedElementId": "el-work-spring",
+                "implementationNotes": "Accept theta or the Greek symbol; no need for units in the answer.",
+                "xpReward": 20
+              },
+              {
+                "id": "q3-2",
+                "prompt": "What is the kinetic energy of a body of mass m moving at speed v?",
+                "acceptedAnswers": [
+                  "Ek = 1/2 mv^2",
+                  "half m v squared",
+                  "1 over 2 m v squared"
+                ],
+                "hint": "Use the standard motion energy formula.",
+                "explanation": "Kinetic energy depends on mass and the square of speed.",
+                "sourceExcerpt": "The kinetic energy of a body is Ek = 1/2 mv2",
+                "learningObjective": "State the kinetic-energy equation.",
+                "difficulty": "Easy",
+                "relatedElementId": "el-flywheel-core",
+                "implementationNotes": "Accept symbolic forms and spoken equivalents.",
+                "xpReward": 20
+              },
+              {
+                "id": "q3-3",
+                "prompt": "For uniform circular motion, what is the centripetal acceleration in terms of speed and radius?",
+                "acceptedAnswers": [
+                  "a = v^2/r",
+                  "centripetal acceleration equals v squared over r",
+                  "r omega squared"
+                ],
+                "hint": "Use the inward acceleration relation.",
+                "explanation": "Uniform circular motion has inward acceleration that can be written as v^2/r or rω^2.",
+                "sourceExcerpt": "For uniform circular motion, f = ω/2π, T = 2π/ω, tangential velocity v = rω, centripetal acceleration a = vω = rω2 = v2/r, and centripetal force F = ma = mvω = mrω2 = mv2/r",
+                "learningObjective": "Relate centripetal acceleration to speed and radius.",
+                "difficulty": "Hard",
+                "relatedElementId": "el-exit-gate",
+                "implementationNotes": "Accept any equivalent centripetal-acceleration form from the source.",
+                "xpReward": 30
+              }
+            ]
+          }
+        ],
+        "roomMap": {
+          "overview": "A linear submerged laboratory room with three consecutive stations: pressure and buoyancy, equilibrium and moments, then energy and circular-motion reactor control.",
+          "layout": {
+            "overview": "The room is arranged as a straight progression from entryArea to exitArea, with one zone per level plus a final gate zone.",
+            "entryArea": "entryArea",
+            "exitArea": "exitArea",
+            "visualStyle": "Industrial sci-fi lab, wet metal panels, blue-green lighting, glowing physics instruments, compact puzzle architecture",
+            "traversalPath": [
+              "entryArea",
+              "zone-pressure-bay",
+              "zone-balance-bridge",
+              "zone-reactor-vault",
+              "exitArea"
+            ],
+            "zones": [
+              {
+                "id": "zone-pressure-bay",
+                "name": "Pressure Bay",
+                "levelNumber": 1,
+                "purpose": "Teach pressure, upthrust, and viscous-force behavior.",
+                "visualDescription": "Water tanks, floating platforms, pressure gauges, and a narrow service walkway.",
+                "placement": "Immediately after entryArea.",
+                "interactableElementIds": [
+                  "el-pressure-meter",
+                  "el-buoyancy-valve",
+                  "el-viscous-slider"
+                ]
+              },
+              {
+                "id": "zone-balance-bridge",
+                "name": "Balance Bridge",
+                "levelNumber": 2,
+                "purpose": "Teach translational equilibrium, moments, couple torque, and centre of gravity.",
+                "visualDescription": "A rotating bridge with lever arms, hanging masses, and a center marker.",
+                "placement": "Middle chamber after the pressure bay.",
+                "interactableElementIds": [
+                  "el-moment-bridge",
+                  "el-couple-dial",
+                  "el-centre-marker"
+                ]
+              },
+              {
+                "id": "zone-reactor-vault",
+                "name": "Reactor Vault",
+                "levelNumber": 3,
+                "purpose": "Teach work, kinetic energy, power, and centripetal motion.",
+                "visualDescription": "A spring launcher, spinning flywheel, glowing power conduit, and the final exit gate.",
+                "placement": "Closest zone to the exitArea.",
+                "interactableElementIds": [
+                  "el-work-spring",
+                  "el-flywheel-core",
+                  "el-exit-gate"
+                ]
+              }
+            ],
+            "spatialRelationships": [
+              {
+                "fromZoneId": "entryArea",
+                "toZoneId": "zone-pressure-bay",
+                "relationship": "leads-to",
+                "requiredUnlockElementId": null,
+                "description": "The intake door opens into the flooded pressure bay."
+              },
+              {
+                "fromZoneId": "zone-pressure-bay",
+                "toZoneId": "zone-balance-bridge",
+                "relationship": "leads-to",
+                "requiredUnlockElementId": "el-buoyancy-valve",
+                "description": "Solving buoyancy releases the bridge corridor."
+              },
+              {
+                "fromZoneId": "zone-balance-bridge",
+                "toZoneId": "zone-reactor-vault",
+                "relationship": "leads-to",
+                "requiredUnlockElementId": "el-moment-bridge",
+                "description": "Balanced moments unlock the reactor vault access hatch."
+              },
+              {
+                "fromZoneId": "zone-reactor-vault",
+                "toZoneId": "exitArea",
+                "relationship": "leads-to",
+                "requiredUnlockElementId": "el-exit-gate",
+                "description": "The energized gate opens to the exit corridor."
+              }
+            ],
+            "interactionModel": "Players inspect each zone, solve one physics lock at a time, and carry forward the reward item that unlocks the next station."
+          },
+          "elements": [
+            {
+              "id": "el-pressure-meter",
+              "name": "Pressure Meter",
+              "type": "clue-object",
+              "scope": "level",
+              "levelNumber": 1,
+              "description": "A gauge showing hydrostatic and atmospheric pressure values.",
+              "gameplayPurpose": "Supports pressure calculation.",
+              "relatedQuestionIds": [
+                "q1-1"
+              ]
+            },
+            {
+              "id": "el-buoyancy-valve",
+              "name": "Buoyancy Valve",
+              "type": "puzzle-lock",
+              "scope": "level",
+              "levelNumber": 1,
+              "description": "A valve that opens the float platform when upthrust is correctly matched.",
+              "gameplayPurpose": "Tests buoyancy understanding.",
+              "relatedQuestionIds": [
+                "q1-2"
+              ]
+            },
+            {
+              "id": "el-viscous-slider",
+              "name": "Viscous Slider",
+              "type": "clue-object",
+              "scope": "level",
+              "levelNumber": 1,
+              "description": "A speed slider showing low-speed and high-speed drag behavior.",
+              "gameplayPurpose": "Tests viscous-force dependence on speed.",
+              "relatedQuestionIds": [
+                "q1-3"
+              ]
+            },
+            {
+              "id": "el-moment-bridge",
+              "name": "Moment Bridge",
+              "type": "puzzle-lock",
+              "scope": "level",
+              "levelNumber": 2,
+              "description": "A rotating bridge controlled by lever arms and mass placement.",
+              "gameplayPurpose": "Tests force moments and balance.",
+              "relatedQuestionIds": [
+                "q2-1",
+                "q2-2"
+              ]
+            },
+            {
+              "id": "el-couple-dial",
+              "name": "Couple Dial",
+              "type": "clue-object",
+              "scope": "level",
+              "levelNumber": 2,
+              "description": "A dial that applies equal and opposite forces separated by a distance.",
+              "gameplayPurpose": "Tests couple torque.",
+              "relatedQuestionIds": [
+                "q2-3"
+              ]
+            },
+            {
+              "id": "el-centre-marker",
+              "name": "Centre Marker",
+              "type": "clue-object",
+              "scope": "level",
+              "levelNumber": 2,
+              "description": "A target marker showing the centre of gravity alignment point.",
+              "gameplayPurpose": "Supports equilibrium alignment.",
+              "relatedQuestionIds": [
+                "q2-1"
+              ]
+            },
+            {
+              "id": "el-work-spring",
+              "name": "Spring Work Module",
+              "type": "puzzle-lock",
+              "scope": "level",
+              "levelNumber": 3,
+              "description": "A spring compressor that measures work done against the spring.",
+              "gameplayPurpose": "Tests work and energy conversion.",
+              "relatedQuestionIds": [
+                "q3-1"
+              ]
+            },
+            {
+              "id": "el-flywheel-core",
+              "name": "Flywheel Core",
+              "type": "reward-item",
+              "scope": "level",
+              "levelNumber": 3,
+              "description": "A spinning core that converts energy into rotational motion.",
+              "gameplayPurpose": "Tests kinetic energy and circular motion.",
+              "relatedQuestionIds": [
+                "q3-2",
+                "q3-3"
+              ]
+            },
+            {
+              "id": "el-exit-gate",
+              "name": "Exit Gate",
+              "type": "exit-gate",
+              "scope": "room",
+              "levelNumber": 3,
+              "description": "The final gate that opens when the reactor core is stable.",
+              "gameplayPurpose": "Ends the room after all tasks are complete.",
+              "relatedQuestionIds": [
+                "q3-3"
+              ]
+            }
+          ],
+          "elementConnections": [
+            {
+              "fromElementId": "el-pressure-meter",
+              "toElementId": "el-buoyancy-valve",
+              "relationship": "guides",
+              "description": "Pressure readings guide the buoyancy setting."
+            },
+            {
+              "fromElementId": "el-buoyancy-valve",
+              "toElementId": "el-viscous-slider",
+              "relationship": "reveals",
+              "description": "Correct buoyancy unlocks the drag comparison panel."
+            },
+            {
+              "fromElementId": "el-viscous-slider",
+              "toElementId": "el-moment-bridge",
+              "relationship": "unlocks",
+              "description": "Clearing the fluid bay opens the bridge route."
+            },
+            {
+              "fromElementId": "el-moment-bridge",
+              "toElementId": "el-couple-dial",
+              "relationship": "guides",
+              "description": "The bridge alignment points to couple torque control."
+            },
+            {
+              "fromElementId": "el-couple-dial",
+              "toElementId": "el-centre-marker",
+              "relationship": "reveals",
+              "description": "Torque adjustment reveals the centre-of-gravity target."
+            },
+            {
+              "fromElementId": "el-centre-marker",
+              "toElementId": "el-work-spring",
+              "relationship": "unlocks",
+              "description": "Balanced support opens the reactor vault entrance."
+            },
+            {
+              "fromElementId": "el-work-spring",
+              "toElementId": "el-flywheel-core",
+              "relationship": "guides",
+              "description": "Spring work feeds the spinning core."
+            },
+            {
+              "fromElementId": "el-flywheel-core",
+              "toElementId": "el-exit-gate",
+              "relationship": "unlocks",
+              "description": "The core powers the exit gate."
+            }
+          ],
+          "implementationNotes": [
+            "Use a single linear progression with clear feedback after each correct answer.",
+            "Keep the room compact but visually distinct across the three zones.",
+            "NPC hints should be brief and context-specific.",
+            "Ensure the final gate remains locked until level 3 is completed."
+          ]
+        },
+        "levelLinks": [
+          {
+            "fromLevelNumber": 1,
+            "toLevelNumber": 2,
+            "requiredElementId": "el-buoyancy-valve",
+            "unlockCondition": "Correctly set pressure and upthrust values.",
+            "transitionDescription": "The flooded intake door drains and reveals the rotating bridge corridor."
+          },
+          {
+            "fromLevelNumber": 2,
+            "toLevelNumber": 3,
+            "requiredElementId": "el-moment-bridge",
+            "unlockCondition": "Balance the bridge by making resultant force and resultant moment zero.",
+            "transitionDescription": "The bridge locks into place and opens the reactor vault hatch."
+          }
+        ]
+      },
+      {
+        "roomId": "physics-h2-notes-pages-13-17",
+        "subject": "Physics",
+        "chapter": "H2 Physics Notes",
+        "topic": "Circular motion, gravity, oscillations, and waves",
+        "theme": "Resonance Observatory",
+        "storyIntro": "A silent observatory has lost its rhythm. Restore the chamber by tuning oscillations, decoding waves, and unlocking the final gate with the correct physics relationships.",
+        "imagePrompt": "A compact sci-fi observatory room with three connected chambers, glowing wave lines, tuning forks, polariser panels, rope-wave displays, and a locked exit gate, cinematic educational game art, clean readable UI elements.",
+        "narrationScript": "Welcome to the Resonance Observatory. Three systems are failing: damping, wave transmission, and stationary-wave control. Solve each chamber by applying the correct physics, and the exit gate will reopen when the observatory returns to resonance.",
+        "npc": {
+          "name": "Guide Lumina",
+          "role": "Observatory AI guide",
+          "description": "A calm holographic assistant with wave-pattern visuals and a precise teaching style.",
+          "narrationScript": "I will keep the observatory stable. Use the relationships between oscillation, wave motion, and stationary waves to restore power. Observe carefully, choose logically, and the chamber will respond."
+        },
+        "finalEscapeCondition": "Restore all three chambers and unlock the exit gate by activating the correct physics links for damping, wave behavior, and stationary waves.",
+        "levels": [
+          {
+            "levelNumber": 1,
+            "objective": "Stabilize the oscillator by identifying damping, forcing, and resonance conditions.",
+            "settingDescription": "A control bay with a pendulum display, energy dial, and a resonance meter.",
+            "layoutDescription": "Left panel shows damping states, center console shows a driven oscillator, right panel shows natural frequency alignment.",
+            "entryCondition": "Enter through the inactive oscillator bay.",
+            "exitCondition": "Open the frequency lock by selecting the correct oscillator behavior and resonance condition.",
+            "linkedElementIds": [
+              "el-entry-oscillator",
+              "el-clue-damping",
+              "el-puzzle-oscillation"
+            ],
+            "playerActions": [
+              "Inspect the damping indicator",
+              "Match forced oscillation to driving frequency",
+              "Align the resonance meter with natural frequency"
+            ],
+            "successCriteria": [
+              "Identify heavy damping as no oscillations with slow return to equilibrium",
+              "Recognize forced oscillations as driven by a periodic external force",
+              "Select resonance when driving frequency equals natural frequency"
+            ],
+            "failureState": "The oscillator remains muted and the frequency lock stays sealed.",
+            "developerNotes": [
+              "Use short feedback after each selection",
+              "Show a visible amplitude increase only when resonance is chosen",
+              "Keep calculations minimal; focus on conceptual matching"
+            ],
+            "rewardItem": "Resonance Key",
+            "xpReward": 120,
+            "unlocks": [
+              "Level 2"
+            ],
+            "questions": [
+              {
+                "id": "q1-1",
+                "prompt": "What happens to a system under heavy damping, and how does it return to equilibrium?",
+                "acceptedAnswers": [
+                  "no oscillations and returns to equilibrium slowly",
+                  "it does not oscillate and returns slowly to equilibrium",
+                  "heavy damping causes no oscillations and a slow return to equilibrium"
+                ],
+                "hint": "Think about how motion changes when damping is very strong.",
+                "explanation": "Heavy damping removes oscillations and the system returns to equilibrium slowly.",
+                "sourceExcerpt": "Heavy damping results in no oscillations, and the system will return to equilibrium slowly",
+                "learningObjective": "Understand the effect of heavy damping on oscillatory motion.",
+                "difficulty": "Easy",
+                "relatedElementId": "el-clue-damping",
+                "implementationNotes": "Accept answers describing loss of oscillations plus slow return to equilibrium.",
+                "xpReward": 20
+              },
+              {
+                "id": "q1-2",
+                "prompt": "When does resonance occur in a forced oscillator?",
+                "acceptedAnswers": [
+                  "when driving frequency equals natural frequency",
+                  "when the driving frequency matches the natural frequency",
+                  "when the external driving frequency equals the system natural frequency"
+                ],
+                "hint": "Look for the condition that produces maximum amplitude.",
+                "explanation": "Resonance occurs when the driving frequency equals the natural frequency, producing maximum amplitude.",
+                "sourceExcerpt": "Resonance occurs when a system responds at maximum amplitude to an external driving force when the driving frequency equals the natural frequency",
+                "learningObjective": "Identify the condition for resonance in forced oscillations.",
+                "difficulty": "Medium",
+                "relatedElementId": "el-puzzle-oscillation",
+                "implementationNotes": "Allow equivalent phrasing for equality of driving and natural frequency.",
+                "xpReward": 20
+              },
+              {
+                "id": "q1-3",
+                "prompt": "How is a forced oscillation defined?",
+                "acceptedAnswers": [
+                  "oscillation caused by a periodic external driving force",
+                  "a body oscillating under a periodic external force",
+                  "oscillates at the driving frequency due to an external periodic force"
+                ],
+                "hint": "Focus on the source of the motion, not the motion shape.",
+                "explanation": "Forced oscillations occur when an external periodic driving force makes the body oscillate at the driving frequency.",
+                "sourceExcerpt": "Forced oscillations occur when a body is subjected to a periodic external driving force and oscillates at the driving frequency",
+                "learningObjective": "Define forced oscillation and relate it to the driving frequency.",
+                "difficulty": "Easy",
+                "relatedElementId": "el-puzzle-oscillation",
+                "implementationNotes": "Accept if both external periodic force and driving frequency are mentioned.",
+                "xpReward": 20
+              }
+            ]
+          },
+          {
+            "levelNumber": 2,
+            "objective": "Decode progressive wave properties and transport relationships.",
+            "settingDescription": "A wave tunnel with moving markers, pulse ropes, and a glowing waveform screen.",
+            "layoutDescription": "The tunnel begins with a source pulse display, continues through a measurement strip, and ends at a phase gate.",
+            "entryCondition": "Enter after the resonance key activates the wave tunnel.",
+            "exitCondition": "Measure the wave correctly and open the phase gate.",
+            "linkedElementIds": [
+              "el-clue-wave",
+              "el-puzzle-wave",
+              "el-reward-wave"
+            ],
+            "playerActions": [
+              "Identify wave motion as energy transport",
+              "Match symbols to period, frequency, wavelength, and speed",
+              "Use the wave relation to open the phase gate"
+            ],
+            "successCriteria": [
+              "State that a wave is a disturbance transferring energy through a medium",
+              "Link period and frequency by f = 1/T",
+              "Apply v = fλ correctly"
+            ],
+            "failureState": "Incorrect measurements trigger a wave reset and the tunnel dims.",
+            "developerNotes": [
+              "Show the wavefront moving only after the correct relation is chosen",
+              "Use concise labels for period, frequency, wavelength, and speed",
+              "Keep the environment strictly progressive-wave focused"
+            ],
+            "rewardItem": "Wave Lens",
+            "xpReward": 120,
+            "unlocks": [
+              "Level 3"
+            ],
+            "questions": [
+              {
+                "id": "q2-1",
+                "prompt": "What is the relationship between frequency and period?",
+                "acceptedAnswers": [
+                  "f = 1/T",
+                  "frequency equals one over period",
+                  "period is the reciprocal of frequency"
+                ],
+                "hint": "Use reciprocal relationships.",
+                "explanation": "Frequency is the reciprocal of period, so f = 1/T.",
+                "sourceExcerpt": "Frequency is oscillations per unit time and f = 1/T",
+                "learningObjective": "Recall the formula linking frequency and period.",
+                "difficulty": "Easy",
+                "relatedElementId": "el-puzzle-wave",
+                "implementationNotes": "Accept symbolic and verbal reciprocal statements.",
+                "xpReward": 20
+              },
+              {
+                "id": "q2-2",
+                "prompt": "How do you calculate the speed of a wave from its frequency and wavelength?",
+                "acceptedAnswers": [
+                  "v = f lambda",
+                  "wave speed equals frequency times wavelength",
+                  "speed is frequency multiplied by wavelength"
+                ],
+                "hint": "Combine the quantities that describe how often and how far a wave repeats.",
+                "explanation": "Wave speed is the product of frequency and wavelength.",
+                "sourceExcerpt": "Speed is v = fλ",
+                "learningObjective": "Apply the wave speed formula.",
+                "difficulty": "Medium",
+                "relatedElementId": "el-puzzle-wave",
+                "implementationNotes": "Accept text without the Greek symbol if the relation is correct.",
+                "xpReward": 20
+              },
+              {
+                "id": "q2-3",
+                "prompt": "What does a wavefront represent in a progressive wave?",
+                "acceptedAnswers": [
+                  "points in phase perpendicular to propagation",
+                  "a line joining points in phase and perpendicular to propagation",
+                  "a surface of constant phase perpendicular to the direction of travel"
+                ],
+                "hint": "Think of a snapshot of equal phase.",
+                "explanation": "A wavefront joins points in phase and is perpendicular to the direction of propagation.",
+                "sourceExcerpt": "Wavefront joins points in phase and is perpendicular to propagation",
+                "learningObjective": "Describe wavefronts in progressive waves.",
+                "difficulty": "Medium",
+                "relatedElementId": "el-clue-wave",
+                "implementationNotes": "Accept line, surface, or snapshot wording if phase and perpendicularity are correct.",
+                "xpReward": 20
+              }
+            ]
+          },
+          {
+            "levelNumber": 3,
+            "objective": "Solve stationary-wave and polarization locks to open the exit gate.",
+            "settingDescription": "A final chamber with string nodes, antinodes, polariser panels, and an exit gate.",
+            "layoutDescription": "The chamber has a standing-wave rail on the left, a polarisation panel in the center, and the exit gate on the right.",
+            "entryCondition": "Enter with the wave lens after the tunnel phase gate opens.",
+            "exitCondition": "Activate the exit gate by confirming stationary-wave and polarisation rules.",
+            "linkedElementIds": [
+              "el-clue-stationary",
+              "el-puzzle-stationary",
+              "el-exit-gate"
+            ],
+            "playerActions": [
+              "Place node and antinode markers",
+              "Choose the correct node spacing relation",
+              "Use polarisation and superposition rules to unlock the exit"
+            ],
+            "successCriteria": [
+              "Identify that adjacent nodes are separated by half a wavelength",
+              "State that transverse waves can be polarised while longitudinal waves cannot",
+              "Apply superposition as vector addition of displacements"
+            ],
+            "failureState": "The exit gate remains locked and the standing wave collapses.",
+            "developerNotes": [
+              "Keep node spacing visually obvious",
+              "Use one polariser interaction and one standing-wave interaction",
+              "Make the exit unlock only after all three physics checks are correct"
+            ],
+            "rewardItem": "Exit Sigil",
+            "xpReward": 140,
+            "unlocks": [
+              "Room complete"
+            ],
+            "questions": [
+              {
+                "id": "q3-1",
+                "prompt": "What is the spacing between adjacent nodes in a stationary wave?",
+                "acceptedAnswers": [
+                  "half a wavelength",
+                  "lambda over 2",
+                  "0.5 wavelength"
+                ],
+                "hint": "Use the node-to-node relationship.",
+                "explanation": "Adjacent nodes are separated by half a wavelength.",
+                "sourceExcerpt": "Distance between adjacent nodes is half a wavelength",
+                "learningObjective": "Recall node spacing in stationary waves.",
+                "difficulty": "Easy",
+                "relatedElementId": "el-clue-stationary",
+                "implementationNotes": "Accept equivalent fractional forms and words.",
+                "xpReward": 20
+              },
+              {
+                "id": "q3-2",
+                "prompt": "Which type of wave can be polarised?",
+                "acceptedAnswers": [
+                  "transverse waves",
+                  "only transverse waves",
+                  "transverse"
+                ],
+                "hint": "Compare the direction of oscillation with energy transfer.",
+                "explanation": "Only transverse waves can be polarised.",
+                "sourceExcerpt": "Transverse waves can be polarised",
+                "learningObjective": "Distinguish polarisation behavior between wave types.",
+                "difficulty": "Easy",
+                "relatedElementId": "el-puzzle-stationary",
+                "implementationNotes": "Do not accept longitudinal waves.",
+                "xpReward": 20
+              },
+              {
+                "id": "q3-3",
+                "prompt": "What does the principle of superposition state when waves meet?",
+                "acceptedAnswers": [
+                  "resultant displacement equals vector sum of individual displacements",
+                  "the resultant displacement is the vector sum of the displacements",
+                  "displacements add vectorially"
+                ],
+                "hint": "Think about how individual wave effects combine.",
+                "explanation": "Superposition says the resultant displacement is the vector sum of the individual displacements.",
+                "sourceExcerpt": "The principle of superposition states that when two or more waves meet, resultant displacement equals the vector sum of individual displacements",
+                "learningObjective": "Apply the superposition principle to overlapping waves.",
+                "difficulty": "Medium",
+                "relatedElementId": "el-exit-gate",
+                "implementationNotes": "Accept concise statements of vector addition of displacements.",
+                "xpReward": 20
+              }
+            ]
+          }
+        ],
+        "roomMap": {
+          "overview": "A three-zone observatory designed as a linear physics escape room: damping bay, wave tunnel, and stationary-wave chamber.",
+          "layout": {
+            "overview": "Linear flow from entryArea through three numbered zones to exitArea.",
+            "entryArea": "entryArea",
+            "exitArea": "exitArea",
+            "visualStyle": "Clean neon laboratory with dark metal floors, glowing wave graphics, and compact interactive panels.",
+            "traversalPath": [
+              "entryArea",
+              "zone1",
+              "zone2",
+              "zone3",
+              "exitArea"
+            ],
+            "zones": [
+              {
+                "id": "zone1",
+                "name": "Oscillator Bay",
+                "levelNumber": 1,
+                "purpose": "Teach damping, forcing, and resonance.",
+                "visualDescription": "A pendulum rig, drive motor, and amplitude dial with red and blue indicators.",
+                "placement": "Immediately after entryArea.",
+                "interactableElementIds": [
+                  "el-entry-oscillator",
+                  "el-clue-damping",
+                  "el-puzzle-oscillation"
+                ]
+              },
+              {
+                "id": "zone2",
+                "name": "Wave Tunnel",
+                "levelNumber": 2,
+                "purpose": "Teach progressive wave properties and formulas.",
+                "visualDescription": "A glowing corridor with waveform tracers and measurement markers.",
+                "placement": "Middle zone beyond the oscillator bay.",
+                "interactableElementIds": [
+                  "el-clue-wave",
+                  "el-puzzle-wave",
+                  "el-reward-wave"
+                ]
+              },
+              {
+                "id": "zone3",
+                "name": "Standing-Wave Chamber",
+                "levelNumber": 3,
+                "purpose": "Teach stationary waves, polarisation, and superposition.",
+                "visualDescription": "A string-simulator wall, polariser panels, and a sealed exit gate.",
+                "placement": "Beyond the wave tunnel and before exitArea.",
+                "interactableElementIds": [
+                  "el-clue-stationary",
+                  "el-puzzle-stationary",
+                  "el-exit-gate"
+                ]
+              }
+            ],
+            "spatialRelationships": [
+              {
+                "fromZoneId": "entryArea",
+                "toZoneId": "zone1",
+                "relationship": "leads-to",
+                "requiredUnlockElementId": "el-entry-oscillator",
+                "description": "The entry corridor opens into the oscillator bay after the initial lock is cleared."
+              },
+              {
+                "fromZoneId": "zone1",
+                "toZoneId": "zone2",
+                "relationship": "leads-to",
+                "requiredUnlockElementId": "el-reward-wave",
+                "description": "The resonance key and wave lens sequence unlock the tunnel to the next zone."
+              },
+              {
+                "fromZoneId": "zone2",
+                "toZoneId": "zone3",
+                "relationship": "leads-to",
+                "requiredUnlockElementId": "el-clue-stationary",
+                "description": "The measured wave data activates the standing-wave chamber."
+              },
+              {
+                "fromZoneId": "zone3",
+                "toZoneId": "exitArea",
+                "relationship": "leads-to",
+                "requiredUnlockElementId": "el-exit-gate",
+                "description": "The final physics checks release the exit gate to the outside."
+              }
+            ],
+            "interactionModel": "Tap-to-inspect with simple drag, select, and confirm interactions."
+          },
+          "elements": [
+            {
+              "id": "el-entry-oscillator",
+              "name": "Oscillator Seal",
+              "type": "entry-lock",
+              "scope": "room",
+              "levelNumber": 1,
+              "description": "Initial gate blocking the oscillator bay.",
+              "gameplayPurpose": "Controls first access to the room progression.",
+              "relatedQuestionIds": [
+                "q1-1",
+                "q1-2",
+                "q1-3"
+              ]
+            },
+            {
+              "id": "el-clue-damping",
+              "name": "Damping Meter",
+              "type": "clue-object",
+              "scope": "level",
+              "levelNumber": 1,
+              "description": "A meter showing damping strength and return behavior.",
+              "gameplayPurpose": "Helps identify heavy damping and oscillation loss.",
+              "relatedQuestionIds": [
+                "q1-1"
+              ]
+            },
+            {
+              "id": "el-puzzle-oscillation",
+              "name": "Driven Oscillator Console",
+              "type": "puzzle-lock",
+              "scope": "level",
+              "levelNumber": 1,
+              "description": "Console for choosing forced oscillation and resonance conditions.",
+              "gameplayPurpose": "Tests the relationship between driving frequency and natural frequency.",
+              "relatedQuestionIds": [
+                "q1-2",
+                "q1-3"
+              ]
+            },
+            {
+              "id": "el-reward-wave",
+              "name": "Wave Lens",
+              "type": "reward-item",
+              "scope": "level",
+              "levelNumber": 2,
+              "description": "A lens-shaped token that reveals wave measurements.",
+              "gameplayPurpose": "Marks successful completion of the wave tunnel.",
+              "relatedQuestionIds": [
+                "q2-1",
+                "q2-2",
+                "q2-3"
+              ]
+            },
+            {
+              "id": "el-clue-wave",
+              "name": "Wavefront Display",
+              "type": "clue-object",
+              "scope": "level",
+              "levelNumber": 2,
+              "description": "Animated wavefront lines and in-phase markers.",
+              "gameplayPurpose": "Supports understanding of phase, wavefronts, and energy transport.",
+              "relatedQuestionIds": [
+                "q2-3"
+              ]
+            },
+            {
+              "id": "el-puzzle-wave",
+              "name": "Wave Equation Panel",
+              "type": "puzzle-lock",
+              "scope": "level",
+              "levelNumber": 2,
+              "description": "A panel for matching frequency, period, wavelength, and speed.",
+              "gameplayPurpose": "Tests the formulas f = 1/T and v = fλ.",
+              "relatedQuestionIds": [
+                "q2-1",
+                "q2-2"
+              ]
+            },
+            {
+              "id": "el-clue-stationary",
+              "name": "Node Rail",
+              "type": "clue-object",
+              "scope": "level",
+              "levelNumber": 3,
+              "description": "A rail displaying nodes and antinodes on a standing wave.",
+              "gameplayPurpose": "Supports identifying node spacing and wave behavior.",
+              "relatedQuestionIds": [
+                "q3-1"
+              ]
+            },
+            {
+              "id": "el-puzzle-stationary",
+              "name": "Polariser Array",
+              "type": "puzzle-lock",
+              "scope": "level",
+              "levelNumber": 3,
+              "description": "A set of panels for polarisation and wave-type checks.",
+              "gameplayPurpose": "Tests polarisation and transverse-wave properties.",
+              "relatedQuestionIds": [
+                "q3-2"
+              ]
+            },
+            {
+              "id": "el-exit-gate",
+              "name": "Exit Gate",
+              "type": "exit-gate",
+              "scope": "room",
+              "levelNumber": 3,
+              "description": "Final gate that opens when all three chambers are solved.",
+              "gameplayPurpose": "Ends the room after superposition and stationary-wave rules are confirmed.",
+              "relatedQuestionIds": [
+                "q3-3"
+              ]
+            }
+          ],
+          "elementConnections": [
+            {
+              "fromElementId": "el-entry-oscillator",
+              "toElementId": "el-clue-damping",
+              "relationship": "reveals",
+              "description": "Opening the seal reveals the damping meter."
+            },
+            {
+              "fromElementId": "el-clue-damping",
+              "toElementId": "el-puzzle-oscillation",
+              "relationship": "guides",
+              "description": "The damping meter points to the driven oscillator controls."
+            },
+            {
+              "fromElementId": "el-puzzle-oscillation",
+              "toElementId": "el-reward-wave",
+              "relationship": "rewards",
+              "description": "Solving resonance grants the wave lens."
+            },
+            {
+              "fromElementId": "el-reward-wave",
+              "toElementId": "el-clue-wave",
+              "relationship": "reveals",
+              "description": "The wave lens activates the wavefront display."
+            },
+            {
+              "fromElementId": "el-clue-wave",
+              "toElementId": "el-puzzle-wave",
+              "relationship": "guides",
+              "description": "Wavefront data leads to the equation panel."
+            },
+            {
+              "fromElementId": "el-puzzle-wave",
+              "toElementId": "el-clue-stationary",
+              "relationship": "unlocks",
+              "description": "Correct wave calculations unlock the standing-wave rail."
+            },
+            {
+              "fromElementId": "el-clue-stationary",
+              "toElementId": "el-puzzle-stationary",
+              "relationship": "guides",
+              "description": "Node markers guide the polariser array task."
+            },
+            {
+              "fromElementId": "el-puzzle-stationary",
+              "toElementId": "el-exit-gate",
+              "relationship": "unlocks",
+              "description": "Polarisation and stationary-wave checks release the exit gate."
+            }
+          ],
+          "implementationNotes": [
+            "Use a left-to-right progression with one visible solved-state marker per level.",
+            "Keep all answer validation based on conceptual matches rather than numeric input.",
+            "Provide concise feedback after each question and unlock the next zone only on full completion.",
+            "Use glowing wave motifs to link the three levels visually."
+          ]
+        },
+        "levelLinks": [
+          {
+            "fromLevelNumber": 1,
+            "toLevelNumber": 2,
+            "requiredElementId": "el-reward-wave",
+            "unlockCondition": "Level 1 complete and the resonance key has activated the wave lens.",
+            "transitionDescription": "The oscillator bay powers the wave tunnel."
+          },
+          {
+            "fromLevelNumber": 2,
+            "toLevelNumber": 3,
+            "requiredElementId": "el-puzzle-wave",
+            "unlockCondition": "Level 2 complete and the wave equation panel is solved.",
+            "transitionDescription": "The wave tunnel opens the standing-wave chamber."
+          }
+        ]
+      },
+      {
+        "roomId": "physics-h2-notes-pages-18-22-room-3",
+        "subject": "Physics",
+        "chapter": "H2 Physics Notes",
+        "topic": "Electricity, fields, quantum, nuclear physics, and appendices",
+        "theme": "Wavefront Vault",
+        "storyIntro": "A sealed observatory stores three locks of wave mastery: standing pipes, interference, and resolution. Solve each chamber to power the exit gate.",
+        "imagePrompt": "A cinematic sci-fi physics vault with glowing wave patterns, slit screens, pipe resonators, and a final iris gate, clean educational game UI, blue and gold lighting",
+        "narrationScript": "Welcome to the Wavefront Vault. Three trials guard the exit: resonance, interference, and resolution. Read the chamber, test the wave rules, and unlock the gate one step at a time.",
+        "npc": {
+          "name": "Dr. Aster",
+          "role": "Guide",
+          "description": "A calm lab mentor projection that explains wave behavior and monitors the vault.",
+          "narrationScript": "I will help you verify each wave law. Focus on the relationships between wavelength, phase, diffraction, and resolution."
+        },
+        "finalEscapeCondition": "Activate the exit gate after completing all three levels and collecting the three resonance keys.",
+        "levels": [
+          {
+            "levelNumber": 1,
+            "objective": "Stabilize the pipe resonator by matching stationary-wave rules.",
+            "settingDescription": "A glass pipe chamber with standing-wave nodes glowing along its length.",
+            "layoutDescription": "Entry console leads to a resonator pipe and a locked side panel that opens the first key housing.",
+            "entryCondition": "Enter through the vault intake with the first pipe lock inactive.",
+            "exitCondition": "Identify the correct stationary-wave and diffraction relationships to open the first seal.",
+            "linkedElementIds": [
+              "el_pipe_lock",
+              "el_pipe_clue",
+              "el_resonance_key"
+            ],
+            "playerActions": [
+              "Inspect the pipe diagram",
+              "Match formulas to the resonance dial",
+              "Choose the correct harmonic rule",
+              "Confirm the diffraction comparison"
+            ],
+            "successCriteria": [
+              "Select λ1 = 4L for the fundamental in a closed pipe",
+              "Identify that higher modes are odd harmonics only",
+              "Recognize when diffraction is significant relative to aperture size"
+            ],
+            "failureState": "The pipe hum resets and the resonator dims, forcing a retry.",
+            "developerNotes": [
+              "Keep the pipe visual simple and centered",
+              "Use animated nodes and antinodes for feedback",
+              "Unlock the key only after all three answers are correct"
+            ],
+            "rewardItem": "Resonance Key",
+            "xpReward": 120,
+            "unlocks": [
+              "Level 2"
+            ],
+            "questions": [
+              {
+                "id": "q1-1",
+                "prompt": "What is the fundamental wavelength for a stationary wave in a closed pipe of length L?",
+                "acceptedAnswers": [
+                  "4L",
+                  "lambda = 4L",
+                  "fundamental wavelength is 4L"
+                ],
+                "hint": "Use the closed-pipe standing-wave relation.",
+                "explanation": "A closed pipe has a node at one end and an antinode at the other, giving a fundamental wavelength of 4L.",
+                "sourceExcerpt": "Stationary waves in closed pipes have fundamental wavelength λ1 = 4L and frequency f1 = v/4L",
+                "learningObjective": "Recall the fundamental wavelength relation for a closed pipe.",
+                "difficulty": "Easy",
+                "relatedElementId": "el_pipe_clue",
+                "implementationNotes": "Accept symbolic answers with lambda or words if clearly equivalent.",
+                "xpReward": 20
+              },
+              {
+                "id": "q1-2",
+                "prompt": "What kind of harmonics appear in a closed pipe above the fundamental?",
+                "acceptedAnswers": [
+                  "odd harmonics",
+                  "only odd harmonics",
+                  "odd modes"
+                ],
+                "hint": "Think about the allowed overtones in a closed pipe.",
+                "explanation": "Closed pipes support only odd harmonics because the boundary conditions exclude even modes.",
+                "sourceExcerpt": "Higher modes are odd harmonics only",
+                "learningObjective": "Identify the harmonic pattern in a closed pipe.",
+                "difficulty": "Easy",
+                "relatedElementId": "el_pipe_lock",
+                "implementationNotes": "Reject answers that include even harmonics.",
+                "xpReward": 20
+              },
+              {
+                "id": "q1-3",
+                "prompt": "When does diffraction become most noticeable relative to an aperture or obstacle?",
+                "acceptedAnswers": [
+                  "when wavelength is similar to aperture size",
+                  "when wavelength is of the same order as the aperture",
+                  "when wavelength is comparable to obstacle size",
+                  "when wavelength is comparable to aperture size"
+                ],
+                "hint": "Compare the wavelength with the opening or obstacle size.",
+                "explanation": "Diffraction is strongest when the wavelength is comparable to the size of the aperture or obstacle.",
+                "sourceExcerpt": "It generally occurs when the wavelength is of the same order of magnitude as the aperture or obstacle",
+                "learningObjective": "Apply the size comparison condition for diffraction.",
+                "difficulty": "Medium",
+                "relatedElementId": "el_pipe_clue",
+                "implementationNotes": "Accept equivalent wording about comparable size/order of magnitude.",
+                "xpReward": 25
+              }
+            ]
+          },
+          {
+            "levelNumber": 2,
+            "objective": "Rebuild the interference bridge from wave conditions and path rules.",
+            "settingDescription": "A mirrored hall with two-wave emitters, phase markers, and bright and dark fringe rails.",
+            "layoutDescription": "A central interference bridge connects two emitters to a fringe analyzer and the second key pedestal.",
+            "entryCondition": "The resonance key is installed and the wave bridge powers on.",
+            "exitCondition": "Demonstrate the conditions for observable interference and the meaning of maxima and minima.",
+            "linkedElementIds": [
+              "el_interference_lock",
+              "el_coherence_clue",
+              "el_fringe_key"
+            ],
+            "playerActions": [
+              "Compare source phase labels",
+              "Select the required interference conditions",
+              "Sort constructive and destructive cases",
+              "Use path difference markers to route the beam"
+            ],
+            "successCriteria": [
+              "State that coherent sources are needed",
+              "State that waves must have similar amplitudes and overlap",
+              "Distinguish antinodal from nodal lines"
+            ],
+            "failureState": "The fringe pattern collapses into noise and the bridge retracts.",
+            "developerNotes": [
+              "Use two-beam visuals with phase arrows",
+              "Show constructive and destructive outcomes as color bands",
+              "Gate the key behind all three concept checks"
+            ],
+            "rewardItem": "Fringe Key",
+            "xpReward": 120,
+            "unlocks": [
+              "Level 3"
+            ],
+            "questions": [
+              {
+                "id": "q2-1",
+                "prompt": "What does it mean for two waves to be coherent?",
+                "acceptedAnswers": [
+                  "constant phase difference",
+                  "they have a constant phase difference",
+                  "fixed phase difference"
+                ],
+                "hint": "Focus on phase stability over time.",
+                "explanation": "Coherent waves maintain a constant phase difference, allowing a stable interference pattern.",
+                "sourceExcerpt": "Waves are coherent when they have a constant phase difference",
+                "learningObjective": "Define coherence in terms of phase difference.",
+                "difficulty": "Easy",
+                "relatedElementId": "el_coherence_clue",
+                "implementationNotes": "Do not require exact phrasing if meaning is clear.",
+                "xpReward": 20
+              },
+              {
+                "id": "q2-2",
+                "prompt": "Which conditions are needed for an observable interference pattern?",
+                "acceptedAnswers": [
+                  "coherent sources, similar amplitudes, overlap, same type, and electromagnetic waves unpolarised or polarised in same direction",
+                  "coherent sources and similar amplitudes and overlap and same type and same polarization direction",
+                  "coherent sources with similar amplitudes that overlap and are the same type"
+                ],
+                "hint": "List the wave-source requirements and the polarization condition for electromagnetic waves.",
+                "explanation": "Observable interference requires coherence, similar amplitudes, overlap, same wave type, and suitable polarization for electromagnetic waves.",
+                "sourceExcerpt": "Conditions for observable interference patterns: sources must be coherent, waves must have similar amplitudes, waves must overlap and be of same type, and electromagnetic waves must be unpolarised or polarised in same direction",
+                "learningObjective": "Identify the full set of conditions for observable interference.",
+                "difficulty": "Medium",
+                "relatedElementId": "el_interference_lock",
+                "implementationNotes": "Allow concise lists that capture all required conditions.",
+                "xpReward": 25
+              },
+              {
+                "id": "q2-3",
+                "prompt": "In two-source interference, which lines correspond to constructive interference and which to destructive interference?",
+                "acceptedAnswers": [
+                  "constructive on antinodal lines and destructive on nodal lines",
+                  "antinodal lines constructive, nodal lines destructive",
+                  "antinodal for maxima and nodal for minima"
+                ],
+                "hint": "Match maxima with one line type and minima with the other.",
+                "explanation": "Constructive interference gives maxima on antinodal lines, while destructive interference gives minima on nodal lines.",
+                "sourceExcerpt": "In two-source interference, constructive interference occurs on antinodal lines and destructive interference on nodal lines",
+                "learningObjective": "Relate interference outcomes to nodal and antinodal lines.",
+                "difficulty": "Easy",
+                "relatedElementId": "el_fringe_key",
+                "implementationNotes": "Accept maxima/minima language as equivalent.",
+                "xpReward": 20
+              }
+            ]
+          },
+          {
+            "levelNumber": 3,
+            "objective": "Align the resolution scanner and unlock the exit gate with diffraction rules.",
+            "settingDescription": "A final observation deck with a slit array, angular gauge, and a locked iris exit.",
+            "layoutDescription": "The deck contains a diffraction grating wall, a single-slit scanner, and the final exit gate beside the resolution dial.",
+            "entryCondition": "Both earlier keys are installed and the final optical scanner activates.",
+            "exitCondition": "Apply grating, single-slit, and Rayleigh resolution rules to open the exit gate.",
+            "linkedElementIds": [
+              "el_resolution_lock",
+              "el_grating_clue",
+              "el_exit_gate"
+            ],
+            "playerActions": [
+              "Set the slit width and angle display",
+              "Choose the grating maximum relation",
+              "Judge the Rayleigh resolution condition",
+              "Collect the final key and open the gate"
+            ],
+            "successCriteria": [
+              "Use x = λD/a for fringe spacing under small-angle conditions",
+              "Use d sin θn = nλ for diffraction grating maxima",
+              "State that θmin ≈ λ/b for Rayleigh resolution"
+            ],
+            "failureState": "The scanner blurs the image and the exit iris remains sealed.",
+            "developerNotes": [
+              "Emphasize the small-angle requirement visually",
+              "Show white light dispersing through the grating",
+              "End with a clear win-state animation on the exit gate"
+            ],
+            "rewardItem": "Resolution Key",
+            "xpReward": 150,
+            "unlocks": [
+              "Exit Gate"
+            ],
+            "questions": [
+              {
+                "id": "q3-1",
+                "prompt": "What is the fringe-spacing formula for Young’s double slit experiment?",
+                "acceptedAnswers": [
+                  "x = lambda D / a",
+                  "x = λD/a",
+                  "fringe spacing equals lambda D over a"
+                ],
+                "hint": "Use wavelength, screen distance, and slit separation.",
+                "explanation": "Young’s double slit fringe spacing is x = λD/a when the rays are nearly parallel and the angle is small.",
+                "sourceExcerpt": "Fringe spacing x = λD/a. The formula applies when rays are almost parallel and angles are small",
+                "learningObjective": "Recall and apply the double-slit fringe-spacing formula.",
+                "difficulty": "Medium",
+                "relatedElementId": "el_grating_clue",
+                "implementationNotes": "Accept symbolic notation with x, lambda, D, and a in any order.",
+                "xpReward": 25
+              },
+              {
+                "id": "q3-2",
+                "prompt": "What condition gives the maxima in a diffraction grating?",
+                "acceptedAnswers": [
+                  "d sin theta n = n lambda",
+                  "d sin θn = nλ",
+                  "grating maxima satisfy d sin theta equals n lambda"
+                ],
+                "hint": "Use slit spacing, angle, order, and wavelength.",
+                "explanation": "A diffraction grating produces maxima when d sin θn = nλ for integer order n.",
+                "sourceExcerpt": "Diffraction gratings have many parallel equally spaced slits; maxima satisfy d sin θn = nλ",
+                "learningObjective": "Apply the grating maxima equation.",
+                "difficulty": "Medium",
+                "relatedElementId": "el_resolution_lock",
+                "implementationNotes": "Allow theta subscript n or plain theta wording.",
+                "xpReward": 25
+              },
+              {
+                "id": "q3-3",
+                "prompt": "What is the approximate minimum angular separation for Rayleigh resolution with slit width b?",
+                "acceptedAnswers": [
+                  "theta min = lambda / b",
+                  "θmin = λ/b",
+                  "minimum angular separation is lambda over b"
+                ],
+                "hint": "Use the simple angular criterion for just-resolved images.",
+                "explanation": "The Rayleigh criterion gives θmin ≈ λ/b for the minimum angular separation.",
+                "sourceExcerpt": "Rayleigh criterion states that two images are just resolved when the central maximum of one diffraction pattern falls on the first minimum of the other. The minimum angular separation is approximately θmin = λ/b",
+                "learningObjective": "State the Rayleigh resolution limit relationship.",
+                "difficulty": "Easy",
+                "relatedElementId": "el_exit_gate",
+                "implementationNotes": "Accept approximate language and equivalent notation.",
+                "xpReward": 20
+              }
+            ]
+          }
+        ],
+        "roomMap": {
+          "overview": "A linear wave-physics vault with three chambers: resonance, interference, and resolution, ending at the exit gate.",
+          "layout": {
+            "overview": "One-way progression from the entryArea through three zone chambers to the exitArea.",
+            "entryArea": "entryArea",
+            "exitArea": "exitArea",
+            "visualStyle": "Clean futuristic lab, glowing wave motifs, glass panels, blue-white highlights, compact educational puzzle UI",
+            "traversalPath": [
+              "entryArea",
+              "zone-1",
+              "zone-2",
+              "zone-3",
+              "exitArea"
+            ],
+            "zones": [
+              {
+                "id": "zone-1",
+                "name": "Resonator Chamber",
+                "levelNumber": 1,
+                "purpose": "Teach closed-pipe standing waves and diffraction size conditions.",
+                "visualDescription": "A vertical pipe display with node markers and a side diffraction scale.",
+                "placement": "Directly after entryArea, centered on the main path.",
+                "interactableElementIds": [
+                  "el_pipe_lock",
+                  "el_pipe_clue",
+                  "el_resonance_key"
+                ]
+              },
+              {
+                "id": "zone-2",
+                "name": "Interference Hall",
+                "levelNumber": 2,
+                "purpose": "Teach coherence and observable interference conditions.",
+                "visualDescription": "Two emitters aim at a fringe bridge with alternating bright and dark bands.",
+                "placement": "Middle chamber beyond zone-1.",
+                "interactableElementIds": [
+                  "el_interference_lock",
+                  "el_coherence_clue",
+                  "el_fringe_key"
+                ]
+              },
+              {
+                "id": "zone-3",
+                "name": "Resolution Deck",
+                "levelNumber": 3,
+                "purpose": "Teach double-slit spacing, grating maxima, and Rayleigh criterion.",
+                "visualDescription": "A slit array overlooks an iris gate with an angular gauge and split-spectrum panel.",
+                "placement": "Final chamber before exitArea.",
+                "interactableElementIds": [
+                  "el_resolution_lock",
+                  "el_grating_clue",
+                  "el_exit_gate"
+                ]
+              }
+            ],
+            "spatialRelationships": [
+              {
+                "fromZoneId": "entryArea",
+                "toZoneId": "zone-1",
+                "relationship": "leads-to",
+                "requiredUnlockElementId": null,
+                "description": "The entry door opens into the resonator chamber."
+              },
+              {
+                "fromZoneId": "zone-1",
+                "toZoneId": "zone-2",
+                "relationship": "leads-to",
+                "requiredUnlockElementId": "el_resonance_key",
+                "description": "The first key powers the bridge to the interference hall."
+              },
+              {
+                "fromZoneId": "zone-2",
+                "toZoneId": "zone-3",
+                "relationship": "leads-to",
+                "requiredUnlockElementId": "el_fringe_key",
+                "description": "The second key activates the resolution deck scanner."
+              },
+              {
+                "fromZoneId": "zone-3",
+                "toZoneId": "exitArea",
+                "relationship": "leads-to",
+                "requiredUnlockElementId": "el_exit_gate",
+                "description": "The final gate opens after the resolution challenge is complete."
+              }
+            ],
+            "interactionModel": "Click or tap wave devices, answer compact concept checks, and use correct equations to unlock each next zone."
+          },
+          "elements": [
+            {
+              "id": "el_pipe_lock",
+              "name": "Pipe Resonance Lock",
+              "type": "entry-lock",
+              "scope": "level",
+              "levelNumber": 1,
+              "description": "A dial locked to closed-pipe standing-wave conditions.",
+              "gameplayPurpose": "Blocks level 1 until the fundamental and harmonic rules are confirmed.",
+              "relatedQuestionIds": [
+                "q1-1",
+                "q1-2"
+              ]
+            },
+            {
+              "id": "el_pipe_clue",
+              "name": "Resonator Diagram",
+              "type": "clue-object",
+              "scope": "level",
+              "levelNumber": 1,
+              "description": "A pipe sketch with length labels and wave nodes.",
+              "gameplayPurpose": "Shows the standing-wave pattern and diffraction comparison prompt.",
+              "relatedQuestionIds": [
+                "q1-1",
+                "q1-3"
+              ]
+            },
+            {
+              "id": "el_resonance_key",
+              "name": "Resonance Key",
+              "type": "reward-item",
+              "scope": "level",
+              "levelNumber": 1,
+              "description": "A glowing key shaped like a tuning fork.",
+              "gameplayPurpose": "Unlocks the path to level 2.",
+              "relatedQuestionIds": []
+            },
+            {
+              "id": "el_interference_lock",
+              "name": "Interference Bridge Lock",
+              "type": "entry-lock",
+              "scope": "level",
+              "levelNumber": 2,
+              "description": "A phase gate that opens only with correct interference conditions.",
+              "gameplayPurpose": "Requires the full interference-condition set.",
+              "relatedQuestionIds": [
+                "q2-1",
+                "q2-2"
+              ]
+            },
+            {
+              "id": "el_coherence_clue",
+              "name": "Coherence Panel",
+              "type": "clue-object",
+              "scope": "level",
+              "levelNumber": 2,
+              "description": "Displays phase arrows and overlap bands.",
+              "gameplayPurpose": "Supports the coherence definition and condition list.",
+              "relatedQuestionIds": [
+                "q2-1",
+                "q2-2"
+              ]
+            },
+            {
+              "id": "el_fringe_key",
+              "name": "Fringe Key",
+              "type": "reward-item",
+              "scope": "level",
+              "levelNumber": 2,
+              "description": "A prism-like key marked with alternating bands.",
+              "gameplayPurpose": "Unlocks level 3.",
+              "relatedQuestionIds": []
+            },
+            {
+              "id": "el_resolution_lock",
+              "name": "Resolution Scanner Lock",
+              "type": "entry-lock",
+              "scope": "level",
+              "levelNumber": 3,
+              "description": "A circular scanner that measures fringe and angular conditions.",
+              "gameplayPurpose": "Tests grating and double-slit equations.",
+              "relatedQuestionIds": [
+                "q3-1",
+                "q3-2",
+                "q3-3"
+              ]
+            },
+            {
+              "id": "el_grating_clue",
+              "name": "Grating and Slit Panel",
+              "type": "clue-object",
+              "scope": "level",
+              "levelNumber": 3,
+              "description": "A panel showing slit spacing, angle arcs, and spectrum separation.",
+              "gameplayPurpose": "Supports the equations for fringe spacing and grating maxima.",
+              "relatedQuestionIds": [
+                "q3-1",
+                "q3-2"
+              ]
+            },
+            {
+              "id": "el_exit_gate",
+              "name": "Exit Iris Gate",
+              "type": "exit-gate",
+              "scope": "room",
+              "levelNumber": 3,
+              "description": "The final iris gate that opens after resolution is mastered.",
+              "gameplayPurpose": "Ends the room when the Rayleigh condition is solved.",
+              "relatedQuestionIds": [
+                "q3-3"
+              ]
+            }
+          ],
+          "elementConnections": [
+            {
+              "fromElementId": "el_pipe_clue",
+              "toElementId": "el_pipe_lock",
+              "relationship": "guides",
+              "description": "The diagram helps solve the closed-pipe lock."
+            },
+            {
+              "fromElementId": "el_pipe_lock",
+              "toElementId": "el_resonance_key",
+              "relationship": "unlocks",
+              "description": "Correct resonance answers release the first key."
+            },
+            {
+              "fromElementId": "el_coherence_clue",
+              "toElementId": "el_interference_lock",
+              "relationship": "guides",
+              "description": "The panel links phase stability to the interference gate."
+            },
+            {
+              "fromElementId": "el_interference_lock",
+              "toElementId": "el_fringe_key",
+              "relationship": "unlocks",
+              "description": "Correct condition matching releases the second key."
+            },
+            {
+              "fromElementId": "el_grating_clue",
+              "toElementId": "el_resolution_lock",
+              "relationship": "guides",
+              "description": "The slit panel supports the resolution scanner."
+            },
+            {
+              "fromElementId": "el_resolution_lock",
+              "toElementId": "el_exit_gate",
+              "relationship": "unlocks",
+              "description": "Correct diffraction and Rayleigh answers open the exit."
+            }
+          ],
+          "implementationNotes": [
+            "Use three sequential gates with one reward item per level.",
+            "Keep formulas editable as text-entry or multiple-choice.",
+            "Highlight phase, wavelength, and angle values in the UI.",
+            "Use short feedback lines from Dr. Aster after each correct answer.",
+            "Ensure all level exits are linear and cannot be skipped."
+          ]
+        },
+        "levelLinks": [
+          {
+            "fromLevelNumber": 1,
+            "toLevelNumber": 2,
+            "requiredElementId": "el_resonance_key",
+            "unlockCondition": "Complete the pipe resonance checks.",
+            "transitionDescription": "The resonance key powers the bridge into the interference hall."
+          },
+          {
+            "fromLevelNumber": 2,
+            "toLevelNumber": 3,
+            "requiredElementId": "el_fringe_key",
+            "unlockCondition": "Complete the coherence and interference checks.",
+            "transitionDescription": "The fringe key unlocks the resolution deck scanner."
+          }
+        ]
+      }
+    ],
+    "roomCount": 4,
+    "roomLinks": [
+      {
+        "fromRoomId": "physics-h2-measurements-kinematics-vault",
+        "toRoomId": "physics-dynamics-forces-room-1",
+        "requiredRoomCompletion": "Activate the exit gate by completing all three levels and collecting the motion core key.",
+        "transitionDescription": "Completing Lab vault escape opens the path to Submerged Engine Lab, carrying the Measurements, units, uncertainties, and kinematics foundations rewards into the next Dynamics, forces, moments, work, energy, and power challenge."
+      },
+      {
+        "fromRoomId": "physics-dynamics-forces-room-1",
+        "toRoomId": "physics-h2-notes-pages-13-17",
+        "requiredRoomCompletion": "Restore all three station locks, activate the final energy core, and open the exit gate by proving the chamber is in balance and the output chain is correct.",
+        "transitionDescription": "Completing Submerged Engine Lab opens the path to Resonance Observatory, carrying the Dynamics, forces, moments, work, energy, and power rewards into the next Circular motion, gravity, oscillations, and waves challenge."
+      },
+      {
+        "fromRoomId": "physics-h2-notes-pages-13-17",
+        "toRoomId": "physics-h2-notes-pages-18-22-room-3",
+        "requiredRoomCompletion": "Restore all three chambers and unlock the exit gate by activating the correct physics links for damping, wave behavior, and stationary waves.",
+        "transitionDescription": "Completing Resonance Observatory opens the path to Wavefront Vault, carrying the Circular motion, gravity, oscillations, and waves rewards into the next Electricity, fields, quantum, nuclear physics, and appendices challenge."
+      }
+    ],
+    "source": "openai"
+  }
+}

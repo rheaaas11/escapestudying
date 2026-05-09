@@ -1,0 +1,37 @@
+{
+  "mode": "mixed-subject",
+  "selectedNotes": [
+    {
+      "id": "note-chemistry-ionic-bonding",
+      "subject": "Chemistry",
+      "chapter": "Atomic Structure and Bonding",
+      "topic": "Ionic Bonding",
+      "difficulty": "Medium",
+      "content": "Ionic bonds form when electrons are transferred from metal atoms to non-metal atoms. The resulting positive and negative ions are held together by strong electrostatic forces."
+    },
+    {
+      "id": "note-math-linear-equations",
+      "subject": "Mathematics",
+      "chapter": "Algebra",
+      "topic": "Linear Equations",
+      "difficulty": "Easy",
+      "content": "A linear equation can be solved by keeping both sides balanced while isolating the unknown variable. The graph of a linear equation is a straight line."
+    },
+    {
+      "id": "note-history-industrial-revolution",
+      "subject": "History",
+      "chapter": "Industrial Revolution",
+      "topic": "Causes and Effects",
+      "difficulty": "Medium",
+      "content": "The Industrial Revolution was driven by new machinery, factory production, access to coal and iron, and changes in transport. It caused rapid urbanization and major social change."
+    },
+    {
+      "id": "note-biology-photosynthesis",
+      "subject": "Biology",
+      "chapter": "Plant Nutrition",
+      "topic": "Photosynthesis",
+      "difficulty": "Medium",
+      "content": "Photosynthesis occurs in chloroplasts. Plants use light energy, carbon dioxide, and water to produce glucose and oxygen. Chlorophyll helps absorb light."
+    }
+  ]
+}

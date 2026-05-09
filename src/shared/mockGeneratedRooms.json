@@ -1,0 +1,1233 @@
+[
+  {
+    "roomId": "room-chemistry-lab",
+    "subject": "Chemistry",
+    "chapter": "Atomic Structure and Bonding",
+    "topic": "Ionic Bonding",
+    "theme": "Reactor Lab",
+    "storyIntro": "Studying becomes a game: ionic bonding has transformed into a volatile reactor lab full of fizzing samples and locked safety consoles. Unstable reactions are scrambling the lab's emergency shutdown codes. Use the notes from Atomic Structure and Bonding as power-ups, solve each lock, and claim the Catalyst Core Override.",
+    "imagePrompt": "Create a polished educational escape-room key art image for a Reactor Lab room. Setting: a volatile reactor lab full of fizzing samples and locked safety consoles. Conflict: unstable reactions are scrambling the lab's emergency shutdown codes. Include visual puzzle clues inspired by ionic bonding, electrons, transfer, positive, negative, plus glowing beakers, crystal lattices, reaction tubes, safety console locks. Style: bright cinematic classroom adventure, readable props, no text labels, no UI, safe for students.",
+    "narrationScript": "[ElevenLabs eleven_v3 narration | voice: energetic game narrator | mood: cinematic, playful, urgent] Welcome to Reactor Lab. Ionic Bonding is no longer just a topic; it is the rulebook for this world. Unstable reactions are scrambling the lab's emergency shutdown codes. Listen closely, collect each clue, and use what you learned from Atomic Structure and Bonding to reach the Catalyst Core Override.",
+    "npc": {
+      "name": "Professor Flux",
+      "role": "Reactor Lab Safety Chief",
+      "description": "An excitable chemist who cheers when players stabilize a dangerous-looking reaction.",
+      "narrationScript": "[ElevenLabs eleven_v3 NPC line | character: Professor Flux | mood: helpful, in-world] I am Professor Flux, your Reactor Lab Safety Chief. In this room, ionic bonding is the key. I will guide you when the clues get tricky, but you still have to solve the locks yourself."
+    },
+    "levels": [
+      {
+        "levelNumber": 1,
+        "objective": "Identify how ions form and power the charge scanner.",
+        "questions": [
+          {
+            "id": "chem-l1-q1",
+            "prompt": "What type of particle is formed when an atom loses or gains electrons?",
+            "acceptedAnswers": [
+              "ion",
+              "an ion"
+            ],
+            "hint": "The answer can be positive or negative depending on electron movement.",
+            "explanation": "An ion is an atom or group of atoms with an electrical charge because it has lost or gained electrons.",
+            "xpReward": 20
+          },
+          {
+            "id": "chem-l1-q2",
+            "prompt": "Does a metal atom usually lose or gain electrons when forming an ionic bond?",
+            "acceptedAnswers": [
+              "lose electrons",
+              "loses electrons",
+              "lose",
+              "loses"
+            ],
+            "hint": "Metals become positively charged ions.",
+            "explanation": "Metal atoms usually lose electrons and become positive ions called cations.",
+            "xpReward": 20
+          },
+          {
+            "id": "chem-l1-q3",
+            "prompt": "What charge does a non-metal ion usually have after gaining electrons?",
+            "acceptedAnswers": [
+              "negative",
+              "negative charge",
+              "negatively charged"
+            ],
+            "hint": "Electrons carry a negative charge.",
+            "explanation": "A non-metal atom gains electrons, so it becomes a negatively charged ion.",
+            "xpReward": 20
+          },
+          {
+            "id": "chem-l1-q4",
+            "prompt": "What is the name for a positively charged ion?",
+            "acceptedAnswers": [
+              "cation",
+              "a cation"
+            ],
+            "hint": "This word is often paired with anion.",
+            "explanation": "A cation is a positively charged ion, usually formed when an atom loses electrons.",
+            "xpReward": 25
+          },
+          {
+            "id": "chem-l1-q5",
+            "prompt": "What is the name for a negatively charged ion?",
+            "acceptedAnswers": [
+              "anion",
+              "an anion"
+            ],
+            "hint": "This word is often paired with cation.",
+            "explanation": "An anion is a negatively charged ion, usually formed when an atom gains electrons.",
+            "xpReward": 25
+          }
+        ],
+        "rewardItem": "Charge Scanner",
+        "xpReward": 120,
+        "unlocks": [
+          "Ion Storage Cabinet"
+        ]
+      },
+      {
+        "levelNumber": 2,
+        "objective": "Match electron transfer patterns to unlock the ion storage cabinet.",
+        "questions": [
+          {
+            "id": "chem-l2-q1",
+            "prompt": "In ionic bonding, are electrons transferred or shared?",
+            "acceptedAnswers": [
+              "transferred",
+              "electrons are transferred",
+              "transfer"
+            ],
+            "hint": "Sharing belongs to covalent bonding.",
+            "explanation": "Ionic bonding involves the transfer of electrons from one atom to another.",
+            "xpReward": 25
+          },
+          {
+            "id": "chem-l2-q2",
+            "prompt": "Which element in sodium chloride loses one electron: sodium or chlorine?",
+            "acceptedAnswers": [
+              "sodium",
+              "na"
+            ],
+            "hint": "The metal loses the electron.",
+            "explanation": "Sodium is a metal, so it loses one electron to form a sodium ion.",
+            "xpReward": 25
+          },
+          {
+            "id": "chem-l2-q3",
+            "prompt": "Which element in sodium chloride gains one electron: sodium or chlorine?",
+            "acceptedAnswers": [
+              "chlorine",
+              "cl"
+            ],
+            "hint": "The non-metal gains the electron.",
+            "explanation": "Chlorine is a non-metal, so it gains one electron to form a chloride ion.",
+            "xpReward": 25
+          },
+          {
+            "id": "chem-l2-q4",
+            "prompt": "What charge does a sodium ion have after losing one electron?",
+            "acceptedAnswers": [
+              "+1",
+              "1+",
+              "positive one",
+              "positive 1"
+            ],
+            "hint": "Losing one negative electron leaves one extra positive charge.",
+            "explanation": "A sodium atom that loses one electron forms Na+, which has a +1 charge.",
+            "xpReward": 30
+          },
+          {
+            "id": "chem-l2-q5",
+            "prompt": "What charge does a chloride ion have after gaining one electron?",
+            "acceptedAnswers": [
+              "-1",
+              "1-",
+              "negative one",
+              "negative 1"
+            ],
+            "hint": "Gaining one electron adds one negative charge.",
+            "explanation": "A chlorine atom that gains one electron forms Cl-, which has a -1 charge.",
+            "xpReward": 30
+          }
+        ],
+        "rewardItem": "Ion Cabinet Key",
+        "xpReward": 140,
+        "unlocks": [
+          "Crystal Lattice Table"
+        ]
+      },
+      {
+        "levelNumber": 3,
+        "objective": "Use ionic structure clues to stabilize the crystal lattice table.",
+        "questions": [
+          {
+            "id": "chem-l3-q1",
+            "prompt": "What force holds oppositely charged ions together in an ionic compound?",
+            "acceptedAnswers": [
+              "electrostatic force",
+              "electrostatic attraction",
+              "strong electrostatic forces",
+              "attraction"
+            ],
+            "hint": "Opposite charges attract.",
+            "explanation": "Ionic compounds are held together by strong electrostatic attraction between positive and negative ions.",
+            "xpReward": 30
+          },
+          {
+            "id": "chem-l3-q2",
+            "prompt": "What regular structure do ions form in a solid ionic compound?",
+            "acceptedAnswers": [
+              "lattice",
+              "crystal lattice",
+              "giant ionic lattice",
+              "ionic lattice"
+            ],
+            "hint": "Think of a repeating crystal pattern.",
+            "explanation": "Solid ionic compounds form a giant ionic lattice with repeating arrangements of ions.",
+            "xpReward": 30
+          },
+          {
+            "id": "chem-l3-q3",
+            "prompt": "Why do ionic compounds usually have high melting points?",
+            "acceptedAnswers": [
+              "strong electrostatic forces",
+              "strong ionic bonds",
+              "strong attraction between ions",
+              "strong forces between ions"
+            ],
+            "hint": "A lot of energy is needed to separate the ions.",
+            "explanation": "The strong attraction between oppositely charged ions requires a lot of energy to overcome.",
+            "xpReward": 35
+          },
+          {
+            "id": "chem-l3-q4",
+            "prompt": "Can solid sodium chloride conduct electricity?",
+            "acceptedAnswers": [
+              "no",
+              "cannot",
+              "it cannot",
+              "solid sodium chloride cannot conduct electricity"
+            ],
+            "hint": "The ions cannot move freely in the solid lattice.",
+            "explanation": "Solid ionic compounds do not conduct electricity because their ions are fixed in place.",
+            "xpReward": 35
+          },
+          {
+            "id": "chem-l3-q5",
+            "prompt": "When can an ionic compound conduct electricity?",
+            "acceptedAnswers": [
+              "when molten or dissolved",
+              "molten or dissolved",
+              "when melted or dissolved in water",
+              "in solution or molten"
+            ],
+            "hint": "The ions must be free to move.",
+            "explanation": "Ionic compounds conduct when molten or dissolved in water because the ions can move and carry charge.",
+            "xpReward": 35
+          }
+        ],
+        "rewardItem": "Crystal Stabilizer",
+        "xpReward": 165,
+        "unlocks": [
+          "Emergency Bonding Console"
+        ]
+      },
+      {
+        "levelNumber": 4,
+        "objective": "Balance the final ionic formula locks and open the lab exit.",
+        "questions": [
+          {
+            "id": "chem-l4-q1",
+            "prompt": "What is the formula of sodium chloride?",
+            "acceptedAnswers": [
+              "NaCl",
+              "sodium chloride is NaCl"
+            ],
+            "hint": "One Na+ balances one Cl-.",
+            "explanation": "Sodium chloride has the formula NaCl because one +1 sodium ion balances one -1 chloride ion.",
+            "xpReward": 35
+          },
+          {
+            "id": "chem-l4-q2",
+            "prompt": "What is the formula of magnesium oxide?",
+            "acceptedAnswers": [
+              "MgO",
+              "magnesium oxide is MgO"
+            ],
+            "hint": "Mg2+ and O2- balance in a one-to-one ratio.",
+            "explanation": "Magnesium oxide is MgO because Mg2+ and O2- cancel each other in equal numbers.",
+            "xpReward": 35
+          },
+          {
+            "id": "chem-l4-q3",
+            "prompt": "What is the formula of calcium chloride?",
+            "acceptedAnswers": [
+              "CaCl2",
+              "calcium chloride is CaCl2",
+              "calcium chloride formula"
+            ],
+            "hint": "Ca2+ needs two chloride ions to balance the charge.",
+            "explanation": "Calcium chloride is CaCl2 because one Ca2+ ion is balanced by two Cl- ions.",
+            "xpReward": 40
+          },
+          {
+            "id": "chem-l4-q4",
+            "prompt": "In ionic formulae, what must the total positive and negative charges do?",
+            "acceptedAnswers": [
+              "balance",
+              "cancel out",
+              "equal zero",
+              "sum to zero"
+            ],
+            "hint": "The compound has no overall charge.",
+            "explanation": "The charges in an ionic compound must balance so the formula has no overall charge.",
+            "xpReward": 40
+          },
+          {
+            "id": "chem-l4-q5",
+            "prompt": "What type of elements usually form ionic bonds together?",
+            "acceptedAnswers": [
+              "metal and non-metal",
+              "metal and nonmetal",
+              "a metal and a non-metal",
+              "metals and non-metals"
+            ],
+            "hint": "One side usually loses electrons and the other gains them.",
+            "explanation": "Ionic bonds usually form between metals, which lose electrons, and non-metals, which gain electrons.",
+            "xpReward": 40
+          }
+        ],
+        "rewardItem": "Emergency Door Override",
+        "xpReward": 190,
+        "unlocks": [
+          "Chemistry Lab Exit"
+        ]
+      }
+    ],
+    "finalEscapeCondition": "Complete all four Ionic Bonding challenge levels, collect every reward item, and activate the Catalyst Core Override to escape the Reactor Lab."
+  },
+  {
+    "roomId": "room-math-vault",
+    "subject": "Mathematics",
+    "chapter": "Algebra",
+    "topic": "Linear Equations",
+    "theme": "Dungeon Puzzle",
+    "storyIntro": "Studying becomes a game: linear equations have transformed into an ancient dungeon whose stone doors only open for solved patterns. Number runes are rearranging the corridors into unsolved traps. Use the notes from Algebra as power-ups, solve each lock, and claim the Proof-forged Gate Key.",
+    "imagePrompt": "Create a polished educational escape-room key art image for a Dungeon Puzzle room. Setting: an ancient dungeon whose stone doors only open for solved patterns. Conflict: number runes are rearranging the corridors into unsolved traps. Include visual puzzle clues inspired by linear equations, algebra, variables, graph, balance, plus number runes, stone equation locks, grid floors, torchlit puzzle gates. Style: bright cinematic classroom adventure, readable props, no text labels, no UI, safe for students.",
+    "narrationScript": "[ElevenLabs eleven_v3 narration | voice: energetic game narrator | mood: cinematic, playful, urgent] Welcome to Dungeon Puzzle. Linear Equations is no longer just a topic; it is the rulebook for this world. Number runes are rearranging the corridors into unsolved traps. Listen closely, collect each clue, and use what you learned from Algebra to reach the Proof-forged Gate Key.",
+    "npc": {
+      "name": "Sir Equalis",
+      "role": "Dungeon Puzzle Keeper",
+      "description": "A dramatic puzzle knight who guards the dungeon gates with balanced equations.",
+      "narrationScript": "[ElevenLabs eleven_v3 NPC line | character: Sir Equalis | mood: helpful, in-world] I am Sir Equalis, your Dungeon Puzzle Keeper. In this room, linear equations are the key. I will guide you when the clues get tricky, but you still have to solve the locks yourself."
+    },
+    "levels": [
+      {
+        "levelNumber": 1,
+        "objective": "Solve one-step equations to activate the first vault dial.",
+        "questions": [
+          {
+            "id": "math-l1-q1",
+            "prompt": "Solve for x: x + 7 = 12.",
+            "acceptedAnswers": [
+              "5",
+              "x = 5",
+              "x=5"
+            ],
+            "hint": "Subtract 7 from both sides.",
+            "explanation": "Subtracting 7 from both sides gives x = 5.",
+            "xpReward": 20
+          },
+          {
+            "id": "math-l1-q2",
+            "prompt": "Solve for x: x - 4 = 9.",
+            "acceptedAnswers": [
+              "13",
+              "x = 13",
+              "x=13"
+            ],
+            "hint": "Add 4 to both sides.",
+            "explanation": "Adding 4 to both sides gives x = 13.",
+            "xpReward": 20
+          },
+          {
+            "id": "math-l1-q3",
+            "prompt": "Solve for x: 3x = 18.",
+            "acceptedAnswers": [
+              "6",
+              "x = 6",
+              "x=6"
+            ],
+            "hint": "Divide both sides by 3.",
+            "explanation": "Dividing both sides by 3 gives x = 6.",
+            "xpReward": 20
+          },
+          {
+            "id": "math-l1-q4",
+            "prompt": "Solve for x: x / 5 = 4.",
+            "acceptedAnswers": [
+              "20",
+              "x = 20",
+              "x=20"
+            ],
+            "hint": "Multiply both sides by 5.",
+            "explanation": "Multiplying both sides by 5 gives x = 20.",
+            "xpReward": 25
+          },
+          {
+            "id": "math-l1-q5",
+            "prompt": "Solve for x: x + 3 = -2.",
+            "acceptedAnswers": [
+              "-5",
+              "x = -5",
+              "x=-5"
+            ],
+            "hint": "Subtract 3 from both sides.",
+            "explanation": "Subtracting 3 from both sides gives x = -5.",
+            "xpReward": 25
+          }
+        ],
+        "rewardItem": "Bronze Number Dial",
+        "xpReward": 120,
+        "unlocks": [
+          "Balance Beam Lock"
+        ]
+      },
+      {
+        "levelNumber": 2,
+        "objective": "Use inverse operations to balance two-step equation locks.",
+        "questions": [
+          {
+            "id": "math-l2-q1",
+            "prompt": "Solve for x: 2x + 3 = 11.",
+            "acceptedAnswers": [
+              "4",
+              "x = 4",
+              "x=4"
+            ],
+            "hint": "Subtract 3, then divide by 2.",
+            "explanation": "2x + 3 = 11 becomes 2x = 8, so x = 4.",
+            "xpReward": 25
+          },
+          {
+            "id": "math-l2-q2",
+            "prompt": "Solve for x: 5x - 6 = 19.",
+            "acceptedAnswers": [
+              "5",
+              "x = 5",
+              "x=5"
+            ],
+            "hint": "Add 6, then divide by 5.",
+            "explanation": "5x - 6 = 19 becomes 5x = 25, so x = 5.",
+            "xpReward": 25
+          },
+          {
+            "id": "math-l2-q3",
+            "prompt": "Solve for x: 4x + 8 = 0.",
+            "acceptedAnswers": [
+              "-2",
+              "x = -2",
+              "x=-2"
+            ],
+            "hint": "Subtract 8, then divide by 4.",
+            "explanation": "4x + 8 = 0 becomes 4x = -8, so x = -2.",
+            "xpReward": 30
+          },
+          {
+            "id": "math-l2-q4",
+            "prompt": "Solve for x: 7x - 10 = 11.",
+            "acceptedAnswers": [
+              "3",
+              "x = 3",
+              "x=3"
+            ],
+            "hint": "Add 10, then divide by 7.",
+            "explanation": "7x - 10 = 11 becomes 7x = 21, so x = 3.",
+            "xpReward": 30
+          },
+          {
+            "id": "math-l2-q5",
+            "prompt": "Solve for x: 9 + 2x = 17.",
+            "acceptedAnswers": [
+              "4",
+              "x = 4",
+              "x=4"
+            ],
+            "hint": "Subtract 9 first.",
+            "explanation": "9 + 2x = 17 becomes 2x = 8, so x = 4.",
+            "xpReward": 30
+          }
+        ],
+        "rewardItem": "Silver Balance Key",
+        "xpReward": 140,
+        "unlocks": [
+          "Coordinate Grid Gate"
+        ]
+      },
+      {
+        "levelNumber": 3,
+        "objective": "Interpret linear equation features to open the coordinate grid gate.",
+        "questions": [
+          {
+            "id": "math-l3-q1",
+            "prompt": "In y = 3x + 2, what is the gradient?",
+            "acceptedAnswers": [
+              "3",
+              "gradient is 3",
+              "m = 3",
+              "m=3"
+            ],
+            "hint": "In y = mx + c, m is the gradient.",
+            "explanation": "The coefficient of x is 3, so the gradient is 3.",
+            "xpReward": 30
+          },
+          {
+            "id": "math-l3-q2",
+            "prompt": "In y = 3x + 2, what is the y-intercept?",
+            "acceptedAnswers": [
+              "2",
+              "y = 2",
+              "y-intercept is 2",
+              "(0, 2)"
+            ],
+            "hint": "In y = mx + c, c is the y-intercept.",
+            "explanation": "The constant term is 2, so the line crosses the y-axis at 2.",
+            "xpReward": 30
+          },
+          {
+            "id": "math-l3-q3",
+            "prompt": "What shape is the graph of a linear equation?",
+            "acceptedAnswers": [
+              "straight line",
+              "a straight line",
+              "line"
+            ],
+            "hint": "The word linear is the clue.",
+            "explanation": "A linear equation graphs as a straight line.",
+            "xpReward": 30
+          },
+          {
+            "id": "math-l3-q4",
+            "prompt": "If y = 2x + 1, what is y when x = 4?",
+            "acceptedAnswers": [
+              "9",
+              "y = 9",
+              "y=9"
+            ],
+            "hint": "Substitute 4 for x.",
+            "explanation": "y = 2(4) + 1 = 8 + 1 = 9.",
+            "xpReward": 35
+          },
+          {
+            "id": "math-l3-q5",
+            "prompt": "If y = -x + 6, what is y when x = 2?",
+            "acceptedAnswers": [
+              "4",
+              "y = 4",
+              "y=4"
+            ],
+            "hint": "Substitute 2 for x and remember the negative sign.",
+            "explanation": "y = -2 + 6 = 4.",
+            "xpReward": 35
+          }
+        ],
+        "rewardItem": "Coordinate Lens",
+        "xpReward": 160,
+        "unlocks": [
+          "Master Combination Panel"
+        ]
+      },
+      {
+        "levelNumber": 4,
+        "objective": "Solve final equation systems to reveal the master vault combination.",
+        "questions": [
+          {
+            "id": "math-l4-q1",
+            "prompt": "Solve for x: 3x + 4 = 2x + 10.",
+            "acceptedAnswers": [
+              "6",
+              "x = 6",
+              "x=6"
+            ],
+            "hint": "Subtract 2x from both sides first.",
+            "explanation": "3x + 4 = 2x + 10 becomes x + 4 = 10, so x = 6.",
+            "xpReward": 35
+          },
+          {
+            "id": "math-l4-q2",
+            "prompt": "Solve for x: 5x - 7 = 3x + 9.",
+            "acceptedAnswers": [
+              "8",
+              "x = 8",
+              "x=8"
+            ],
+            "hint": "Move the x terms to one side and constants to the other.",
+            "explanation": "5x - 7 = 3x + 9 becomes 2x = 16, so x = 8.",
+            "xpReward": 35
+          },
+          {
+            "id": "math-l4-q3",
+            "prompt": "Solve for x: 4(x + 2) = 20.",
+            "acceptedAnswers": [
+              "3",
+              "x = 3",
+              "x=3"
+            ],
+            "hint": "Divide by 4 first, then subtract 2.",
+            "explanation": "4(x + 2) = 20 becomes x + 2 = 5, so x = 3.",
+            "xpReward": 40
+          },
+          {
+            "id": "math-l4-q4",
+            "prompt": "Solve for x: 2(x - 5) = 14.",
+            "acceptedAnswers": [
+              "12",
+              "x = 12",
+              "x=12"
+            ],
+            "hint": "Divide by 2 first, then add 5.",
+            "explanation": "2(x - 5) = 14 becomes x - 5 = 7, so x = 12.",
+            "xpReward": 40
+          },
+          {
+            "id": "math-l4-q5",
+            "prompt": "What principle allows you to add, subtract, multiply, or divide both sides of an equation by the same value?",
+            "acceptedAnswers": [
+              "balance",
+              "balance method",
+              "keeping the equation balanced",
+              "equation balance"
+            ],
+            "hint": "Both sides must stay equal.",
+            "explanation": "The balance principle keeps both sides of an equation equal while solving.",
+            "xpReward": 40
+          }
+        ],
+        "rewardItem": "Master Vault Combination",
+        "xpReward": 190,
+        "unlocks": [
+          "Math Vault Exit"
+        ]
+      }
+    ],
+    "finalEscapeCondition": "Complete all four Linear Equations challenge levels, collect every reward item, and activate the Proof-forged Gate Key to escape the Dungeon Puzzle."
+  },
+  {
+    "roomId": "room-history-archive",
+    "subject": "History",
+    "chapter": "Industrial Revolution",
+    "topic": "Causes and Effects",
+    "theme": "Time-Travel Trial",
+    "storyIntro": "Studying becomes a game: the Industrial Revolution has transformed into a broken courtroom outside time where historical evidence appears as portals. The timeline is on trial and every wrong answer creates a paradox. Use the notes from Industrial Revolution as power-ups, solve each lock, and claim the Chrono-Verdict Seal.",
+    "imagePrompt": "Create a polished educational escape-room key art image for a Time-Travel Trial room. Setting: a broken courtroom outside time where historical evidence appears as portals. Conflict: the timeline is on trial and every wrong answer creates a paradox. Include visual puzzle clues inspired by industrial revolution, machinery, factories, coal, transport, plus time portals, floating evidence, clockwork witness stands, timeline maps. Style: bright cinematic classroom adventure, readable props, no text labels, no UI, safe for students.",
+    "narrationScript": "[ElevenLabs eleven_v3 narration | voice: energetic game narrator | mood: cinematic, playful, urgent] Welcome to Time-Travel Trial. Causes and Effects is no longer just a topic; it is the rulebook for this world. The timeline is on trial and every wrong answer creates a paradox. Listen closely, collect each clue, and use what you learned from Industrial Revolution to reach the Chrono-Verdict Seal.",
+    "npc": {
+      "name": "Judge Tempo",
+      "role": "Time-Travel Trial Arbiter",
+      "description": "A stern but theatrical judge who demands evidence before the timeline collapses.",
+      "narrationScript": "[ElevenLabs eleven_v3 NPC line | character: Judge Tempo | mood: helpful, in-world] I am Judge Tempo, your Time-Travel Trial Arbiter. In this room, causes and effects are the key. I will guide you when the clues get tricky, but you still have to solve the locks yourself."
+    },
+    "levels": [
+      {
+        "levelNumber": 1,
+        "objective": "Identify the major causes that started the Industrial Revolution.",
+        "questions": [
+          {
+            "id": "hist-l1-q1",
+            "prompt": "Which fossil fuel helped power many early factories and steam engines?",
+            "acceptedAnswers": [
+              "coal"
+            ],
+            "hint": "It was mined and burned for heat energy.",
+            "explanation": "Coal was a major fuel source for steam engines and factory machinery.",
+            "xpReward": 20
+          },
+          {
+            "id": "hist-l1-q2",
+            "prompt": "Which metal was important for building machines, tools, and railways?",
+            "acceptedAnswers": [
+              "iron"
+            ],
+            "hint": "It was used before steel became dominant.",
+            "explanation": "Iron was essential for machines, tools, bridges, and railway tracks.",
+            "xpReward": 20
+          },
+          {
+            "id": "hist-l1-q3",
+            "prompt": "What production system brought workers and machines together in one place?",
+            "acceptedAnswers": [
+              "factory system",
+              "factories",
+              "factory"
+            ],
+            "hint": "It replaced much home-based production.",
+            "explanation": "The factory system concentrated machines and workers in one location to increase production.",
+            "xpReward": 25
+          },
+          {
+            "id": "hist-l1-q4",
+            "prompt": "What agricultural change helped produce more food and support population growth?",
+            "acceptedAnswers": [
+              "agricultural revolution",
+              "improved farming",
+              "agricultural improvements",
+              "new farming methods"
+            ],
+            "hint": "Better farming meant fewer people were needed to grow food.",
+            "explanation": "Agricultural improvements increased food supply, which supported population growth and freed workers for factories.",
+            "xpReward": 25
+          },
+          {
+            "id": "hist-l1-q5",
+            "prompt": "Which country is often identified as the birthplace of the Industrial Revolution?",
+            "acceptedAnswers": [
+              "Britain",
+              "Great Britain",
+              "England",
+              "United Kingdom",
+              "UK"
+            ],
+            "hint": "It had coal, iron, colonies, capital, and ports.",
+            "explanation": "Britain is commonly identified as the starting point of the Industrial Revolution.",
+            "xpReward": 25
+          }
+        ],
+        "rewardItem": "Archive Timeline Gear",
+        "xpReward": 125,
+        "unlocks": [
+          "Invention Index"
+        ]
+      },
+      {
+        "levelNumber": 2,
+        "objective": "Match inventions to their impact and unlock the invention index.",
+        "questions": [
+          {
+            "id": "hist-l2-q1",
+            "prompt": "Which engine converted steam power into mechanical work?",
+            "acceptedAnswers": [
+              "steam engine",
+              "the steam engine"
+            ],
+            "hint": "It powered pumps, trains, and factory machines.",
+            "explanation": "The steam engine used steam pressure to create mechanical movement.",
+            "xpReward": 25
+          },
+          {
+            "id": "hist-l2-q2",
+            "prompt": "Which transport invention moved goods and people quickly on rails?",
+            "acceptedAnswers": [
+              "railway",
+              "railroad",
+              "train",
+              "steam train"
+            ],
+            "hint": "It ran on tracks.",
+            "explanation": "Railways and trains greatly improved transport speed and capacity.",
+            "xpReward": 25
+          },
+          {
+            "id": "hist-l2-q3",
+            "prompt": "Which industry was transformed by machines such as spinning frames and power looms?",
+            "acceptedAnswers": [
+              "textile industry",
+              "textiles",
+              "cloth industry"
+            ],
+            "hint": "It produced yarn and cloth.",
+            "explanation": "The textile industry changed rapidly as machines increased yarn and cloth production.",
+            "xpReward": 30
+          },
+          {
+            "id": "hist-l2-q4",
+            "prompt": "What did canals mainly help transport during industrialization?",
+            "acceptedAnswers": [
+              "goods",
+              "raw materials",
+              "coal",
+              "heavy goods",
+              "materials"
+            ],
+            "hint": "They were useful before railways spread widely.",
+            "explanation": "Canals helped move heavy goods and raw materials more cheaply than roads.",
+            "xpReward": 30
+          },
+          {
+            "id": "hist-l2-q5",
+            "prompt": "What was one major result of machines producing goods faster?",
+            "acceptedAnswers": [
+              "mass production",
+              "increased production",
+              "more goods",
+              "cheaper goods"
+            ],
+            "hint": "Factories could make much more than hand production.",
+            "explanation": "Machines increased output, enabling mass production and often lowering prices.",
+            "xpReward": 30
+          }
+        ],
+        "rewardItem": "Inventor's Brass Key",
+        "xpReward": 140,
+        "unlocks": [
+          "Urban Records Room"
+        ]
+      },
+      {
+        "levelNumber": 3,
+        "objective": "Explain social changes caused by factory work and urban growth.",
+        "questions": [
+          {
+            "id": "hist-l3-q1",
+            "prompt": "What is the movement of people from rural areas to cities called?",
+            "acceptedAnswers": [
+              "urbanization",
+              "urbanisation"
+            ],
+            "hint": "It comes from the word urban.",
+            "explanation": "Urbanization is the growth of cities as people move from rural areas for work.",
+            "xpReward": 30
+          },
+          {
+            "id": "hist-l3-q2",
+            "prompt": "Why did many workers move to cities during the Industrial Revolution?",
+            "acceptedAnswers": [
+              "factory jobs",
+              "work in factories",
+              "jobs",
+              "employment"
+            ],
+            "hint": "Factories were usually located in towns and cities.",
+            "explanation": "Many people moved to cities to find employment in factories.",
+            "xpReward": 30
+          },
+          {
+            "id": "hist-l3-q3",
+            "prompt": "Name one common problem in rapidly growing industrial cities.",
+            "acceptedAnswers": [
+              "overcrowding",
+              "poor sanitation",
+              "pollution",
+              "disease",
+              "bad housing"
+            ],
+            "hint": "Fast growth often happened before proper city planning.",
+            "explanation": "Industrial cities often faced overcrowding, poor sanitation, pollution, disease, and poor housing.",
+            "xpReward": 35
+          },
+          {
+            "id": "hist-l3-q4",
+            "prompt": "What group of workers was often employed in mines and factories despite dangerous conditions?",
+            "acceptedAnswers": [
+              "children",
+              "child workers",
+              "child laborers",
+              "child labourers"
+            ],
+            "hint": "They were young and often paid less.",
+            "explanation": "Children were often employed in dangerous industrial jobs before reforms limited child labor.",
+            "xpReward": 35
+          },
+          {
+            "id": "hist-l3-q5",
+            "prompt": "What organizations did workers form to demand better pay and conditions?",
+            "acceptedAnswers": [
+              "trade unions",
+              "labor unions",
+              "labour unions",
+              "unions"
+            ],
+            "hint": "They allowed workers to act together.",
+            "explanation": "Workers formed trade unions to collectively bargain for better wages and working conditions.",
+            "xpReward": 35
+          }
+        ],
+        "rewardItem": "City Records Seal",
+        "xpReward": 165,
+        "unlocks": [
+          "Reform Ledger"
+        ]
+      },
+      {
+        "levelNumber": 4,
+        "objective": "Connect industrial change to long-term reforms and complete the archive timeline.",
+        "questions": [
+          {
+            "id": "hist-l4-q1",
+            "prompt": "What type of laws were passed to improve working conditions in factories?",
+            "acceptedAnswers": [
+              "factory acts",
+              "factory laws",
+              "labor laws",
+              "labour laws"
+            ],
+            "hint": "They regulated factory work.",
+            "explanation": "Factory Acts and labor laws were passed to limit abuses and improve conditions.",
+            "xpReward": 35
+          },
+          {
+            "id": "hist-l4-q2",
+            "prompt": "What environmental problem increased as factories burned coal?",
+            "acceptedAnswers": [
+              "pollution",
+              "air pollution",
+              "smoke pollution",
+              "smog"
+            ],
+            "hint": "Smoke from coal affected the air.",
+            "explanation": "Coal-burning factories increased air pollution and smoke in industrial cities.",
+            "xpReward": 35
+          },
+          {
+            "id": "hist-l4-q3",
+            "prompt": "Did the Industrial Revolution mainly increase handmade production or machine production?",
+            "acceptedAnswers": [
+              "machine production",
+              "machine",
+              "machines",
+              "mechanized production"
+            ],
+            "hint": "Factories relied on powered equipment.",
+            "explanation": "The Industrial Revolution shifted production from hand labor toward machine production.",
+            "xpReward": 40
+          },
+          {
+            "id": "hist-l4-q4",
+            "prompt": "Name one positive long-term effect of the Industrial Revolution.",
+            "acceptedAnswers": [
+              "more goods",
+              "cheaper goods",
+              "improved transport",
+              "economic growth",
+              "new jobs"
+            ],
+            "hint": "Think about production, transport, or the economy.",
+            "explanation": "Positive effects included more goods, lower prices, better transport, economic growth, and new jobs.",
+            "xpReward": 40
+          },
+          {
+            "id": "hist-l4-q5",
+            "prompt": "Name one negative effect of the Industrial Revolution.",
+            "acceptedAnswers": [
+              "pollution",
+              "poor working conditions",
+              "child labor",
+              "child labour",
+              "overcrowding",
+              "poor housing"
+            ],
+            "hint": "Think about city life or factory work.",
+            "explanation": "Negative effects included pollution, overcrowded cities, poor housing, child labor, and harsh working conditions.",
+            "xpReward": 40
+          }
+        ],
+        "rewardItem": "Restored Archive Chronometer",
+        "xpReward": 190,
+        "unlocks": [
+          "History Archive Exit"
+        ]
+      }
+    ],
+    "finalEscapeCondition": "Complete all four Causes and Effects challenge levels, collect every reward item, and activate the Chrono-Verdict Seal to escape the Time-Travel Trial."
+  },
+  {
+    "roomId": "room-biology-greenhouse",
+    "subject": "Biology",
+    "chapter": "Plant Nutrition",
+    "topic": "Photosynthesis",
+    "theme": "Mutant Lab",
+    "storyIntro": "Studying becomes a game: photosynthesis has transformed into a neon containment lab where living specimens are changing too fast. The growth chambers are mutating every clue into a new biological puzzle. Use the notes from Plant Nutrition as power-ups, solve each lock, and claim the Gene-Lock Override.",
+    "imagePrompt": "Create a polished educational escape-room key art image for a Mutant Lab room. Setting: a neon containment lab where living specimens are changing too fast. Conflict: the growth chambers are mutating every clue into a new biological puzzle. Include visual puzzle clues inspired by photosynthesis, chloroplasts, light, glucose, oxygen, plus glowing cells, specimen tanks, DNA keypads, biohazard puzzle doors. Style: bright cinematic classroom adventure, readable props, no text labels, no UI, safe for students.",
+    "narrationScript": "[ElevenLabs eleven_v3 narration | voice: energetic game narrator | mood: cinematic, playful, urgent] Welcome to Mutant Lab. Photosynthesis is no longer just a topic; it is the rulebook for this world. The growth chambers are mutating every clue into a new biological puzzle. Listen closely, collect each clue, and use what you learned from Plant Nutrition to reach the Gene-Lock Override.",
+    "npc": {
+      "name": "Dr. Nova Splice",
+      "role": "Mutant Lab Guide",
+      "description": "A fast-talking scientist who treats every correct answer like a successful experiment.",
+      "narrationScript": "[ElevenLabs eleven_v3 NPC line | character: Dr. Nova Splice | mood: helpful, in-world] I am Dr. Nova Splice, your Mutant Lab Guide. In this room, photosynthesis is the key. I will guide you when the clues get tricky, but you still have to solve the locks yourself."
+    },
+    "levels": [
+      {
+        "levelNumber": 1,
+        "objective": "Identify the basic requirements and products of photosynthesis.",
+        "questions": [
+          {
+            "id": "bio-l1-q1",
+            "prompt": "What gas do plants take in for photosynthesis?",
+            "acceptedAnswers": [
+              "carbon dioxide",
+              "CO2",
+              "carbon dioxide gas"
+            ],
+            "hint": "It enters through tiny pores in leaves.",
+            "explanation": "Plants take in carbon dioxide for photosynthesis.",
+            "xpReward": 20
+          },
+          {
+            "id": "bio-l1-q2",
+            "prompt": "What liquid do plants absorb through their roots for photosynthesis?",
+            "acceptedAnswers": [
+              "water",
+              "H2O",
+              "water molecule"
+            ],
+            "hint": "It travels upward through the stem.",
+            "explanation": "Plants absorb water through their roots and use it in photosynthesis.",
+            "xpReward": 20
+          },
+          {
+            "id": "bio-l1-q3",
+            "prompt": "What type of energy drives photosynthesis?",
+            "acceptedAnswers": [
+              "light energy",
+              "sunlight",
+              "light"
+            ],
+            "hint": "It usually comes from the Sun.",
+            "explanation": "Photosynthesis uses light energy to make glucose.",
+            "xpReward": 20
+          },
+          {
+            "id": "bio-l1-q4",
+            "prompt": "What sugar is produced by photosynthesis?",
+            "acceptedAnswers": [
+              "glucose",
+              "C6H12O6",
+              "sugar"
+            ],
+            "hint": "It is a simple sugar used for energy.",
+            "explanation": "Photosynthesis produces glucose, which stores chemical energy.",
+            "xpReward": 25
+          },
+          {
+            "id": "bio-l1-q5",
+            "prompt": "What gas is released as a product of photosynthesis?",
+            "acceptedAnswers": [
+              "oxygen",
+              "O2",
+              "oxygen gas"
+            ],
+            "hint": "Animals need this gas for respiration.",
+            "explanation": "Oxygen is released during photosynthesis.",
+            "xpReward": 25
+          }
+        ],
+        "rewardItem": "Sunlamp Fuse",
+        "xpReward": 120,
+        "unlocks": [
+          "Leaf Chamber"
+        ]
+      },
+      {
+        "levelNumber": 2,
+        "objective": "Locate where photosynthesis happens inside the plant cell.",
+        "questions": [
+          {
+            "id": "bio-l2-q1",
+            "prompt": "In which cell organelle does photosynthesis take place?",
+            "acceptedAnswers": [
+              "chloroplast",
+              "chloroplasts"
+            ],
+            "hint": "It contains the green pigment.",
+            "explanation": "Photosynthesis takes place in chloroplasts.",
+            "xpReward": 25
+          },
+          {
+            "id": "bio-l2-q2",
+            "prompt": "What green pigment absorbs light for photosynthesis?",
+            "acceptedAnswers": [
+              "chlorophyll"
+            ],
+            "hint": "It gives leaves their green color.",
+            "explanation": "Chlorophyll absorbs light energy needed for photosynthesis.",
+            "xpReward": 25
+          },
+          {
+            "id": "bio-l2-q3",
+            "prompt": "Which plant organ is usually the main site of photosynthesis?",
+            "acceptedAnswers": [
+              "leaf",
+              "leaves"
+            ],
+            "hint": "It is broad and often green.",
+            "explanation": "Leaves are the main organs for photosynthesis because they contain many chloroplasts.",
+            "xpReward": 25
+          },
+          {
+            "id": "bio-l2-q4",
+            "prompt": "What tiny openings in leaves allow gases to enter and leave?",
+            "acceptedAnswers": [
+              "stomata",
+              "stoma"
+            ],
+            "hint": "They can open and close.",
+            "explanation": "Stomata are pores in leaves that allow gas exchange.",
+            "xpReward": 30
+          },
+          {
+            "id": "bio-l2-q5",
+            "prompt": "Which gas enters through stomata during photosynthesis?",
+            "acceptedAnswers": [
+              "carbon dioxide",
+              "CO2",
+              "carbon dioxide gas"
+            ],
+            "hint": "It is one of the reactants.",
+            "explanation": "Carbon dioxide enters leaves through stomata and is used in photosynthesis.",
+            "xpReward": 30
+          }
+        ],
+        "rewardItem": "Chlorophyll Lens",
+        "xpReward": 135,
+        "unlocks": [
+          "Water Pump Station"
+        ]
+      },
+      {
+        "levelNumber": 3,
+        "objective": "Balance the photosynthesis equation and restart the water pump station.",
+        "questions": [
+          {
+            "id": "bio-l3-q1",
+            "prompt": "Complete the word equation: carbon dioxide + water -> glucose + what gas?",
+            "acceptedAnswers": [
+              "oxygen",
+              "O2",
+              "oxygen gas"
+            ],
+            "hint": "It is released into the air.",
+            "explanation": "The word equation is carbon dioxide + water -> glucose + oxygen.",
+            "xpReward": 30
+          },
+          {
+            "id": "bio-l3-q2",
+            "prompt": "What must be present above the arrow in the photosynthesis equation as the energy source?",
+            "acceptedAnswers": [
+              "light",
+              "light energy",
+              "sunlight"
+            ],
+            "hint": "Photosynthesis cannot proceed without it.",
+            "explanation": "Light energy drives the reaction of photosynthesis.",
+            "xpReward": 30
+          },
+          {
+            "id": "bio-l3-q3",
+            "prompt": "Which two substances are the reactants in photosynthesis?",
+            "acceptedAnswers": [
+              "carbon dioxide and water",
+              "water and carbon dioxide",
+              "CO2 and H2O",
+              "carbon dioxide plus water"
+            ],
+            "hint": "They appear before the arrow.",
+            "explanation": "Carbon dioxide and water are the reactants used to make glucose and oxygen.",
+            "xpReward": 35
+          },
+          {
+            "id": "bio-l3-q4",
+            "prompt": "Which two substances are the products of photosynthesis?",
+            "acceptedAnswers": [
+              "glucose and oxygen",
+              "oxygen and glucose",
+              "C6H12O6 and O2",
+              "glucose plus oxygen"
+            ],
+            "hint": "They appear after the arrow.",
+            "explanation": "Glucose and oxygen are the products of photosynthesis.",
+            "xpReward": 35
+          },
+          {
+            "id": "bio-l3-q5",
+            "prompt": "Why is glucose important to plants?",
+            "acceptedAnswers": [
+              "stores energy",
+              "used for energy",
+              "for respiration",
+              "to make starch",
+              "to build cellulose"
+            ],
+            "hint": "It is a useful sugar, not just a waste product.",
+            "explanation": "Plants use glucose for respiration, store it as starch, and use it to build materials such as cellulose.",
+            "xpReward": 35
+          }
+        ],
+        "rewardItem": "Balanced Equation Tablet",
+        "xpReward": 165,
+        "unlocks": [
+          "Growth Control Console"
+        ]
+      },
+      {
+        "levelNumber": 4,
+        "objective": "Control limiting factors to clear the greenhouse exit vines.",
+        "questions": [
+          {
+            "id": "bio-l4-q1",
+            "prompt": "Name one factor that can limit the rate of photosynthesis.",
+            "acceptedAnswers": [
+              "light intensity",
+              "carbon dioxide concentration",
+              "temperature",
+              "light",
+              "carbon dioxide"
+            ],
+            "hint": "Think of something photosynthesis needs or conditions that affect enzymes.",
+            "explanation": "Light intensity, carbon dioxide concentration, and temperature can all limit photosynthesis.",
+            "xpReward": 35
+          },
+          {
+            "id": "bio-l4-q2",
+            "prompt": "What usually happens to photosynthesis if light intensity increases and no other factor is limiting?",
+            "acceptedAnswers": [
+              "rate increases",
+              "it increases",
+              "photosynthesis increases",
+              "faster photosynthesis"
+            ],
+            "hint": "More light provides more energy.",
+            "explanation": "Increasing light intensity usually increases photosynthesis until another factor becomes limiting.",
+            "xpReward": 35
+          },
+          {
+            "id": "bio-l4-q3",
+            "prompt": "Why can very high temperatures reduce photosynthesis?",
+            "acceptedAnswers": [
+              "enzymes denature",
+              "enzymes stop working",
+              "denaturation",
+              "enzymes are damaged"
+            ],
+            "hint": "Photosynthesis depends on enzyme-controlled reactions.",
+            "explanation": "Very high temperatures can denature enzymes, reducing or stopping photosynthesis.",
+            "xpReward": 40
+          },
+          {
+            "id": "bio-l4-q4",
+            "prompt": "What storage molecule can plants make from glucose?",
+            "acceptedAnswers": [
+              "starch"
+            ],
+            "hint": "It is tested with iodine solution.",
+            "explanation": "Plants can convert glucose into starch for storage.",
+            "xpReward": 40
+          },
+          {
+            "id": "bio-l4-q5",
+            "prompt": "What plant cell wall material can be made using glucose?",
+            "acceptedAnswers": [
+              "cellulose"
+            ],
+            "hint": "It gives plant cell walls strength.",
+            "explanation": "Glucose can be used to make cellulose, a structural material in plant cell walls.",
+            "xpReward": 40
+          }
+        ],
+        "rewardItem": "Greenhouse Exit Pruner",
+        "xpReward": 190,
+        "unlocks": [
+          "Biology Greenhouse Exit"
+        ]
+      }
+    ],
+    "finalEscapeCondition": "Complete all four Photosynthesis challenge levels, collect every reward item, and activate the Gene-Lock Override to escape the Mutant Lab."
+  }
+]
