@@ -1,0 +1,830 @@
+[
+  {
+    "roomId": "chemistry-lab",
+    "subject": "Chemistry",
+    "chapter": "Atomic Structure and Bonding",
+    "topic": "Particles, ions, bonding, and reactions",
+    "theme": "Chemistry Lab",
+    "storyIntro": "A safety lockdown has sealed the old chemistry lab. To escape, you must recover lab tools, identify substances, and use the right reaction sequence to neutralize the final lock.",
+    "levels": [
+      {
+        "levelNumber": 1,
+        "objective": "Unlock the first lab drawer by proving you understand atomic particles.",
+        "rewardItem": "Copper Lab Key",
+        "xpReward": 25,
+        "unlocks": ["locked-drawer", "periodic-table-panel"],
+        "questions": [
+          {
+            "id": "chem-l1-q1",
+            "prompt": "Which subatomic particle has a positive charge and is found in the nucleus?",
+            "acceptedAnswers": ["proton", "protons"],
+            "hint": "It is not the neutron because it carries charge.",
+            "explanation": "A proton is positively charged and sits in the atomic nucleus with neutrons.",
+            "xpReward": 10
+          },
+          {
+            "id": "chem-l1-q2",
+            "prompt": "Which subatomic particle has almost no mass compared with protons and neutrons?",
+            "acceptedAnswers": ["electron", "electrons"],
+            "hint": "It moves around the nucleus in shells or energy levels.",
+            "explanation": "Electrons have a very small relative mass and occupy shells around the nucleus.",
+            "xpReward": 10
+          },
+          {
+            "id": "chem-l1-q3",
+            "prompt": "What is the relative charge of a neutron?",
+            "acceptedAnswers": ["0", "zero", "neutral", "no charge"],
+            "hint": "Its name sounds like neutral.",
+            "explanation": "A neutron has no electrical charge, so its relative charge is 0.",
+            "xpReward": 10
+          },
+          {
+            "id": "chem-l1-q4",
+            "prompt": "The atomic number of an element tells you the number of which particle?",
+            "acceptedAnswers": ["protons", "proton"],
+            "hint": "This number defines the element's identity.",
+            "explanation": "Atomic number equals the number of protons in the nucleus.",
+            "xpReward": 10
+          },
+          {
+            "id": "chem-l1-q5",
+            "prompt": "An atom with 6 protons, 6 neutrons, and 6 electrons has what mass number?",
+            "acceptedAnswers": ["12", "twelve"],
+            "hint": "Mass number counts protons plus neutrons.",
+            "explanation": "Mass number is protons plus neutrons, so 6 + 6 = 12.",
+            "xpReward": 10
+          }
+        ]
+      },
+      {
+        "levelNumber": 2,
+        "objective": "Open the reagent cabinet by identifying ions and electron transfer.",
+        "rewardItem": "Sodium Chloride Vial",
+        "xpReward": 25,
+        "unlocks": ["reagent-cabinet", "ion-scanner"],
+        "questions": [
+          {
+            "id": "chem-l2-q1",
+            "prompt": "What charge does a sodium ion usually have after sodium loses one electron?",
+            "acceptedAnswers": ["+1", "1+", "positive one", "plus one"],
+            "hint": "Losing a negative electron makes the ion more positive.",
+            "explanation": "Sodium loses one electron to form Na+, which has a +1 charge.",
+            "xpReward": 10
+          },
+          {
+            "id": "chem-l2-q2",
+            "prompt": "What charge does a chloride ion usually have after chlorine gains one electron?",
+            "acceptedAnswers": ["-1", "1-", "negative one", "minus one"],
+            "hint": "Gaining an electron adds one negative charge.",
+            "explanation": "Chlorine gains one electron to form Cl-, which has a -1 charge.",
+            "xpReward": 10
+          },
+          {
+            "id": "chem-l2-q3",
+            "prompt": "What type of bonding happens when electrons are transferred from a metal to a non-metal?",
+            "acceptedAnswers": ["ionic bonding", "ionic bond", "ionic"],
+            "hint": "The result is oppositely charged ions attracting each other.",
+            "explanation": "Ionic bonding forms when electrons transfer and positive and negative ions attract.",
+            "xpReward": 10
+          },
+          {
+            "id": "chem-l2-q4",
+            "prompt": "What is the formula of sodium chloride?",
+            "acceptedAnswers": ["NaCl", "nacl", "sodium chloride"],
+            "hint": "One Na+ balances one Cl-.",
+            "explanation": "Na+ and Cl- combine in a 1:1 ratio, giving the formula NaCl.",
+            "xpReward": 10
+          },
+          {
+            "id": "chem-l2-q5",
+            "prompt": "Why do ionic compounds usually have high melting points?",
+            "acceptedAnswers": ["strong electrostatic forces", "strong ionic bonds", "strong attraction between ions", "strong forces between ions"],
+            "hint": "Think about the attraction between many positive and negative ions in a lattice.",
+            "explanation": "Ionic compounds have strong electrostatic attractions between oppositely charged ions, requiring lots of energy to overcome.",
+            "xpReward": 10
+          }
+        ]
+      },
+      {
+        "levelNumber": 3,
+        "objective": "Reveal the hidden lab manual by applying reaction and conservation ideas.",
+        "rewardItem": "Reaction Manual Page",
+        "xpReward": 25,
+        "unlocks": ["hidden-manual", "balance-station"],
+        "questions": [
+          {
+            "id": "chem-l3-q1",
+            "prompt": "In a balanced chemical equation, what must be the same on both sides?",
+            "acceptedAnswers": ["number of atoms", "atoms", "number of each atom", "number of each element"],
+            "hint": "Matter is conserved during a chemical reaction.",
+            "explanation": "A balanced equation has the same number of atoms of each element on both sides.",
+            "xpReward": 10
+          },
+          {
+            "id": "chem-l3-q2",
+            "prompt": "What gas is produced when many metals react with acids?",
+            "acceptedAnswers": ["hydrogen", "hydrogen gas", "H2", "h2"],
+            "hint": "It gives a squeaky pop test.",
+            "explanation": "Metals reacting with acids often produce a salt and hydrogen gas.",
+            "xpReward": 10
+          },
+          {
+            "id": "chem-l3-q3",
+            "prompt": "What is the pH range of an acid?",
+            "acceptedAnswers": ["less than 7", "below 7", "0 to 6", "under 7"],
+            "hint": "Neutral pH is 7.",
+            "explanation": "Acids have pH values below 7, while alkalis have pH values above 7.",
+            "xpReward": 10
+          },
+          {
+            "id": "chem-l3-q4",
+            "prompt": "What is formed when an acid reacts with an alkali?",
+            "acceptedAnswers": ["salt and water", "water and salt"],
+            "hint": "This reaction is called neutralisation.",
+            "explanation": "Neutralisation between an acid and alkali forms salt and water.",
+            "xpReward": 10
+          },
+          {
+            "id": "chem-l3-q5",
+            "prompt": "Balance this equation by finding the coefficient before O2: 2H2 + O2 -> 2H2O.",
+            "acceptedAnswers": ["1", "one"],
+            "hint": "Count oxygen atoms on the right side.",
+            "explanation": "There are two oxygen atoms in 2H2O, so one O2 molecule is needed.",
+            "xpReward": 10
+          }
+        ]
+      },
+      {
+        "levelNumber": 4,
+        "objective": "Use the final reaction code to release the lab door seal.",
+        "rewardItem": "Neutralized Lock Core",
+        "xpReward": 25,
+        "unlocks": ["final-door", "escape-seal"],
+        "questions": [
+          {
+            "id": "chem-l4-q1",
+            "prompt": "What ion is responsible for acidic properties in aqueous acids?",
+            "acceptedAnswers": ["hydrogen ion", "hydrogen ions", "H+", "h+"],
+            "hint": "It is represented as H+.",
+            "explanation": "Acids release hydrogen ions, H+, in aqueous solution.",
+            "xpReward": 10
+          },
+          {
+            "id": "chem-l4-q2",
+            "prompt": "What ion is responsible for alkaline properties in aqueous alkalis?",
+            "acceptedAnswers": ["hydroxide ion", "hydroxide ions", "OH-", "oh-"],
+            "hint": "It contains oxygen and hydrogen.",
+            "explanation": "Alkalis release hydroxide ions, OH-, in aqueous solution.",
+            "xpReward": 10
+          },
+          {
+            "id": "chem-l4-q3",
+            "prompt": "What salt is formed when hydrochloric acid reacts with sodium hydroxide?",
+            "acceptedAnswers": ["sodium chloride", "NaCl", "nacl"],
+            "hint": "Combine sodium from the alkali with chloride from the acid.",
+            "explanation": "Hydrochloric acid and sodium hydroxide form sodium chloride and water.",
+            "xpReward": 10
+          },
+          {
+            "id": "chem-l4-q4",
+            "prompt": "What color does universal indicator usually show in a neutral solution?",
+            "acceptedAnswers": ["green"],
+            "hint": "Neutral solutions are pH 7.",
+            "explanation": "Universal indicator is green at neutral pH.",
+            "xpReward": 10
+          },
+          {
+            "id": "chem-l4-q5",
+            "prompt": "If a solution changes from pH 3 to pH 7, has it become more acidic, more alkaline, or neutral?",
+            "acceptedAnswers": ["neutral", "more neutral", "it became neutral"],
+            "hint": "pH 7 is neither acidic nor alkaline.",
+            "explanation": "A solution at pH 7 is neutral, so moving from pH 3 to pH 7 makes it neutral.",
+            "xpReward": 10
+          }
+        ]
+      }
+    ],
+    "finalEscapeCondition": "Collect all four lab rewards, neutralize the lock core, and release the safety door."
+  },
+  {
+    "roomId": "math-vault",
+    "subject": "Mathematics",
+    "chapter": "Algebra and Number Patterns",
+    "topic": "Equations, sequences, ratios, and graphs",
+    "theme": "Math Vault",
+    "storyIntro": "A steel vault door blocks the exit. Every solved problem reveals part of the code, but the final lock only opens when the numbers are understood, not guessed.",
+    "levels": [
+      {
+        "levelNumber": 1,
+        "objective": "Recover the first vault digit by solving basic algebra clues.",
+        "rewardItem": "First Vault Digit: 4",
+        "xpReward": 25,
+        "unlocks": ["digit-panel-one", "algebra-drawer"],
+        "questions": [
+          {
+            "id": "math-l1-q1",
+            "prompt": "Solve for x: x + 7 = 12.",
+            "acceptedAnswers": ["5", "five"],
+            "hint": "Subtract 7 from both sides.",
+            "explanation": "x + 7 = 12, so x = 12 - 7 = 5.",
+            "xpReward": 10
+          },
+          {
+            "id": "math-l1-q2",
+            "prompt": "Simplify: 3a + 2a.",
+            "acceptedAnswers": ["5a"],
+            "hint": "Combine like terms.",
+            "explanation": "3a and 2a are like terms, so they add to 5a.",
+            "xpReward": 10
+          },
+          {
+            "id": "math-l1-q3",
+            "prompt": "What is 20 percent of 50?",
+            "acceptedAnswers": ["10", "ten"],
+            "hint": "20 percent is one fifth.",
+            "explanation": "One fifth of 50 is 10, so 20 percent of 50 is 10.",
+            "xpReward": 10
+          },
+          {
+            "id": "math-l1-q4",
+            "prompt": "What is the next number in the sequence: 3, 6, 9, 12, ?",
+            "acceptedAnswers": ["15", "fifteen"],
+            "hint": "The sequence increases by 3 each time.",
+            "explanation": "Adding 3 to 12 gives 15.",
+            "xpReward": 10
+          },
+          {
+            "id": "math-l1-q5",
+            "prompt": "Evaluate 2 squared.",
+            "acceptedAnswers": ["4", "four"],
+            "hint": "2 squared means 2 multiplied by itself.",
+            "explanation": "2 squared is 2 x 2 = 4.",
+            "xpReward": 10
+          }
+        ]
+      },
+      {
+        "levelNumber": 2,
+        "objective": "Unlock the gear box using equations with multiplication and division.",
+        "rewardItem": "Second Vault Digit: 7",
+        "xpReward": 25,
+        "unlocks": ["gear-box", "ratio-wheel"],
+        "questions": [
+          {
+            "id": "math-l2-q1",
+            "prompt": "Solve for x: 3x = 21.",
+            "acceptedAnswers": ["7", "seven"],
+            "hint": "Divide both sides by 3.",
+            "explanation": "3x = 21, so x = 21 divided by 3 = 7.",
+            "xpReward": 10
+          },
+          {
+            "id": "math-l2-q2",
+            "prompt": "Simplify the ratio 12:18.",
+            "acceptedAnswers": ["2:3", "2 to 3"],
+            "hint": "Divide both parts by 6.",
+            "explanation": "12:18 simplifies to 2:3 after dividing both values by 6.",
+            "xpReward": 10
+          },
+          {
+            "id": "math-l2-q3",
+            "prompt": "Solve for y: y / 4 = 6.",
+            "acceptedAnswers": ["24", "twenty four", "twenty-four"],
+            "hint": "Multiply both sides by 4.",
+            "explanation": "y / 4 = 6 means y = 6 x 4 = 24.",
+            "xpReward": 10
+          },
+          {
+            "id": "math-l2-q4",
+            "prompt": "What is the gradient of the line y = 5x + 2?",
+            "acceptedAnswers": ["5", "five"],
+            "hint": "In y = mx + c, m is the gradient.",
+            "explanation": "The coefficient of x is 5, so the gradient is 5.",
+            "xpReward": 10
+          },
+          {
+            "id": "math-l2-q5",
+            "prompt": "Find the median of 2, 7, 9, 11, 20.",
+            "acceptedAnswers": ["9", "nine"],
+            "hint": "The median is the middle value when ordered.",
+            "explanation": "The numbers are already ordered, and the middle value is 9.",
+            "xpReward": 10
+          }
+        ]
+      },
+      {
+        "levelNumber": 3,
+        "objective": "Decode the graph console by applying formulas and patterns.",
+        "rewardItem": "Third Vault Digit: 2",
+        "xpReward": 25,
+        "unlocks": ["graph-console", "sequence-lens"],
+        "questions": [
+          {
+            "id": "math-l3-q1",
+            "prompt": "What is the nth term of the sequence 5, 10, 15, 20?",
+            "acceptedAnswers": ["5n", "5*n"],
+            "hint": "Each term is 5 multiplied by its position.",
+            "explanation": "The sequence is multiples of 5, so the nth term is 5n.",
+            "xpReward": 10
+          },
+          {
+            "id": "math-l3-q2",
+            "prompt": "A rectangle has length 8 and width 3. What is its area?",
+            "acceptedAnswers": ["24", "24 square units", "twenty four", "twenty-four"],
+            "hint": "Area of a rectangle is length times width.",
+            "explanation": "8 x 3 = 24, so the area is 24 square units.",
+            "xpReward": 10
+          },
+          {
+            "id": "math-l3-q3",
+            "prompt": "Expand: 2(x + 4).",
+            "acceptedAnswers": ["2x+8", "2x + 8"],
+            "hint": "Multiply both terms inside the bracket by 2.",
+            "explanation": "2 times x is 2x, and 2 times 4 is 8, so the expression expands to 2x + 8.",
+            "xpReward": 10
+          },
+          {
+            "id": "math-l3-q4",
+            "prompt": "Factorise: x squared + 5x.",
+            "acceptedAnswers": ["x(x+5)", "x (x + 5)", "x(x + 5)"],
+            "hint": "Take out the common factor x.",
+            "explanation": "Both terms share x, so x squared + 5x factorises to x(x + 5).",
+            "xpReward": 10
+          },
+          {
+            "id": "math-l3-q5",
+            "prompt": "If y = 2x + 1, what is y when x = 3?",
+            "acceptedAnswers": ["7", "seven"],
+            "hint": "Substitute 3 for x.",
+            "explanation": "y = 2(3) + 1 = 6 + 1 = 7.",
+            "xpReward": 10
+          }
+        ]
+      },
+      {
+        "levelNumber": 4,
+        "objective": "Enter the final vault code by solving mixed challenge clues.",
+        "rewardItem": "Final Vault Code: 4729",
+        "xpReward": 25,
+        "unlocks": ["vault-door", "escape-handle"],
+        "questions": [
+          {
+            "id": "math-l4-q1",
+            "prompt": "Solve for x: 2x + 3 = 11.",
+            "acceptedAnswers": ["4", "four"],
+            "hint": "Subtract 3 first, then divide by 2.",
+            "explanation": "2x + 3 = 11, so 2x = 8 and x = 4.",
+            "xpReward": 10
+          },
+          {
+            "id": "math-l4-q2",
+            "prompt": "A fair six-sided die is rolled. What is the probability of rolling an even number?",
+            "acceptedAnswers": ["1/2", "0.5", "50%", "one half"],
+            "hint": "Even outcomes are 2, 4, and 6.",
+            "explanation": "There are 3 even outcomes out of 6 total outcomes, so the probability is 3/6 = 1/2.",
+            "xpReward": 10
+          },
+          {
+            "id": "math-l4-q3",
+            "prompt": "What is the square root of 81?",
+            "acceptedAnswers": ["9", "nine"],
+            "hint": "Find the number that multiplies by itself to make 81.",
+            "explanation": "9 x 9 = 81, so the square root of 81 is 9.",
+            "xpReward": 10
+          },
+          {
+            "id": "math-l4-q4",
+            "prompt": "Simplify: 4x - x.",
+            "acceptedAnswers": ["3x"],
+            "hint": "Subtract the coefficients of like terms.",
+            "explanation": "4x - x = 3x.",
+            "xpReward": 10
+          },
+          {
+            "id": "math-l4-q5",
+            "prompt": "What is the final four-digit vault code from the collected digit rewards?",
+            "acceptedAnswers": ["4729", "4 7 2 9", "4-7-2-9"],
+            "hint": "Use the digits collected from each level in order.",
+            "explanation": "The reward digits from the levels combine in order to form 4729.",
+            "xpReward": 10
+          }
+        ]
+      }
+    ],
+    "finalEscapeCondition": "Collect all four vault digits and enter the sequence 4729."
+  },
+  {
+    "roomId": "history-archive",
+    "subject": "History",
+    "chapter": "Source Analysis and Historical Change",
+    "topic": "Evidence, chronology, causes, and consequences",
+    "theme": "History Archive",
+    "storyIntro": "The archive door has sealed itself behind a wall of forgotten evidence. To escape, you must restore the timeline, judge sources carefully, and unlock the historian's key.",
+    "levels": [
+      {
+        "levelNumber": 1,
+        "objective": "Unlock the map drawer by identifying basic historical evidence.",
+        "rewardItem": "Archive Map Fragment",
+        "xpReward": 25,
+        "unlocks": ["map-drawer", "source-shelf"],
+        "questions": [
+          {
+            "id": "hist-l1-q1",
+            "prompt": "What do historians call material from the time being studied, such as letters, diaries, or photographs?",
+            "acceptedAnswers": ["primary source", "primary sources"],
+            "hint": "It comes directly from the period.",
+            "explanation": "A primary source is evidence created during the time being studied.",
+            "xpReward": 10
+          },
+          {
+            "id": "hist-l1-q2",
+            "prompt": "What is chronology?",
+            "acceptedAnswers": ["order of events", "sequence of events", "events in time order", "time order"],
+            "hint": "It is about arranging events by when they happened.",
+            "explanation": "Chronology is the arrangement of events in time order.",
+            "xpReward": 10
+          },
+          {
+            "id": "hist-l1-q3",
+            "prompt": "A textbook written many years after an event is usually what type of source?",
+            "acceptedAnswers": ["secondary source", "secondary"],
+            "hint": "It was not created at the time of the event.",
+            "explanation": "A secondary source interprets or explains past events after they happened.",
+            "xpReward": 10
+          },
+          {
+            "id": "hist-l1-q4",
+            "prompt": "What term means the reason something happened?",
+            "acceptedAnswers": ["cause", "causation"],
+            "hint": "It comes before the consequence.",
+            "explanation": "A cause is a reason or factor that helps explain why an event happened.",
+            "xpReward": 10
+          },
+          {
+            "id": "hist-l1-q5",
+            "prompt": "What term means the result or effect of an event?",
+            "acceptedAnswers": ["consequence", "effect", "result"],
+            "hint": "It happens after the cause.",
+            "explanation": "A consequence is an outcome or effect that follows an event.",
+            "xpReward": 10
+          }
+        ]
+      },
+      {
+        "levelNumber": 2,
+        "objective": "Open the locked scroll tube by evaluating usefulness and reliability.",
+        "rewardItem": "Witness Scroll",
+        "xpReward": 25,
+        "unlocks": ["scroll-tube", "reliability-lens"],
+        "questions": [
+          {
+            "id": "hist-l2-q1",
+            "prompt": "What does source reliability mean?",
+            "acceptedAnswers": ["trustworthiness", "how trustworthy a source is", "whether a source can be trusted"],
+            "hint": "It asks whether the evidence can be trusted.",
+            "explanation": "Reliability is about how trustworthy or dependable a source is as evidence.",
+            "xpReward": 10
+          },
+          {
+            "id": "hist-l2-q2",
+            "prompt": "What does bias mean in a historical source?",
+            "acceptedAnswers": ["one-sided view", "unfair preference", "prejudice", "partial viewpoint"],
+            "hint": "The source may favor one side or perspective.",
+            "explanation": "Bias is a one-sided or unfair perspective that may affect how evidence is presented.",
+            "xpReward": 10
+          },
+          {
+            "id": "hist-l2-q3",
+            "prompt": "Why is the purpose of a source important?",
+            "acceptedAnswers": ["it affects reliability", "it affects usefulness", "it shows why it was created", "to know why it was created"],
+            "hint": "A speech to persuade may be different from a private diary.",
+            "explanation": "Purpose matters because why a source was made can shape what it says and how reliable it is.",
+            "xpReward": 10
+          },
+          {
+            "id": "hist-l2-q4",
+            "prompt": "What should you compare a source with to check its claims?",
+            "acceptedAnswers": ["other sources", "another source", "corroborating evidence", "evidence"],
+            "hint": "Historians rarely rely on one source alone.",
+            "explanation": "Comparing with other sources helps confirm, challenge, or add context to a claim.",
+            "xpReward": 10
+          },
+          {
+            "id": "hist-l2-q5",
+            "prompt": "What does provenance mean when studying a source?",
+            "acceptedAnswers": ["origin", "source origin", "where it comes from", "who made it and when"],
+            "hint": "Think about who made it, when, and where.",
+            "explanation": "Provenance is the origin of a source, including who created it, when, and where.",
+            "xpReward": 10
+          }
+        ]
+      },
+      {
+        "levelNumber": 3,
+        "objective": "Rebuild the timeline panel by linking causes to consequences.",
+        "rewardItem": "Timeline Gear",
+        "xpReward": 25,
+        "unlocks": ["timeline-panel", "event-gears"],
+        "questions": [
+          {
+            "id": "hist-l3-q1",
+            "prompt": "What is a long-term cause?",
+            "acceptedAnswers": ["cause that develops over time", "a cause over a long period", "background cause"],
+            "hint": "It builds up before the event.",
+            "explanation": "A long-term cause develops over a longer period and helps create conditions for an event.",
+            "xpReward": 10
+          },
+          {
+            "id": "hist-l3-q2",
+            "prompt": "What is a trigger event?",
+            "acceptedAnswers": ["immediate cause", "event that starts something", "spark", "short-term cause"],
+            "hint": "It is often the final spark.",
+            "explanation": "A trigger event is the immediate cause that sets an event in motion.",
+            "xpReward": 10
+          },
+          {
+            "id": "hist-l3-q3",
+            "prompt": "Why do historians group causes into political, economic, and social factors?",
+            "acceptedAnswers": ["to organize causes", "to analyse causes", "to compare factors", "to understand causes"],
+            "hint": "It makes a complex event easier to study.",
+            "explanation": "Grouping causes helps historians organize evidence and compare different kinds of factors.",
+            "xpReward": 10
+          },
+          {
+            "id": "hist-l3-q4",
+            "prompt": "What does continuity mean in history?",
+            "acceptedAnswers": ["things staying the same", "what stays the same", "stability over time"],
+            "hint": "It is the opposite of change.",
+            "explanation": "Continuity refers to things that remain the same over time.",
+            "xpReward": 10
+          },
+          {
+            "id": "hist-l3-q5",
+            "prompt": "What does change mean in history?",
+            "acceptedAnswers": ["things becoming different", "difference over time", "what changes"],
+            "hint": "It describes how society, people, or events become different.",
+            "explanation": "Change refers to how things become different over time.",
+            "xpReward": 10
+          }
+        ]
+      },
+      {
+        "levelNumber": 4,
+        "objective": "Use the restored evidence to unlock the historian's final key.",
+        "rewardItem": "Historian's Key",
+        "xpReward": 25,
+        "unlocks": ["archive-door", "historian-keyhole"],
+        "questions": [
+          {
+            "id": "hist-l4-q1",
+            "prompt": "What makes a historical argument stronger?",
+            "acceptedAnswers": ["evidence", "strong evidence", "supporting evidence", "reliable evidence"],
+            "hint": "Claims need proof.",
+            "explanation": "A strong historical argument is supported by relevant and reliable evidence.",
+            "xpReward": 10
+          },
+          {
+            "id": "hist-l4-q2",
+            "prompt": "What should a historian do if two sources disagree?",
+            "acceptedAnswers": ["compare them", "evaluate them", "check reliability", "compare and evaluate them"],
+            "hint": "Do not automatically reject one without analysis.",
+            "explanation": "Historians compare sources, evaluate reliability, and use context to explain disagreements.",
+            "xpReward": 10
+          },
+          {
+            "id": "hist-l4-q3",
+            "prompt": "What does context mean in history?",
+            "acceptedAnswers": ["background information", "circumstances", "historical background", "setting"],
+            "hint": "It helps explain why something happened or why a source says what it says.",
+            "explanation": "Context is the background information and circumstances surrounding an event or source.",
+            "xpReward": 10
+          },
+          {
+            "id": "hist-l4-q4",
+            "prompt": "What is the difference between fact and opinion?",
+            "acceptedAnswers": ["fact can be proven opinion is a view", "fact is proven opinion is belief", "facts are evidence opinions are views"],
+            "hint": "One can be checked with evidence; the other is someone's judgement.",
+            "explanation": "A fact can be verified with evidence, while an opinion is a personal view or judgement.",
+            "xpReward": 10
+          },
+          {
+            "id": "hist-l4-q5",
+            "prompt": "Why should historians avoid relying on only one source?",
+            "acceptedAnswers": ["one source may be biased", "to avoid bias", "to get a fuller picture", "to corroborate evidence"],
+            "hint": "A single source may be incomplete or one-sided.",
+            "explanation": "Using multiple sources helps historians corroborate evidence and build a fuller, more reliable picture.",
+            "xpReward": 10
+          }
+        ]
+      }
+    ],
+    "finalEscapeCondition": "Collect the map fragment, witness scroll, timeline gear, and historian's key to open the archive door."
+  },
+  {
+    "roomId": "biology-greenhouse",
+    "subject": "Biology",
+    "chapter": "Cells and Plant Systems",
+    "topic": "Cell structure, photosynthesis, transport, and ecosystems",
+    "theme": "Biology Greenhouse",
+    "storyIntro": "The greenhouse has overgrown into a living maze. To escape, you must restore the plant systems, identify cell structures, and activate the photosynthesis gate.",
+    "levels": [
+      {
+        "levelNumber": 1,
+        "objective": "Open the specimen case by identifying key cell structures.",
+        "rewardItem": "Microscope Slide",
+        "xpReward": 25,
+        "unlocks": ["specimen-case", "cell-viewer"],
+        "questions": [
+          {
+            "id": "bio-l1-q1",
+            "prompt": "Which cell structure controls the activities of the cell?",
+            "acceptedAnswers": ["nucleus"],
+            "hint": "It contains genetic material.",
+            "explanation": "The nucleus controls cell activities and contains DNA.",
+            "xpReward": 10
+          },
+          {
+            "id": "bio-l1-q2",
+            "prompt": "Which cell structure is the site of photosynthesis in plant cells?",
+            "acceptedAnswers": ["chloroplast", "chloroplasts"],
+            "hint": "It contains chlorophyll.",
+            "explanation": "Chloroplasts contain chlorophyll and are where photosynthesis occurs.",
+            "xpReward": 10
+          },
+          {
+            "id": "bio-l1-q3",
+            "prompt": "What is the function of the cell membrane?",
+            "acceptedAnswers": ["controls movement in and out", "controls what enters and leaves", "controls substances entering and leaving"],
+            "hint": "It is selectively permeable.",
+            "explanation": "The cell membrane controls the movement of substances into and out of the cell.",
+            "xpReward": 10
+          },
+          {
+            "id": "bio-l1-q4",
+            "prompt": "What rigid structure supports and strengthens plant cells?",
+            "acceptedAnswers": ["cell wall", "cell walls"],
+            "hint": "Animal cells do not have this structure.",
+            "explanation": "The cell wall supports and strengthens plant cells.",
+            "xpReward": 10
+          },
+          {
+            "id": "bio-l1-q5",
+            "prompt": "What substance inside chloroplasts absorbs light energy?",
+            "acceptedAnswers": ["chlorophyll"],
+            "hint": "It is the green pigment in plants.",
+            "explanation": "Chlorophyll absorbs light energy for photosynthesis.",
+            "xpReward": 10
+          }
+        ]
+      },
+      {
+        "levelNumber": 2,
+        "objective": "Repair the irrigation control by explaining transport in cells.",
+        "rewardItem": "Water Valve Handle",
+        "xpReward": 25,
+        "unlocks": ["irrigation-control", "osmosis-pipe"],
+        "questions": [
+          {
+            "id": "bio-l2-q1",
+            "prompt": "What is diffusion?",
+            "acceptedAnswers": ["movement from high concentration to low concentration", "movement down a concentration gradient"],
+            "hint": "Particles spread out.",
+            "explanation": "Diffusion is the net movement of particles from higher concentration to lower concentration.",
+            "xpReward": 10
+          },
+          {
+            "id": "bio-l2-q2",
+            "prompt": "What is osmosis?",
+            "acceptedAnswers": ["movement of water through a partially permeable membrane", "diffusion of water through a partially permeable membrane"],
+            "hint": "It is diffusion, but specifically of water.",
+            "explanation": "Osmosis is the movement of water molecules through a partially permeable membrane from dilute to concentrated solution.",
+            "xpReward": 10
+          },
+          {
+            "id": "bio-l2-q3",
+            "prompt": "What is active transport?",
+            "acceptedAnswers": ["movement against a concentration gradient using energy", "movement from low to high concentration using energy"],
+            "hint": "It requires energy from respiration.",
+            "explanation": "Active transport moves substances against a concentration gradient using energy.",
+            "xpReward": 10
+          },
+          {
+            "id": "bio-l2-q4",
+            "prompt": "Which plant tissue transports water from roots to leaves?",
+            "acceptedAnswers": ["xylem"],
+            "hint": "It carries water upward.",
+            "explanation": "Xylem transports water and mineral ions from the roots to the rest of the plant.",
+            "xpReward": 10
+          },
+          {
+            "id": "bio-l2-q5",
+            "prompt": "Which plant tissue transports sugars around the plant?",
+            "acceptedAnswers": ["phloem"],
+            "hint": "It transports products of photosynthesis.",
+            "explanation": "Phloem transports dissolved sugars produced by photosynthesis around the plant.",
+            "xpReward": 10
+          }
+        ]
+      },
+      {
+        "levelNumber": 3,
+        "objective": "Power the growth lamps by completing the photosynthesis sequence.",
+        "rewardItem": "Growth Lamp Cell",
+        "xpReward": 25,
+        "unlocks": ["growth-lamps", "photosynthesis-console"],
+        "questions": [
+          {
+            "id": "bio-l3-q1",
+            "prompt": "What are the two main raw materials needed for photosynthesis?",
+            "acceptedAnswers": ["carbon dioxide and water", "water and carbon dioxide"],
+            "hint": "One enters through stomata and one is absorbed by roots.",
+            "explanation": "Plants use carbon dioxide and water as raw materials for photosynthesis.",
+            "xpReward": 10
+          },
+          {
+            "id": "bio-l3-q2",
+            "prompt": "What gas is released during photosynthesis?",
+            "acceptedAnswers": ["oxygen", "oxygen gas", "O2", "o2"],
+            "hint": "Humans need this gas for respiration.",
+            "explanation": "Oxygen is released as a product of photosynthesis.",
+            "xpReward": 10
+          },
+          {
+            "id": "bio-l3-q3",
+            "prompt": "What food molecule is produced during photosynthesis?",
+            "acceptedAnswers": ["glucose", "sugar"],
+            "hint": "Its formula is often written as C6H12O6.",
+            "explanation": "Photosynthesis produces glucose, a sugar used for energy and growth.",
+            "xpReward": 10
+          },
+          {
+            "id": "bio-l3-q4",
+            "prompt": "Name one factor that can limit the rate of photosynthesis.",
+            "acceptedAnswers": ["light intensity", "carbon dioxide concentration", "temperature", "light", "carbon dioxide"],
+            "hint": "Think about what the plant needs or the conditions enzymes need.",
+            "explanation": "Light intensity, carbon dioxide concentration, and temperature can limit photosynthesis.",
+            "xpReward": 10
+          },
+          {
+            "id": "bio-l3-q5",
+            "prompt": "Where does gas exchange mainly occur on a leaf?",
+            "acceptedAnswers": ["stomata", "stoma"],
+            "hint": "These are tiny pores on the leaf surface.",
+            "explanation": "Stomata are pores that allow gases to enter and leave the leaf.",
+            "xpReward": 10
+          }
+        ]
+      },
+      {
+        "levelNumber": 4,
+        "objective": "Stabilize the greenhouse ecosystem to unlock the final door.",
+        "rewardItem": "Ecosystem Access Seed",
+        "xpReward": 25,
+        "unlocks": ["greenhouse-door", "ecosystem-lock"],
+        "questions": [
+          {
+            "id": "bio-l4-q1",
+            "prompt": "What is a producer in a food chain?",
+            "acceptedAnswers": ["organism that makes its own food", "plant", "plants", "organism that photosynthesizes"],
+            "hint": "It usually uses sunlight to make glucose.",
+            "explanation": "A producer makes its own food, usually by photosynthesis.",
+            "xpReward": 10
+          },
+          {
+            "id": "bio-l4-q2",
+            "prompt": "What do arrows in a food chain show?",
+            "acceptedAnswers": ["energy flow", "flow of energy", "direction of energy transfer"],
+            "hint": "They point from food to feeder.",
+            "explanation": "Arrows in a food chain show the direction of energy transfer.",
+            "xpReward": 10
+          },
+          {
+            "id": "bio-l4-q3",
+            "prompt": "What is the role of decomposers?",
+            "acceptedAnswers": ["break down dead organisms", "recycle nutrients", "decompose dead matter"],
+            "hint": "They return nutrients to the soil.",
+            "explanation": "Decomposers break down dead organisms and waste, recycling nutrients into the ecosystem.",
+            "xpReward": 10
+          },
+          {
+            "id": "bio-l4-q4",
+            "prompt": "What happens to available energy as you move up trophic levels?",
+            "acceptedAnswers": ["decreases", "it decreases", "less energy", "energy decreases"],
+            "hint": "Energy is lost at each stage.",
+            "explanation": "Available energy decreases at higher trophic levels because energy is lost through processes such as movement and heat.",
+            "xpReward": 10
+          },
+          {
+            "id": "bio-l4-q5",
+            "prompt": "What is biodiversity?",
+            "acceptedAnswers": ["variety of living organisms", "variety of species", "range of living things"],
+            "hint": "It describes how many different living things are present.",
+            "explanation": "Biodiversity is the variety of living organisms in an area or ecosystem.",
+            "xpReward": 10
+          }
+        ]
+      }
+    ],
+    "finalEscapeCondition": "Collect the slide, valve handle, growth lamp cell, and access seed to open the greenhouse door."
+  }
+]
